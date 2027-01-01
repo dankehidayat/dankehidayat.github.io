@@ -1,5 +1,5 @@
 ---
-title: 'EcoBin-Sorter'
+title: 'EcoBin Sorter'
 description: "A trash bin that sorts waste into dry, wet, and metal by itself."
 publishDate: 'Feb 01 2024'
 isFeatured: false

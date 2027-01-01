@@ -10,6 +10,14 @@ export type ProjectMeta = {
 };
 
 export const projectMeta: Record<string, ProjectMeta> = {
+    'hatsuboshi-gakuen-tribute': {
+        id: 'hatsuboshi-gakuen-tribute',
+        tech: ['Astro', 'TypeScript', 'Lucide'],
+        links: [
+            { label: 'Live site', href: 'https://hatsuboshi-gakuen-tribute.vercel.app/' },
+            { label: 'Repository', href: 'https://github.com/dankehidayat/hatsuboshi-gakuen-tribute' }
+        ]
+    },
     selene: {
         id: 'selene',
         tech: ['React', 'TypeScript', 'Fastify', 'Bun', 'PostgreSQL', 'TimescaleDB', 'MQTT', 'EMQX', 'Docker', 'Caddy'],
@@ -37,7 +45,10 @@ export const projectMeta: Record<string, ProjectMeta> = {
     neon: {
         id: 'neon',
         tech: ['Next.js', 'TypeScript'],
-        links: [{ label: 'Repository', href: 'https://github.com/dankehidayat/neon' }]
+        links: [
+            { label: 'Live site', href: 'https://search.dankehidayat.my.id/' },
+            { label: 'Repository', href: 'https://github.com/dankehidayat/neon' }
+        ]
     },
     'eco-office': {
         id: 'eco-office',

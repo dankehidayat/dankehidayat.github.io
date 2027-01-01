@@ -1,25 +1,57 @@
 ---
 import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatPostDate, getBlogPosts, groupPostsByYear, readingMinutes } from '../../lib/blog';
+
+const posts = await getBlogPosts();
+const groups = groupPostsByYear(posts);
 ---
 
-<BaseLayout title="Blog · Danke Hidayat" description="A blog by Danke Hidayat. Nothing here yet; starting from zero.">
+<BaseLayout title="Blog · Danke Hidayat" description="My article and opinion about everything.">
     <article class="reading-page blog-page">
         <header class="inner-head">
             <a class="back-link" href="/">
-                <span class="back-link__inner">
-                    <Icon name="lucide:arrow-left" class="inline-icon" aria-hidden="true" />
-                    <span>Danke Hidayat</span>
+                <span class="back-link__icon" aria-hidden="true">
+                    <Icon name="lucide:arrow-left" class="inline-icon" />
                 </span>
+                <span class="back-link__label">Danke Hidayat</span>
             </a>
         </header>
 
         <header class="page-head">
-            <div class="page-head__main">
-                <span class="page-head__rule" aria-hidden="true"></span>
-                <h1 class="page-head__title">Blog</h1>
-            </div>
-            <p class="page-head__intro">Nothing here yet. I&rsquo;m starting from zero.</p>
+            <span class="page-head__rule" aria-hidden="true"></span>
+            <h1 class="page-head__title">Blog</h1>
+            <p class="page-head__desc">My article and opinion about everything</p>
         </header>
+
+        {
+            groups.length > 0 && (
+                <div class="catalogue blog-list">
+                    {groups.map((group) => (
+                        <section class="catalogue__group" aria-labelledby={`blog-year-${group.year}`}>
+                            <h2 class="catalogue__kind" id={`blog-year-${group.year}`}>
+                                {group.year}
+                            </h2>
+                            <ol class="catalogue__items" role="list">
+                                {group.posts.map((post) => (
+                                    <li class="book">
+                                        <a class="book__link blog-entry" href={`/blog/${post.id}/`}>
+                                            <span class="book__title">{post.data.title}</span>
+                                            <span class="book__sub">
+                                                <span class="book__desc">{post.data.description}</span>
+                                                <span class="book__creator">
+                                                    {formatPostDate(post.data.publishDate)} · {readingMinutes(post.body)}{' '}
+                                                    min read
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                ))}
+                            </ol>
+                        </section>
+                    ))}
+                </div>
+            )
+        }
     </article>
 </BaseLayout>

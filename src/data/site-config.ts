@@ -34,9 +34,15 @@ export const siteConfig = {
                     href: 'https://archiveofourown.org/users/nishimiya',
                     icon: 'simple-icons:archiveofourown'
                 },
+                { label: 'GitHub', href: 'https://github.com/nishimi-ya', icon: 'simple-icons:github' },
                 {
                     label: 'teal.fm',
                     href: 'https://teal.fm/profile/nishi-miya.bsky.social',
+                    icon: 'lucide:music-2'
+                },
+                {
+                    label: 'libre.fm',
+                    href: 'https://libre.fm/user/nishimiya',
                     icon: 'lucide:music-2'
                 },
                 { label: 'Discord', handle: 'nishimiya2438', icon: 'simple-icons:discord' }

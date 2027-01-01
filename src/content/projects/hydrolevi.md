@@ -1,5 +1,5 @@
 ---
-title: 'HydroleVI: Water Level Monitoring Control System'
+title: 'HydroleVI'
 description: "A water level monitor with warning lights and an alarm for a waterfall area."
 publishDate: 'Aug 01 2023'
 isFeatured: false

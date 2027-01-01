@@ -28,6 +28,20 @@ const projects = defineCollection({
         })
 });
 
+const blog = defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+    schema: ({ image }) =>
+        z.object({
+            title: z.string(),
+            description: z.string().min(10).max(300),
+            publishDate: z.coerce.date(),
+            updatedDate: z.coerce.date().optional(),
+            tags: z.array(z.string()).default([]),
+            draft: z.boolean().default(false),
+            seo: seoSchema(image).optional()
+        })
+});
+
 const shelf = defineCollection({
     loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/shelf' }),
     schema: ({ image }) =>
@@ -47,4 +61,4 @@ const shelf = defineCollection({
         })
 });
 
-export const collections = { projects, shelf };
+export const collections = { blog, projects, shelf };

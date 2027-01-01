@@ -96,10 +96,13 @@ test('home links to margin notes and split Other links', async ({ page }) => {
             'mailto:contact@dankehidayat.my.id',
             'https://anilist.co/user/Nishihime/',
             'https://archiveofourown.org/users/nishimiya',
-            'https://teal.fm/profile/nishi-miya.bsky.social'
+            'https://github.com/nishimi-ya',
+            'https://teal.fm/profile/nishi-miya.bsky.social',
+            'https://libre.fm/user/nishimiya'
         ])
     );
-    expect(hrefs).toHaveLength(6);
+    expect(hrefs).toHaveLength(8);
+    await expect(otherLinks).toContainText('libre.fm');
     await expect(page.locator('a[href="/work/"], a[href="/colophon/"]')).toHaveCount(0);
 });
 
@@ -189,15 +192,17 @@ test('projects index and detail keep the project records', async ({ page }) => {
     await page.goto('/projects/');
     await expect(page).toHaveTitle('Projects · Danke Hidayat');
     await expect(page.locator('h1')).toHaveText('Projects');
-    await expect(page.locator('.projects-page .book__link')).toHaveCount(7);
+    await expect(page.locator('.projects-page .book__link')).toHaveCount(8);
     await expect(page.locator('.projects-page')).toContainText(
         'These are the collection of my projects. Active or abandoned, they are all proof of the creation that I made.'
     );
-    await expect(page.locator('.projects-page .book__desc')).toHaveCount(7);
+    await expect(page.locator('.projects-page .book__desc')).toHaveCount(8);
     await expect(page.locator('.projects-page')).toContainText(
         'A dashboard that shows temperature, humidity, and electricity use as it changes.'
     );
+    await expect(page.locator('.projects-page')).toContainText('Hatsuboshi Gakuen Tribute');
     await expect(page.locator('.projects-page')).not.toContainText('React · TypeScript · Fastify');
+    await expect(page.locator('.projects-page a[href="/certifications/"]')).toHaveCount(0);
 
     await page.goto('/projects/selene/');
     await expect(page).toHaveTitle('Selene · Projects · Danke Hidayat');
@@ -209,6 +214,22 @@ test('projects index and detail keep the project records', async ({ page }) => {
     await expect(page.locator('.margin-heading')).toContainText(['Details', 'Built with', 'Links']);
     await expect(page.locator('a.back-link[href="/projects/"]')).toBeVisible();
     await expect(page.locator('a[href="/work/"]')).toHaveCount(0);
+
+    await page.goto('/projects/hatsuboshi-gakuen-tribute/');
+    await expect(page).toHaveTitle('Hatsuboshi Gakuen Tribute · Projects · Danke Hidayat');
+    await expect(page.locator('h1')).toHaveText('Hatsuboshi Gakuen Tribute');
+    await expect(page.locator('.note-body')).toContainText('fan-made site');
+    await expect(
+        page.locator('a[href="https://hatsuboshi-gakuen-tribute.vercel.app/"]')
+    ).toBeVisible();
+    await expect(
+        page.locator('a[href="https://github.com/dankehidayat/hatsuboshi-gakuen-tribute"]')
+    ).toBeVisible();
+
+    await page.goto('/projects/neon/');
+    await expect(page).toHaveTitle('Startpage search · Projects · Danke Hidayat');
+    await expect(page.locator('h1')).toHaveText('Startpage search');
+    await expect(page.locator('a[href="https://search.dankehidayat.my.id/"]')).toBeVisible();
 });
 
 test('certifications are grouped by issuer', async ({ page }) => {
@@ -227,11 +248,46 @@ test('certifications are grouped by issuer', async ({ page }) => {
     expect(credentialLinks).toBe(9);
 });
 
-test('blog is present and empty', async ({ page }) => {
+test('blog is present and starts empty with the new description', async ({ page }) => {
     await page.goto('/blog/');
     await expect(page).toHaveTitle('Blog · Danke Hidayat');
     await expect(page.locator('h1')).toHaveText('Blog');
-    await expect(page.locator('.blog-page')).toContainText('Nothing here yet. I’m starting from zero.');
+    await expect(page.locator('.blog-page')).toContainText('My article and opinion about everything');
+    await expect(page.locator('.blog-page')).not.toContainText('Nothing here yet');
+    await expect(page.locator('.blog-page .book__link')).toHaveCount(0);
+});
+
+test('blog feed is generated', async ({ page }) => {
+    const response = await page.request.get('/rss.xml');
+    expect(response.status()).toBe(200);
+    const body = await response.text();
+    expect(body).toContain('<rss');
+    expect(body).toContain('Danke Hidayat');
+});
+
+test('page descriptions and back buttons use the new editorial styling', async ({ page }) => {
+    await page.goto('/projects/');
+    const desc = await page.locator('.page-head__desc').evaluate((element) => {
+        const style = getComputedStyle(element);
+        return { family: style.fontFamily, size: Number.parseFloat(style.fontSize) };
+    });
+    expect(desc.family).toContain('Instrument Serif');
+    expect(desc.size).toBeGreaterThan(20);
+
+    const back = await page.locator('a.back-link').evaluate((element) => {
+        const label = element.querySelector('.back-link__label');
+        const icon = element.querySelector('.back-link__icon');
+        return {
+            size: Number.parseFloat(getComputedStyle(label!).fontSize),
+            family: getComputedStyle(label!).fontFamily,
+            iconWidth: icon!.getBoundingClientRect().width,
+            height: element.getBoundingClientRect().height
+        };
+    });
+    expect(back.family).toContain('Instrument Serif');
+    expect(back.size).toBeGreaterThan(16);
+    expect(back.iconWidth).toBeGreaterThan(30);
+    expect(back.height).toBeGreaterThanOrEqual(44);
 });
 
 test('old work and colophon routes are gone', async ({ page }) => {

@@ -1,5 +1,5 @@
 ---
-title: 'EcoOffice: Energy & Temperature Monitoring'
+title: 'EcoOffice'
 description: "A system that watches office electricity use and how comfortable the room feels."
 publishDate: 'Sep 01 2024'
 isFeatured: true

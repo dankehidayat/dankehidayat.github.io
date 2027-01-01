@@ -12,5 +12,6 @@ export default defineConfig({
     compressHTML: true,
     devToolbar: { enabled: false },
     build: { inlineStylesheets: 'auto' },
+    markdown: { shikiConfig: { theme: 'github-light' } },
     integrations: [mdx(), sitemap(), icon()]
 });

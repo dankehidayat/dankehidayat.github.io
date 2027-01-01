@@ -1,13 +1,13 @@
 # dankehidayat.my.id
 
-Personal site of Danke Hidayat. One white book leaf with a short note, reading list, projects, certifications, and an empty blog waiting for its first post.
+Personal site of Danke Hidayat. One white book leaf with a short note, reading list, projects, certifications, and a blog ready for its first post.
 
 - **Home** (`/`) — name, four short paragraphs, and margin annotations: Projects, Certifications, Reading, Blog, and Other links.
 - **Reading** (`/reading/`) — a grouped typographic list of all 35 yuri manga, light novels, anime, and other books kept in the collection.
 - **Reading notes** (`/reading/[slug]/`) — title, creator, category and status, a links margin, and a placeholder until Danke's own review is written.
-- **Projects** (`/projects/` and `/projects/[slug]/`) — seven project records grouped by year.
+- **Projects** (`/projects/` and `/projects/[slug]/`) — eight project records grouped by year.
 - **Certifications** (`/certifications/`) — eleven certificates grouped by issuer (IBM, EDUCBA, Cisco).
-- **Blog** (`/blog/`) — intentionally empty.
+- **Blog** (`/blog/` and `/blog/[slug]/`) — year-grouped post index, MDX article pages, and `/rss.xml`; currently empty.
 - **404** — a plain missing-page leaf.
 
 No work experience, résumé, project screenshots, images, video, analytics, cookies, or client-side JavaScript ship.
@@ -18,14 +18,17 @@ No work experience, résumé, project screenshots, images, video, analytics, coo
 
 The reading column is `minmax(0, 36rem)` with a `14rem` margin column beside it. On hover or keyboard focus inside a row, its faint red vertical rule deepens and the annotation nudges four pixels. Each link and arrow handles its own underline and accent on hover, without highlighting sibling links. Below `860px` the margin notes fold beneath their paragraphs with a hanging red rule. On desktop the home leaf fits inside a 1440x900 viewport and centers vertically on taller screens.
 
+Inner pages share a book-title masthead: a short red tick, a large serif title, and the page description set as a serif standfirst beneath it, closed by one hairline. The back button is a serif label beside a small outlined arrow panel that fills red and nudges the arrow left on hover or focus. Projects, Reading, Certifications, and Blog lists are borderless ledgers: a marginal group label with its own red tick, serif entry titles, and a second column for sans metadata or descriptions. The Projects page uses short plain descriptions, not tech stacks, and does not link to Certifications.
+
 Motion is CSS only: a short entrance stagger, underline, arrow, and icon transitions, a soft vertical-rule accent, and a 160ms cross-document fade where `@view-transition` is supported. Under `prefers-reduced-motion: reduce`, animation, transitions, nudges, and transforms are removed; all content is visible immediately without JavaScript.
 
 The full system is documented in [DESIGN.md](DESIGN.md).
 
 ## Stack
 
-- Astro 5 static output, TypeScript strict, MDX content collections for reading entries and projects, `@astrojs/sitemap`.
+- Astro 5 static output, TypeScript strict, MDX content collections for reading entries, projects, and blog posts, `@astrojs/sitemap`, `@astrojs/rss`.
 - `astro-icon` with `@iconify-json/simple-icons` and `@iconify-json/lucide`; icons are inlined at build time.
+- Shiki code highlighting in the `github-light` theme for blog code blocks.
 - Self-hosted Instrument Serif (roman WOFF2, OFL).
 - No UI framework, CSS framework, or client-side runtime dependencies.
 - ESLint (JS, TypeScript, Astro), `astro check`, Prettier, Playwright (system Chrome locally, bundled Chromium in CI).
@@ -42,7 +45,7 @@ pnpm test         # Playwright smoke, responsive, reduced-motion, a11y specs
 pnpm test:ui      # Playwright interactive UI
 ```
 
-The build emits 48 pages in roughly 450 KB total (54 files): one 18.3 KB stylesheet (~4.0 KB gzip), one font file, the favicon, and HTML. No JavaScript files are emitted.
+The build emits 49 pages plus `/rss.xml` in roughly 468 KB total (56 files): one 21 KB stylesheet (~4.5 KB gzip), one font file, the favicon, and HTML. No JavaScript files are emitted.
 
 ## Content
 
@@ -65,7 +68,20 @@ links:
 
 `src/lib/shelf.ts` sorts all 35 entries by category then title and groups them for `/reading/`. Reading detail pages show a placeholder review (`My review is still to be added.`) until a body is written in the MDX file; the original synopsis is not shown.
 
-Projects live in `src/content/projects/*.md` (7 files). Their descriptions, body notes, and Details bullets are written in plain first-person language for a general audience; technical tool names stay in the Built with list. Tech stacks and links are in `src/data/projects.ts`. Certifications are in `src/data/certifications.ts` and are grouped by issuer on `/certifications/`. Outbound links and their two groups (`Danke Hidayat` and `Nishimiya`) are in `src/data/site-config.ts`. Add or edit content, then run `pnpm typecheck && pnpm build`.
+Projects live in `src/content/projects/*.md` (8 files). Their descriptions, body notes, and Details bullets are written in plain first-person language for a general audience; technical tool names stay in the Built with list. Tech stacks and links are in `src/data/projects.ts`. Certifications are in `src/data/certifications.ts` and are grouped by issuer on `/certifications/`. Outbound links and their two groups (`Danke Hidayat` and `Nishimiya`) are in `src/data/site-config.ts`. Add or edit content, then run `pnpm typecheck && pnpm build`.
+
+Blog posts live in `src/content/blog/*.mdx`, validated by `src/content.config.ts`:
+
+```yaml
+title: ...
+description: ...     # 10–300 characters; shown on the index and post header
+publishDate: 2027-01-01
+updatedDate: ...     # optional
+tags: [...]          # optional
+draft: false         # drafts are hidden unless PUBLIC_PREVIEW_DRAFTS=true
+```
+
+`src/content/blog/_template.md` is a hidden draft template: copy it, rename it, fill the frontmatter and body, then set `draft: false`. `src/lib/blog.ts` filters drafts, sorts newest first, groups posts by year, formats dates, and computes rough reading time. `/blog/` lists published posts as borderless ledger rows; `/blog/[slug]/` renders the MDX body with headings, lists, quotes, code blocks, tags, updated date, and newer/older links. `/rss.xml` is generated with `@astrojs/rss` and linked from every page head via `rel="alternate"`.
 
 ## Environment
 
@@ -73,6 +89,7 @@ Projects live in `src/content/projects/*.md` (7 files). Their descriptions, body
 | --- | --- |
 | `PUBLIC_SITE_URL` | Canonical site origin. Defaults to `https://dankehidayat.my.id`. |
 | `PUBLIC_INDEXABLE` | Set to `false` to emit `noindex, nofollow` on every page (staging and previews). Production leaves it unset or `true`. |
+| `PUBLIC_PREVIEW_DRAFTS` | Set to `true` locally to include `draft: true` blog posts in `/blog/`, post routes, and `/rss.xml`. Unset in deployment. |
 
 No runtime secrets are needed.
 
@@ -93,4 +110,4 @@ Promotion PRs use merge commits (`devel` → `staging` → `main`). CI (`.github
 
 ## Credits
 
-Text and code by Danke Hidayat. Type uses self-hosted Instrument Serif roman (SIL Open Font License) with system Georgia/Iowan/Times and Lucida Grande/Verdana fallbacks, without italics. Icons come from Simple Icons and Lucide via `astro-icon`: social links in Other links and arrow icons for navigation. The favicon is a Lucide `notebook-pen` glyph. No third-party artwork, photography, media, trackers, or cookies are used.
+Text and code by Danke Hidayat. Type uses self-hosted Instrument Serif roman (SIL Open Font License) with system Georgia/Iowan/Times and Lucida Grande/Verdana fallbacks, without italics. Icons come from Simple Icons and Lucide via `astro-icon`: social links in Other links and arrow icons for navigation. The favicon is a Lucide `book-open` glyph. No third-party artwork, photography, media, trackers, or cookies are used.
