@@ -13,6 +13,8 @@ const groups = years.map((year) => ({
     year,
     entries: projects.filter((project) => project.data.publishDate.getFullYear() === year)
 }));
+const endPunctuation = /[.!?。！？)）]$/;
+const needsPeriod = (text: string) => !endPunctuation.test(text);
 ---
 
 <BaseLayout
@@ -49,7 +51,7 @@ const groups = years.map((year) => ({
                             {group.entries.map((project) => (
                                 <li class="book">
                                     <a class="book__link" href={`/projects/${project.id}/`}>
-                                        <span class="book__title">{project.data.title}</span>
+                                        <span class="book__title">{project.data.title}{needsPeriod(project.data.title) && '.'}</span>{' '}
                                         {project.data.description && (
                                             <span class="book__sub">
                                                 <span class="book__desc">{project.data.description}</span>

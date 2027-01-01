@@ -14,11 +14,11 @@ No work experience, résumé, project screenshots, images, video, analytics, coo
 
 ## Design
 
-**Margin Notes.** Everything sits on one white sheet. Instrument Serif sets the name, page headings, reading titles, and every margin annotation; Lucida Grande / Lucida Sans Unicode / Verdana set body copy, list metadata, and social link labels. Ink is `#2a2a2a`, rules are `#ddd`, and a single `#900` red is the only accent. Small icons come from `astro-icon` using the Simple Icons and Lucide sets. No cards, badges, shadows, rounded corners, or colored panels.
+**Margin Notes.** Everything sits on one white sheet. Instrument Serif sets the name, page headings, and every margin annotation; Lucida Grande / Lucida Sans Unicode / Verdana set body copy, page descriptions, bibliography entries, years, group labels, metadata, and social link labels. Ink is `#2a2a2a`, rules are `#ddd`, and a single `#900` red is the only accent. Small icons come from `astro-icon` using the Simple Icons and Lucide sets. No cards, badges, shadows, rounded corners, or colored panels.
 
 The reading column is `minmax(0, 36rem)` with a `14rem` margin column beside it. On hover or keyboard focus inside a row, its faint red vertical rule deepens and the annotation nudges four pixels. Each navigation link and arrow handles its own underline and accent on hover, without highlighting sibling links. Social links in Other links are plain (no underline and no hover change) and each icon keeps its own brand colour. Below `860px` the margin notes fold beneath their paragraphs with a hanging red rule. On desktop the home leaf fits inside a 1440x900 viewport and centers vertically on taller screens.
 
-Inner pages share a book-title masthead: a short red tick, a large serif title, and the page description set as a serif standfirst beneath it, closed by one hairline. The back button is a serif label beside a small outlined arrow panel that fills red and nudges the arrow left on hover or focus. Projects, Reading, Certifications, and Blog lists are borderless ledgers: a marginal group label with its own red tick, serif entry titles, and a second column for sans metadata or descriptions. The Projects page uses short plain descriptions, not tech stacks, and does not link to Certifications.
+Inner pages share a book-title masthead: a short red tick, a large serif title, and the page description set as a sans deck beneath it, closed by one hairline. The back button is a serif label beside a small outlined arrow panel that fills red and nudges the arrow left on hover or focus. Projects, Reading, Certifications, and Blog use an annotated-bibliography layout: a sans marginal group label with its own red tick, then hanging-indent paragraphs where a bold sans title runs inline into its sans description or metadata. No rows, columns, borders, or cards. The Projects page uses short plain descriptions, not tech stacks, and does not link to Certifications.
 
 Motion is CSS only: a short entrance stagger, underline, arrow, and icon transitions, a soft vertical-rule accent, and a 160ms cross-document fade where `@view-transition` is supported. Under `prefers-reduced-motion: reduce`, animation, transitions, nudges, and transforms are removed; all content is visible immediately without JavaScript.
 
@@ -45,7 +45,7 @@ pnpm test         # Playwright smoke, responsive, reduced-motion, a11y specs
 pnpm test:ui      # Playwright interactive UI
 ```
 
-The build emits 49 pages plus `/rss.xml` in roughly 468 KB total (56 files): one 20.7 KB stylesheet (~4.4 KB gzip), one font file, the favicon, and HTML. No JavaScript files are emitted.
+The build emits 49 pages plus `/rss.xml` in roughly 468 KB total (56 files): one 20.5 KB stylesheet (~4.4 KB gzip), one font file, the favicon, and HTML. No JavaScript files are emitted.
 
 ## Content
 
@@ -81,7 +81,7 @@ tags: [...]          # optional
 draft: false         # drafts are hidden unless PUBLIC_PREVIEW_DRAFTS=true
 ```
 
-`src/content/blog/_template.md` is a hidden draft template: copy it, rename it, fill the frontmatter and body, then set `draft: false`. `src/lib/blog.ts` filters drafts, sorts newest first, groups posts by year, formats dates, and computes rough reading time. `/blog/` lists published posts as borderless ledger rows; `/blog/[slug]/` renders the MDX body with headings, lists, quotes, code blocks, tags, updated date, and newer/older links. `/rss.xml` is generated with `@astrojs/rss` and linked from every page head via `rel="alternate"`.
+`src/content/blog/_template.md` is a hidden draft template: copy it, rename it, fill the frontmatter and body, then set `draft: false`. `src/lib/blog.ts` filters drafts, sorts newest first, groups posts by year, formats dates, and computes rough reading time. `/blog/` lists published posts as annotated-bibliography entries; `/blog/[slug]/` renders the MDX body with headings, lists, quotes, code blocks, tags, updated date, and newer/older links. `/rss.xml` is generated with `@astrojs/rss` and linked from every page head via `rel="alternate"`.
 
 ## Environment
 

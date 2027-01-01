@@ -5,6 +5,8 @@ import { getShelf, groupShelf } from '../../lib/shelf';
 
 const entries = await getShelf();
 const groups = groupShelf(entries);
+const endPunctuation = /[.!?。！？)）]$/;
+const needsPeriod = (text: string) => !endPunctuation.test(text);
 ---
 
 <BaseLayout
@@ -41,15 +43,16 @@ const groups = groupShelf(entries);
                             {group.entries.map((entry) => (
                                 <li class="book">
                                     <a class="book__link" href={`/reading/${entry.id}/`}>
-                                        <span class="book__title">{entry.data.title}</span>
-                                        {(entry.data.english || entry.data.creator) && (
-                                            <span class="book__sub">
-                                                {entry.data.english && (
+                                        <span class="book__title">{entry.data.title}{needsPeriod(entry.data.title) && '.'}</span>{' '}
+                                        <span class="book__sub">
+                                            {entry.data.english && (
+                                                <>
                                                     <span class="book__eng">{entry.data.english}</span>
-                                                )}
-                                                <span class="book__creator">{entry.data.creator}</span>
-                                            </span>
-                                        )}
+                                                    {' · '}
+                                                </>
+                                            )}
+                                            <span class="book__creator">{entry.data.creator}.</span>
+                                        </span>
                                     </a>
                                 </li>
                             ))}

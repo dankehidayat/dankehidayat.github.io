@@ -309,8 +309,22 @@ test('page descriptions and back buttons use the new editorial styling', async (
         const style = getComputedStyle(element);
         return { family: style.fontFamily, size: Number.parseFloat(style.fontSize) };
     });
-    expect(desc.family).toContain('Instrument Serif');
-    expect(desc.size).toBeGreaterThan(20);
+    expect(desc.family).toContain('Lucida Grande');
+    expect(desc.size).toBeGreaterThan(15);
+
+    const groupLabel = await page.locator('.catalogue__kind').first().evaluate((element) => ({
+        family: getComputedStyle(element).fontFamily,
+        weight: Number.parseInt(getComputedStyle(element).fontWeight, 10)
+    }));
+    expect(groupLabel.family).toContain('Lucida Grande');
+    expect(groupLabel.weight).toBeGreaterThanOrEqual(600);
+
+    const entryTitle = await page.locator('.book__title').first().evaluate((element) => ({
+        family: getComputedStyle(element).fontFamily,
+        indent: Number.parseFloat(getComputedStyle(element.closest('.book__link')!).textIndent)
+    }));
+    expect(entryTitle.family).toContain('Lucida Grande');
+    expect(entryTitle.indent).toBeLessThan(0);
 
     const back = await page.locator('a.back-link').evaluate((element) => {
         const label = element.querySelector('.back-link__label');

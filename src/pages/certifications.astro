@@ -19,6 +19,8 @@ const groups = [...grouped.entries()]
         items: [...items].sort((a, b) => (a.issuedSort < b.issuedSort ? 1 : a.issuedSort > b.issuedSort ? -1 : 0))
     }))
     .sort((a, b) => issuerOrder.indexOf(a.issuer) - issuerOrder.indexOf(b.issuer));
+const endPunctuation = /[.!?。！？)）]$/;
+const needsPeriod = (text: string) => !endPunctuation.test(text);
 ---
 
 <BaseLayout
@@ -54,30 +56,31 @@ const groups = [...grouped.entries()]
                         <ul class="catalogue__items cert-list" role="list">
                             {group.items.map((cert) => (
                                 <li class="cert">
-                                    <div class="cert__main">
-                                        <h3 class="cert__title">{cert.title}</h3>
-                                        <p class="cert__meta">
-                                            {cert.issued}
-                                            {cert.credentialId && ` · Credential ID ${cert.credentialId}`}
-                                        </p>
-                                    </div>
+                                    <h3 class="cert__title">{cert.title}{needsPeriod(cert.title) && '.'}</h3>{' '}
+                                    <span class="cert__meta">
+                                        {cert.issued}
+                                        {cert.credentialId && ` · Credential ID ${cert.credentialId}`}
+                                    </span>
                                     {cert.url && (
-                                        <a
-                                            class="cert__link"
-                                            href={cert.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                        >
-                                            <span class="cert__link-inner">
-                                                <Icon
-                                                    name="lucide:arrow-up-right"
-                                                    class="cert__icon"
-                                                    aria-hidden="true"
-                                                />
-                                                <span>Credential</span>
-                                            </span>
-                                            <span class="sr-only"> (opens in a new tab)</span>
-                                        </a>
+                                        <>
+                                            {' '}
+                                            <a
+                                                class="cert__link"
+                                                href={cert.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                <span class="cert__link-inner">
+                                                    <Icon
+                                                        name="lucide:arrow-up-right"
+                                                        class="cert__icon"
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span>Credential</span>
+                                                </span>
+                                                <span class="sr-only"> (opens in a new tab)</span>
+                                            </a>
+                                        </>
                                     )}
                                 </li>
                             ))}

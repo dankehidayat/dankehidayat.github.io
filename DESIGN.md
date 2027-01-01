@@ -36,9 +36,9 @@ No gradients, shadows, tinted panels, dark mode, or secondary accents. The red a
 | --- | --- | --- | --- |
 | Name | `'Instrument Serif', Georgia, 'Iowan Old Style', 'Times New Roman', Times, serif` | 400 | `clamp(2.7rem, 1.4rem + 4.2vw, 4.5rem)` / 0.98, tracking `-0.02em` |
 | Reading / page headings | Instrument Serif stack | 400 | List-page masthead `.page-head__title` `clamp(2.4rem, 1rem + 3.8vw, 3.9rem)` / 0.98, tracking `-0.025em`; post title `clamp(2.2rem, 1rem + 3.2vw, 3.5rem)` / 1.05; note title `clamp(1.9rem, 1rem + 2.6vw, 3rem)` |
-| Page descriptions | Instrument Serif stack | 400 | `.page-head__desc` / `.page-desc` `clamp(1.32rem, 1.12rem + 0.65vw, 1.65rem)` / 1.4, max 37rem, tracking -0.005em, #444 |
+| Page descriptions | Sans stack | 400 | `.page-head__desc` / `.page-desc` `clamp(1.02rem, 0.96rem + 0.25vw, 1.12rem)` / 1.65, max 40rem, #444 |
 | Back button | Instrument Serif label + sans icon panel | 400 label | Label 1.08rem, tracking 0.005em; arrow panel 2.15rem × 1.65rem, 1px hairline border, accent Lucide arrow |
-| Reading titles in list | Instrument Serif stack | 400 | `clamp(1.12rem, 1.05rem + 0.35vw, 1.3rem)` / 1.32 |
+| Bibliography entries | Sans stack | 600 titles; 400 notes | Entry `.92rem` / 1.72; titles `.95rem` weight 600; group/year labels `.86rem` weight 600, tracking 0.02em; hanging indent 1.65rem (1.25rem mobile) |
 | Body / lead | `'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, Arial, sans-serif` | 400 | 16px base, line-height 1.65; lead `clamp(1.06rem, 0.97rem + 0.45vw, 1.28rem)`; leaf copy `clamp(1rem, 0.95rem + 0.2vw, 1.0625rem)` / 1.72, measure ≈ 36rem |
 | Margin labels / links | Instrument Serif stack | 400 regular | Main link 1.08rem / 1.45, tracking 0.005em; Certifications/Blog sublink 1rem; social group labels 0.95rem / 1.35, tracking 0.01em; all serif, no italics |
 | Reading placeholder | Instrument Serif | 400 regular | 1.18–1.42rem, muted |
@@ -53,7 +53,7 @@ No gradients, shadows, tinted panels, dark mode, or secondary accents. The red a
 - Home `.leaf`: `max-width: 64rem`, centered; desktop block padding tightened so the whole leaf and footer fit a 1440×900 viewport (measured scrollHeight 900).
 - Home leaf row: `grid-template-columns: minmax(0, 36rem) 14rem`; desktop row gap `0.75rem`, head margin `1.6rem`, and leaf block padding `clamp(1.1rem, 1.8vh, 1.75rem)`.
 - Inner pages (`reading-page`, `note-page`, `post-page`): `max-width: 64rem`; back button at top; same gutter.
-- Catalogue / ledger lists: each group is `8.5rem minmax(0, 40rem)` with the marginal label and a 1.6rem red tick above it; rows are borderless and use a two-column grid (title plus 14.5rem metadata column; 13.5rem title + description for Projects; title + 17rem description/meta for Blog). Groups are separated by `clamp(2rem, 4.5vw, 3.25rem)`.
+- Bibliography groups: each group is `8.5rem minmax(0, 40rem)` with the sans marginal label and a 1.6rem red tick above it; entries are hanging-indent paragraphs (`padding-left: 1.65rem; text-indent: -1.65rem; line-height: 1.72`) with no columns or row rules. Groups are separated by `clamp(2rem, 4.5vw, 3.25rem)`.
 - Note grid: `minmax(0, 36rem) 14rem` with body at left and links/notes at right. Post body: 40rem column.
 - Zero border radius, zero box shadow. Hairlines are 1px.
 
@@ -63,7 +63,7 @@ No gradients, shadows, tinted panels, dark mode, or secondary accents. The red a
 - **Tablet 861–1024px:** fluid padding and max width; catalogue margin label holds until 860px.
 - **≤ 860px:** every margin annotation folds beneath its paragraph with a hanging 1px red vertical rule and 32px left padding; row nudges are disabled and individual links still highlight on hover/focus. Other links wrap as compact icon+label rows. No horizontal scrolling at 320/390px.
 - Touch targets on mobile: main links, margin links, certification links, and back buttons have `min-height: 44px`.
-- Catalogue / ledger lists switch to a single column at ≤ 860px with the group label and red tick above items; long titles wrap inside the container and entries stack title above metadata. Certification rows stack at ≤ 640px.
+- Bibliography groups switch to a single column at ≤ 860px with the sans group label and red tick above items; entries reduce the hanging indent to 1.25rem and keep `min-height: 44px` for touch. Long titles wrap inside the container. Certification links reach 44px at ≤ 640px.
 
 ## 3. Page compositions
 
@@ -85,17 +85,17 @@ Every margin navigation link wraps its label and Lucide arrow icon in `.margin-n
 
 ### Shared inner masthead, page descriptions, lists, and back buttons
 
-Projects, Reading, Certifications, and Blog share `.page-head`: a 2.2rem red tick, a large serif title, and the page description set as a serif standfirst beneath the title (`.page-head__desc`: max 37rem, `clamp(1.32rem, 1.12rem + 0.65vw, 1.65rem)`, line-height 1.4, #444), closed by one hairline. The right-side description column is gone. The 404 description uses the same `.page-desc` treatment.
+Projects, Reading, Certifications, and Blog share `.page-head`: a 2.2rem red tick, a large serif title, and the page description set as a sans deck beneath the title (`.page-head__desc`: max 40rem, `clamp(1.02rem, 0.96rem + 0.25vw, 1.12rem)`, line-height 1.65, #444), closed by one hairline. The right-side description column is gone. The 404 description uses the same `.page-desc` treatment.
 
 Every interior page begins with the redesigned `.back-link`: a serif 1.08rem label (44px minimum target) beside a 2.15rem × 1.65rem hairline-outlined arrow panel holding a red Lucide arrow. Hover or focus fills the panel red, turns the arrow white, and nudges it 2px left; the label turns red.
 
-List pages drop the old border-per-row catalogue. Groups are spaced as airy blocks; each marginal group label carries its own 1.6rem red tick. Entries use a ledger layout — serif title in one column and sans metadata/description in a second column on desktop — with no row separators. Reading rows place the English title and creator in the right column; Project rows place the short description there; Blog rows place description, date, and reading time there; Certifications keep the title/meta block left and the Credential link right. On mobile every entry collapses to a stacked title and metadata block. Hover shifts the entry 3px and underlines the title in accent; no horizontal rules or cards.
+List pages use an **annotated-bibliography** layout. Groups are spaced as airy blocks; each sans marginal group label carries its own 1.6rem red tick. Every entry is a hanging-indent paragraph: the bold sans title starts flush at the column edge, a period follows (skipped when the title already ends in punctuation), and the sans description/metadata continues inline with wrapped lines indented 1.65rem. There are no columns, row separators, arrows, or cards. Project entries read `Title. Description.`; Reading entries read `Title. English title · Creator.`; Blog entries read `Title. Description · Date · N min read`; Certification entries read `Title. Date · Credential ID Credential ↗` with an inline underlined credential link. Hover only turns the title accent and underlines it; entries do not shift.
 
 ### Reading `/reading/`
 
 - Back button: arrow panel + “Danke Hidayat”.
-- Masthead: title `Reading` with page description below as serif standfirst — “Collection of books that I’ve read across the year. I’m writing my own reviews as I go, so some pages only have a title and a name for now.”
-- Groups by category (manga, light novels, anime, fiction, letters & non-fiction, romance — non-empty only). Group label is roman serif in the left margin with a red tick above; entries form a borderless ledger with serif title left and English title + creator in the right column. No covers, ratings, badges, counts, or numbered counters.
+- Masthead: title `Reading` with sans page description below — “Collection of books that I’ve read across the year. I’m writing my own reviews as I go, so some pages only have a title and a name for now.”
+- Groups by category (manga, light novels, anime, fiction, letters & non-fiction, romance — non-empty only). Group label is sans semibold in the left margin with a red tick above; entries form hanging-indent bibliography paragraphs with a bold sans title followed by English title and creator separated by a middle dot. No covers, ratings, badges, counts, numbered counters, row rules, or columns.
 - All 35 source entries are public; `src/lib/shelf.ts` no longer filters wording.
 
 ### Reading note `/reading/[slug]/`
@@ -109,26 +109,26 @@ List pages drop the old border-per-row catalogue. Groups are spaced as airy bloc
 
 ### Projects `/projects/` and `/projects/[slug]/`
 
-- Index: back button + `.page-head` with title `Projects` and serif standfirst description “These are the collection of my projects. Active or abandoned, they are all proof of the creation that I made.” No Certifications link appears on this page. Year groups (2026, 2025, 2024, 2023) use borderless ledger rows: roman year with red tick in the margin, project title in the middle column, short description in the right column. The 2026 group now holds Hatsuboshi Gakuen Tribute (Dec 2026) and Selene (Jul 2026). Tech stacks are not listed on the index; they live under `Built with` on detail pages.
+- Index: back button + `.page-head` with title `Projects` and sans description “These are the collection of my projects. Active or abandoned, they are all proof of the creation that I made.” No Certifications link appears on this page. Year groups (2026, 2025, 2024, 2023) use sans year labels with red ticks in the margin, followed by hanging-indent bibliography paragraphs: bold sans project title, period, then short description inline. The 2026 group holds Hatsuboshi Gakuen Tribute (Dec 2026) and Selene (Jul 2026). Tech stacks are not listed on the index; they live under `Built with` on detail pages.
 - Detail: back button + “Projects”, serif title, month/year, rendered project Markdown, right margin with serif `Details` (plain facts), `Built with` (tool list), `Links`; plain previous/next pager with Lucide arrows and underline. Hatsuboshi Gakuen Tribute links its live site and GitHub repository; Startpage search links `https://search.dankehidayat.my.id/` and its repository.
 - All project index descriptions, body paragraphs, and Details bullets are written in Danke's plain first-person voice so a general reader can follow them; heavy technical terms live only in the `Built with` tool list.
 - No screenshots, cards, counters, or work-experience timeline.
 
 ### Certifications `/certifications/`
 
-- Back button + `.page-head`: title `Certifications` with serif standfirst “These are certificates I’ve collected so far, slowly and gradually learning more experiences across the year.”
-- Groups IBM, EDUCBA, Cisco with the shared red-tick marginal label; certificates sorted newest first in borderless ledger rows with serif title and sans meta on the left and a `Credential` link with Lucide `arrow-up-right` and a shared underline on the right for the nine entries with URLs. No resume, education, or work history.
+- Back button + `.page-head`: title `Certifications` with sans description “These are certificates I’ve collected so far, slowly and gradually learning more experiences across the year.”
+- Groups IBM, EDUCBA, Cisco with the shared red-tick sans marginal label; certificates sorted newest first as hanging-indent bibliography paragraphs with bold sans title, sans date/credential ID, and an inline underlined `Credential` link with Lucide `arrow-up-right` for the nine entries with URLs. No resume, education, or work history.
 
 ### Blog `/blog/` and `/blog/[slug]/`
 
-- Index: back button + `.page-head` with title `Blog` and serif standfirst “My article and opinion about everything”. Published posts are grouped by year as borderless ledger rows (serif title left; description, date, and reading time right). With no published posts yet, the page ends cleanly after the masthead.
-- Post page: back button + `.post-head` with meta line (date · reading time), large serif title, serif standfirst description, plain tag line, then `.post-body` prose (serif headings, lists, red-ruled blockquote, light Shiki code blocks), optional updated date, and newer/older pager.
+- Index: back button + `.page-head` with title `Blog` and sans description “My article and opinion about everything”. Published posts are grouped by year as hanging-indent bibliography paragraphs (bold sans title, period, description, middle dots, date, and reading time). With no published posts yet, the page ends cleanly after the masthead.
+- Post page: back button + `.post-head` with meta line (date · reading time), large serif title, sans description, plain tag line, then `.post-body` prose (serif headings, lists, red-ruled blockquote, light Shiki code blocks), optional updated date, and newer/older pager.
 - Blog system: MDX content collection with title, description, publishDate, updatedDate, tags, draft, seo; `src/content/blog/_template.md` is a hidden draft template; drafts are hidden unless `PUBLIC_PREVIEW_DRAFTS=true`; `src/lib/blog.ts` handles sorting, filtering, date formatting, grouping, and reading time; `/rss.xml` is generated through `@astrojs/rss` and linked from every page head.
 - No post is published yet; the blog starts from zero.
 
 ### 404
 
-- Reuses `.leaf.leaf--missing`: Instrument Serif `This page is not here.`, red rule, serif standfirst description “I might have moved it around while tidying up, or the link could be wrong. You can head back to the front page.” via `.page-desc`, and the redesigned back button labelled “Back to Danke Hidayat”. `noindex`.
+- Reuses `.leaf.leaf--missing`: Instrument Serif `This page is not here.`, red rule, sans description “I might have moved it around while tidying up, or the link could be wrong. You can head back to the front page.” via `.page-desc`, and the redesigned back button labelled “Back to Danke Hidayat”. `noindex`.
 
 ## 4. Motion
 
@@ -186,7 +186,7 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `src/pages/blog/[slug].astro`: renders published MDX posts with metadata, description, tags, updated date, and newer/older links.
 - `src/pages/rss.xml.ts`: `@astrojs/rss` feed for published posts, generated with `context.site`.
 - `astro.config.mjs`: static output, `PUBLIC_SITE_URL` fallback, trailing slash always, compressed HTML, inline stylesheets auto, `markdown.shikiConfig.theme = 'github-light'`, integrations `mdx()`, `sitemap()`, `icon()`. No redirects.
-- `src/styles/site.css`: only stylesheet (~20.7 KB raw, ~4.4 KB gzip, 20,705 / 4,442 bytes at last build); no `font-style: italic` rules remain.
+- `src/styles/site.css`: only stylesheet (~20.5 KB raw, ~4.4 KB gzip, 20,543 / 4,395 bytes at last build); no `font-style: italic` rules remain.
 - `public/fonts/`: Instrument Serif roman WOFF2 (15 KB) + OFL license. `public/favicon.svg`: generated from the Lucide `book-open` glyph with accent stroke (`#900000`). It is no longer the `notebook-pen` note icon.
 - No images, media manifest, video, or script directories remain.
 - Build output: 49 pages plus `/rss.xml`, 56 files, ~468 KB total; zero JS files.
@@ -201,7 +201,7 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `pnpm test` — 39 Playwright tests pass across desktop and mobile (320/390/768/1440), reduced-motion project, keyboard/a11y, footer AA contrast, smoke, roman/no-unicode-arrow checks, social-label typography, brand-coloured flat Other links, margin-label serif consistency, isolated hover accents, project/certification/blog checks, RSS feed check, page-description/back-button check, 404 checks.
 - Blog post route, index listing, prose styles, mobile layout, and RSS item output were verified against a temporary unpublished fixture during development, then the fixture was removed; the shipped blog is intentionally empty.
 - Home measured 900px scrollHeight at 1440×900, footer bottom exactly 900.
-- Screenshots inspected at 1440×900 and 390×844 for home (default and hover), projects index and detail, certifications, reading index and note, blog index and post template, and 404: book-title mastheads with serif standfirst descriptions, outlined-arrow back buttons, borderless ledger rows, Lucide arrows inside shared underlines, serif margin notes with Blog nested under Reading, brand-coloured flat social icons with no underlines/hover, no italics, and the home leaf plus footer still fitting 900px.
+- Screenshots inspected at 1440×900 and 390×844 for home (default and hover), projects index and detail, certifications, reading index and note, blog index and post template, and 404: book-title mastheads with sans page descriptions, outlined-arrow back buttons, annotated-bibliography hanging-indent paragraphs with sans titles/years/groups, Lucide arrows inside shared underlines, serif margin notes with Blog nested under Reading, brand-coloured flat social icons with no underlines/hover, no italics, and the home leaf plus footer still fitting 900px.
 - Impeccable detector (`detect.mjs --json`) run; see build verdict.
 - Browser edge: `@view-transition` is progressive enhancement; unsupported browsers get instant navigation with no loss of content.
 
