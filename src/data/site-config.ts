@@ -3,6 +3,7 @@ export type SiteLink = {
     href?: string;
     handle?: string;
     icon: string;
+    brandColor?: string;
 };
 
 export type LinkGroup = {
@@ -20,32 +21,59 @@ export const siteConfig = {
         {
             label: 'Danke Hidayat',
             links: [
-                { label: 'GitHub', href: 'https://github.com/dankehidayat', icon: 'simple-icons:github' },
-                { label: 'Bluesky', href: 'https://bsky.app/profile/dankehidayat.my.id', icon: 'simple-icons:bluesky' },
-                { label: 'Email', href: 'mailto:contact@dankehidayat.my.id', icon: 'lucide:mail' }
+                {
+                    label: 'GitHub',
+                    href: 'https://github.com/dankehidayat',
+                    icon: 'simple-icons:github',
+                    brandColor: '#24292f'
+                },
+                {
+                    label: 'Bluesky',
+                    href: 'https://bsky.app/profile/dankehidayat.my.id',
+                    icon: 'simple-icons:bluesky',
+                    brandColor: '#0285ff'
+                },
+                {
+                    label: 'Email',
+                    href: 'mailto:contact@dankehidayat.my.id',
+                    icon: 'lucide:mail',
+                    brandColor: '#900000'
+                }
             ]
         },
         {
             label: 'Nishimiya',
             links: [
-                { label: 'AniList', href: 'https://anilist.co/user/Nishihime/', icon: 'simple-icons:anilist' },
+                {
+                    label: 'AniList',
+                    href: 'https://anilist.co/user/Nishihime/',
+                    icon: 'simple-icons:anilist',
+                    brandColor: '#02a9ff'
+                },
                 {
                     label: 'AO3',
                     href: 'https://archiveofourown.org/users/nishimiya',
-                    icon: 'simple-icons:archiveofourown'
+                    icon: 'simple-icons:archiveofourown',
+                    brandColor: '#990000'
                 },
-                { label: 'GitHub', href: 'https://github.com/nishimi-ya', icon: 'simple-icons:github' },
+                {
+                    label: 'GitHub',
+                    href: 'https://github.com/nishimi-ya',
+                    icon: 'simple-icons:github',
+                    brandColor: '#24292f'
+                },
                 {
                     label: 'teal.fm',
                     href: 'https://teal.fm/profile/nishi-miya.bsky.social',
-                    icon: 'lucide:music-2'
+                    icon: 'lucide:music-2',
+                    brandColor: '#0d7d7d'
                 },
                 {
-                    label: 'libre.fm',
-                    href: 'https://libre.fm/user/nishimiya',
-                    icon: 'lucide:music-2'
-                },
-                { label: 'Discord', handle: 'nishimiya2438', icon: 'simple-icons:discord' }
+                    label: 'Discord',
+                    handle: 'nishimiya2438',
+                    icon: 'simple-icons:discord',
+                    brandColor: '#5865f2'
+                }
             ]
         }
     ] satisfies readonly LinkGroup[]

@@ -39,7 +39,7 @@ test('skip link is the first tab stop and reaches main', async ({ page }) => {
 
 test('home links are reachable by keyboard with a visible focus ring', async ({ page }) => {
     await page.goto('/');
-    const reading = page.locator('.margin-note--reading a');
+    const reading = page.locator('.margin-note--reading a[href="/reading/"]');
     await reading.focus();
     const outline = await reading.evaluate((element) => {
         const style = getComputedStyle(element);

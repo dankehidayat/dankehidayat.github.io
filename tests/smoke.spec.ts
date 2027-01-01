@@ -70,23 +70,25 @@ test('hovering a margin link only accents that link', async ({ page }) => {
 
 test('home links to margin notes and split Other links', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.margin-note--reading a')).toHaveAttribute('href', '/reading/');
+    const readingNote = page.locator('.margin-note--reading');
+    await expect(readingNote.locator('a[href="/reading/"]')).toBeVisible();
+    await expect(readingNote.locator('a[href="/blog/"]')).toBeVisible();
+    await expect(page.locator('.margin-note--blog')).toHaveCount(0);
     await expect(page.locator('.margin-note--projects a').first()).toHaveAttribute('href', '/projects/');
     await expect(page.locator('.margin-note--projects a').last()).toHaveAttribute('href', '/certifications/');
-    await expect(page.locator('.margin-note--blog a')).toHaveAttribute('href', '/blog/');
     await expect(page.locator('a[href="https://archiveofourown.org/users/nishimiya"]')).not.toHaveCount(0);
 
     // Margin navigations use proper arrow icons rather than unicode arrows or extra leading icons.
     await expect(page.locator('svg.margin-note__arrow')).toHaveCount(4);
     await expect(page.locator('.margin-note--projects .margin-note__icon')).toHaveCount(0);
-    await expect(page.locator('.margin-note--reading .margin-note__icon')).toHaveCount(0);
-    await expect(page.locator('.margin-note--blog .margin-note__icon')).toHaveCount(0);
+    await expect(readingNote.locator('.margin-note__icon')).toHaveCount(0);
 
     const otherLinks = page.locator('.margin-note--links');
     await expect(otherLinks).toContainText('Other links');
     await expect(otherLinks).toContainText('Danke Hidayat');
     await expect(otherLinks).toContainText('Nishimiya');
     await expect(otherLinks).toContainText('nishimiya2438');
+    await expect(otherLinks).not.toContainText('libre.fm');
 
     const hrefs = await otherLinks.locator('a').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
     expect(hrefs).toEqual(
@@ -97,13 +99,52 @@ test('home links to margin notes and split Other links', async ({ page }) => {
             'https://anilist.co/user/Nishihime/',
             'https://archiveofourown.org/users/nishimiya',
             'https://github.com/nishimi-ya',
-            'https://teal.fm/profile/nishi-miya.bsky.social',
-            'https://libre.fm/user/nishimiya'
+            'https://teal.fm/profile/nishi-miya.bsky.social'
         ])
     );
-    expect(hrefs).toHaveLength(8);
-    await expect(otherLinks).toContainText('libre.fm');
+    expect(hrefs).toHaveLength(7);
     await expect(page.locator('a[href="/work/"], a[href="/colophon/"]')).toHaveCount(0);
+});
+
+test('Other links have no underline or hover change and use brand icon colours', async ({ page }) => {
+    await page.goto('/');
+    const links = page.locator('.margin-note__list a');
+    const info = await links.evaluateAll((elements) =>
+        elements.map((element) => {
+            const style = getComputedStyle(element);
+            const icon = element.querySelector('.margin-note__icon');
+            const iconStyle = getComputedStyle(icon!);
+            return {
+                color: style.color,
+                decoration: style.textDecorationLine,
+                iconColor: iconStyle.color,
+                iconTransform: iconStyle.transform
+            };
+        })
+    );
+    expect(info.length).toBe(7);
+    for (const item of info) {
+        expect(item.decoration).toBe('none');
+        expect(item.iconColor).not.toBe('rgb(102, 102, 102)');
+    }
+    expect(new Set(info.map((item) => item.iconColor)).size).toBeGreaterThanOrEqual(4);
+
+    const first = links.first();
+    const read = () =>
+        first.evaluate((element) => {
+            const icon = element.querySelector('.margin-note__icon');
+            const iconStyle = getComputedStyle(icon!);
+            return {
+                color: getComputedStyle(element).color,
+                decoration: getComputedStyle(element).textDecorationLine,
+                iconColor: iconStyle.color,
+                iconTransform: iconStyle.transform
+            };
+        });
+    const rest = await read();
+    await first.hover();
+    await page.waitForTimeout(150);
+    expect(await read()).toEqual(rest);
 });
 
 test('social group labels use the margin serif with room to breathe', async ({ page }) => {

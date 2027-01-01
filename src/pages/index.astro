@@ -53,7 +53,7 @@ import { siteConfig } from '../data/site-config';
                     Dream!, and Gakuen Idolmaster.
                 </p>
             </div>
-            <aside class="margin-note margin-note--reading" aria-label="Reading">
+            <aside class="margin-note margin-note--reading" aria-label="Reading and blog">
                 <a class="margin-note__link" href="/reading/">
                     <span class="margin-note__inner">
                         <span class="margin-note__label">Reading</span>
@@ -61,26 +61,23 @@ import { siteConfig } from '../data/site-config';
                     </span>
                 </a>
                 <p class="margin-note__text">Collection of books that I&rsquo;ve read across the year.</p>
+                <a class="margin-note__sublink" href="/blog/">
+                    <span class="margin-note__inner margin-note__inner--sub">
+                        <span>Blog</span>
+                        <Icon
+                            name="lucide:arrow-right"
+                            class="margin-note__arrow margin-note__arrow--small"
+                            aria-hidden="true"
+                        />
+                    </span>
+                </a>
+                <p class="margin-note__text margin-note__text--sub">My article and opinion about everything</p>
             </aside>
         </div>
 
         <div class="leaf__row" style="--delay: 240ms">
             <div class="leaf__text">
                 <p>Lots of random stuff will be added gradually on my website.</p>
-            </div>
-            <aside class="margin-note margin-note--blog" aria-label="Blog">
-                <a class="margin-note__link" href="/blog/">
-                    <span class="margin-note__inner">
-                        <span class="margin-note__label">Blog</span>
-                        <Icon name="lucide:arrow-right" class="margin-note__arrow" aria-hidden="true" />
-                    </span>
-                </a>
-                <p class="margin-note__text">My article and opinion about everything</p>
-            </aside>
-        </div>
-
-        <div class="leaf__row" style="--delay: 320ms">
-            <div class="leaf__text">
                 <p>And here are my links if you want to find me somewhere else.</p>
             </div>
             <nav class="margin-note margin-note--links" aria-label="Other links">
@@ -97,6 +94,7 @@ import { siteConfig } from '../data/site-config';
                                                 href={link.href}
                                                 target={link.href.startsWith('http') ? '_blank' : undefined}
                                                 rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                                                style={link.brandColor ? `--brand-color: ${link.brandColor}` : undefined}
                                             >
                                                 <Icon name={link.icon} class="margin-note__icon" aria-hidden="true" />
                                                 <span>{link.label}</span>
@@ -105,7 +103,10 @@ import { siteConfig } from '../data/site-config';
                                                 )}
                                             </a>
                                         ) : (
-                                            <span class="link-static">
+                                            <span
+                                                class="link-static"
+                                                style={link.brandColor ? `--brand-color: ${link.brandColor}` : undefined}
+                                            >
                                                 <Icon name={link.icon} class="margin-note__icon" aria-hidden="true" />
                                                 <span>{link.label}</span>
                                                 <span class="link-static__handle">{link.handle}</span>

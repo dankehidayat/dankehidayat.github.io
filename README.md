@@ -2,7 +2,7 @@
 
 Personal site of Danke Hidayat. One white book leaf with a short note, reading list, projects, certifications, and a blog ready for its first post.
 
-- **Home** (`/`) — name, four short paragraphs, and margin annotations: Projects, Certifications, Reading, Blog, and Other links.
+- **Home** (`/`) — name, four short paragraphs, and margin annotations: Projects (+ Certifications), Reading (+ Blog), and Other links.
 - **Reading** (`/reading/`) — a grouped typographic list of all 35 yuri manga, light novels, anime, and other books kept in the collection.
 - **Reading notes** (`/reading/[slug]/`) — title, creator, category and status, a links margin, and a placeholder until Danke's own review is written.
 - **Projects** (`/projects/` and `/projects/[slug]/`) — eight project records grouped by year.
@@ -16,7 +16,7 @@ No work experience, résumé, project screenshots, images, video, analytics, coo
 
 **Margin Notes.** Everything sits on one white sheet. Instrument Serif sets the name, page headings, reading titles, and every margin annotation; Lucida Grande / Lucida Sans Unicode / Verdana set body copy, list metadata, and social link labels. Ink is `#2a2a2a`, rules are `#ddd`, and a single `#900` red is the only accent. Small icons come from `astro-icon` using the Simple Icons and Lucide sets. No cards, badges, shadows, rounded corners, or colored panels.
 
-The reading column is `minmax(0, 36rem)` with a `14rem` margin column beside it. On hover or keyboard focus inside a row, its faint red vertical rule deepens and the annotation nudges four pixels. Each link and arrow handles its own underline and accent on hover, without highlighting sibling links. Below `860px` the margin notes fold beneath their paragraphs with a hanging red rule. On desktop the home leaf fits inside a 1440x900 viewport and centers vertically on taller screens.
+The reading column is `minmax(0, 36rem)` with a `14rem` margin column beside it. On hover or keyboard focus inside a row, its faint red vertical rule deepens and the annotation nudges four pixels. Each navigation link and arrow handles its own underline and accent on hover, without highlighting sibling links. Social links in Other links are plain (no underline and no hover change) and each icon keeps its own brand colour. Below `860px` the margin notes fold beneath their paragraphs with a hanging red rule. On desktop the home leaf fits inside a 1440x900 viewport and centers vertically on taller screens.
 
 Inner pages share a book-title masthead: a short red tick, a large serif title, and the page description set as a serif standfirst beneath it, closed by one hairline. The back button is a serif label beside a small outlined arrow panel that fills red and nudges the arrow left on hover or focus. Projects, Reading, Certifications, and Blog lists are borderless ledgers: a marginal group label with its own red tick, serif entry titles, and a second column for sans metadata or descriptions. The Projects page uses short plain descriptions, not tech stacks, and does not link to Certifications.
 

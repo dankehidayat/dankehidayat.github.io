@@ -1171,16 +1171,8 @@ a:focus-visible {
     width: 0.95rem;
     height: 0.95rem;
     flex: none;
-    color: var(--muted);
-    transition:
-        color 0.22s ease,
-        transform 0.45s var(--ease);
-}
-
-.margin-note__list a:hover .margin-note__icon,
-.margin-note__list a:focus-visible .margin-note__icon {
-    color: var(--accent);
-    transform: translateX(1px);
+    color: var(--brand-color, var(--muted));
+    transition: none;
 }
 
 .margin-note__sublink {
@@ -1206,6 +1198,11 @@ a:focus-visible {
 .margin-note__sublink:hover .margin-note__inner,
 .margin-note__sublink:focus-visible .margin-note__inner {
     border-color: currentColor;
+}
+
+.margin-note__text--sub {
+    margin-top: 0.15rem;
+    font-size: 0.92rem;
 }
 
 .margin-note__label--static {
@@ -1261,11 +1258,23 @@ a:focus-visible {
     font-size: 0.78rem;
     line-height: 1.35;
     color: var(--ink);
+    text-decoration: none;
+}
+
+.margin-note__list a {
+    transition: none;
+}
+
+.margin-note__list a:hover,
+.margin-note__list a:focus-visible {
+    color: var(--ink);
+    text-decoration: none;
 }
 
 .margin-note__list .margin-note__icon {
     width: 0.82rem;
     height: 0.82rem;
+    color: var(--brand-color, var(--muted));
 }
 
 .link-static {
@@ -1476,8 +1485,6 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .margin-note__list a:hover .margin-note__icon,
-    .margin-note__list a:focus-visible .margin-note__icon,
     .margin-note__link:hover .margin-note__arrow,
     .margin-note__link:focus-visible .margin-note__arrow,
     .margin-note__sublink:hover .margin-note__arrow,

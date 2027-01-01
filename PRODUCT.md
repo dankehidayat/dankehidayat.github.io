@@ -19,7 +19,7 @@ A small personal site for Danke Hidayat. It opens with a plain first-person note
 
 ## Routes
 
-- `/` — name, four short notes, margin annotations for Projects/Certifications, Reading, Blog, and Other links (grouped Danke Hidayat / Nishimiya).
+- `/` — name, four short paragraphs, margin annotations for Projects (+ Certifications), Reading (+ Blog), and Other links (grouped Danke Hidayat / Nishimiya).
 - `/reading/` — grouped typographic list of all 35 source entries.
 - `/reading/[slug]/` — title, optional English title, creator, category/status line, review placeholder (or MDX body when written), links margin, previous/next.
 - `/projects/` — eight projects grouped by year with short plain descriptions; no Certifications link on this page.
@@ -39,12 +39,12 @@ No work-experience timeline, résumé, project screenshots, `/work/`, colophon, 
 - **Projects:** eight records (`hatsuboshi-gakuen-tribute`, `selene`, `flowpoint-next`, `flora`, `neon`, `eco-office`, `ecobin-sorter`, `hydrolevi`), with tech stacks and outbound links. The Hatsuboshi Gakuen Tribute record links its live fan site and GitHub repository. Index descriptions, body notes, and right-margin Details bullets are written in plain first-person language for a general audience, keeping only the tool names under Built with.
 - **Certifications:** eleven entries from `src/data/certifications.ts`, grouped IBM / EDUCBA / Cisco, newest first; nine have credential links. Intro: “These are certificates I’ve collected so far, slowly and gradually learning more experiences across the year.” Work experience is intentionally excluded.
 - **Blog:** starts empty; `/blog/` shows the description “My article and opinion about everything” and no posts. `src/content/blog/_template.md` is a hidden draft; drafts stay hidden unless `PUBLIC_PREVIEW_DRAFTS=true`. Published posts are sorted newest first, grouped by year, show date, reading time, description, tags, updated date, and newer/older links, and are included in `/rss.xml`.
-- **Other links:** `Danke Hidayat` — GitHub, Bluesky, Email; `Nishimiya` — AniList, AO3 profile, GitHub (`nishimi-ya`), teal.fm, libre.fm, Discord handle `nishimiya2438`. AO3 works and NSFW material are not listed.
+- **Other links:** `Danke Hidayat` — GitHub, Bluesky, Email; `Nishimiya` — AniList, AO3 profile, GitHub (`nishimi-ya`), teal.fm, Discord handle `nishimiya2438`. AO3 works and NSFW material are not listed. Each social icon uses its own brand colour; links have no underline and no hover change.
 - No fabricated metrics, clients, testimonials, publications, work history, or personal routines.
 
 ## Design world
 
-- **Margin Notes, refined:** one white sheet. Instrument Serif sets the name, page headings, reading titles, and all margin annotations — main links, the Certifications sublink, descriptions, Other links, and the Danke Hidayat / Nishimiya group labels. Lucida Grande / Lucida Sans Unicode / Verdana set body text, list metadata, and social link labels. A small red rule sits under the name. Annotations live in a right margin column aligned to the paragraphs they annotate: Projects (+ Certifications), Reading, Blog, and Other links.
+- **Margin Notes, refined:** one white sheet. Instrument Serif sets the name, page headings, reading titles, and all margin annotations — main links, the Certifications sublink, descriptions, Other links, and the Danke Hidayat / Nishimiya group labels. Lucida Grande / Lucida Sans Unicode / Verdana set body text, list metadata, and social link labels. A small red rule sits under the name. Annotations live in a right margin column aligned to the paragraphs they annotate: Projects (+ Certifications), Reading (+ Blog), and Other links.
 - **Inner pages and descriptions:** Projects, Reading, Certifications, and Blog share a book-title masthead — short red tick, large serif title, and the page description set as a serif standfirst beneath the title (max 37rem, 1.32–1.65rem, line-height 1.4), closed by one hairline. Lists drop row borders and read as airy ledgers: a marginal group label with its own red tick, serif entry titles, and a second column of sans metadata or description. Mobile stacks title and metadata cleanly.
 - **Back button:** a serif label (1.08rem, 44px minimum target) beside a small outlined arrow panel (2.15rem × 1.65rem) with a red Lucide arrow. Hover or focus fills the panel red, turns the arrow white, and nudges it left 2px.
 - **Blog post:** small sans meta line (date · reading time), large serif title, serif standfirst description, plain tag line, sans prose column with serif headings, lists, red-ruled quotes, light Shiki code blocks, updated date, and the shared pager.
@@ -77,7 +77,7 @@ First person, neutral and plain, in Danke's own cadence: short declaratives brai
 - Motion is CSS-only: `leaf-in` entrance stagger, underline/arrow transitions, back-arrow nudge, vertical-rule accent and 4px annotation nudge on hover/focus, 160ms `@view-transition` fade where supported, all removed under `prefers-reduced-motion: reduce`.
 - Home fits inside 1440x900 (footer bottom at 900); centered on taller desktops; annotations fold below `860px`; no horizontal overflow from 320px up; 44px minimum touch targets on mobile.
 - Semantics: one `h1` per page, skip link, visible focus outline, `lang="en"`, labelled landmarks, accessible link names, external links tagged in screen-reader text.
-- Verification: `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` (38 Playwright tests: smoke, responsive, reduced-motion, keyboard/a11y), Impeccable detector, desktop/mobile screenshots.
+- Verification: `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` (39 Playwright tests: smoke, responsive, reduced-motion, keyboard/a11y), Impeccable detector, desktop/mobile screenshots.
 
 ## Out of scope
 

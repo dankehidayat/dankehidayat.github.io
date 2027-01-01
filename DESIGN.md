@@ -73,15 +73,15 @@ A single white sheet (`<article class="leaf">`):
 
 1. **Book head:** `<h1>Danke Hidayat</h1>` in Instrument Serif, followed by a short red rule and a faint full-width hairline. No subtitle, role, eyebrow, portrait, or logo.
 2. **Row 1 — greeting:** “Hello, welcome to my tiny corner on the internet. I’m a software developer with a clinical research background and the occasional DevOps on the side.” Margin: **Projects** link (serif regular label plus Lucide `arrow-right`, no leading icon) and “A collection of projects I’ve created during my college years and outside of college.”, plus a **Certifications** sublink with an arrow icon and no leading icon.
-3. **Row 2 — personal note:** yuri manga/novels/anime, AO3 writing under the pen name “Nishimiya” (AO3 inline link), favorite pairings (Saijou Claudine x Tendou Maya, Raika Suga x Miku Mahashi, Sayo Hikawa x Hina Hikawa), and multi-fandom line (Revue Starlight, BanG Dream!, Gakuen Idolmaster). Margin: **Reading** link with arrow icon only and “Collection of books that I’ve read across the year.”
-4. **Row 3 — gradual additions:** “Lots of random stuff will be added gradually on my website.” Margin: **Blog** link with arrow icon only and “My article and opinion about everything”.
-5. **Row 4 — links:** “And here are my links if you want to find me somewhere else.” Margin `<nav aria-label="Other links">`: static label **Other links**, then two groups. These are the only items with social icons:
+3. **Row 2 — personal note:** yuri manga/novels/anime, AO3 writing under the pen name “Nishimiya” (AO3 inline link), favorite pairings (Saijou Claudine x Tendou Maya, Raika Suga x Miku Mahashi, Sayo Hikawa x Hina Hikawa), and multi-fandom line (Revue Starlight, BanG Dream!, Gakuen Idolmaster). Margin: **Reading** link, “Collection of books that I’ve read across the year.”, then a **Blog** sublink snapped underneath with “My article and opinion about everything”.
+4. **Row 3 — additions and links:** “Lots of random stuff will be added gradually on my website.” and “And here are my links if you want to find me somewhere else.” Margin `<nav aria-label="Other links">`: static label **Other links**, then two groups. These are the only items with social icons:
    - `Danke Hidayat` — GitHub, Bluesky, Email.
-   - `Nishimiya` — AniList, AO3, GitHub (`nishimi-ya`), teal.fm, libre.fm, Discord handle `nishimiya2438` (static, not a link).
-   - Group labels use the margin serif (0.95rem, weight 400, line-height 1.4, letter-spacing 0.01em, muted ink), with 0.85rem between groups for breathing room.
-6. **Footer:** `© 2027 Danke Hidayat`.
+   - `Nishimiya` — AniList, AO3, GitHub (`nishimi-ya`), teal.fm, Discord handle `nishimiya2438` (static, not a link).
+   - Group labels use the margin serif (0.95rem, weight 400, line-height 1.35, letter-spacing 0.01em, muted ink), with 0.55rem between groups.
+   - Social links have no underline and no hover colour/icon change; each icon takes its own brand colour via `--brand-color` (GitHub #24292f, Bluesky #0285ff, Email #900000, AniList #02a9ff, AO3 #990000, teal.fm #0d7d7d, Discord #5865f2).
+5. **Footer:** `© 2027 Danke Hidayat`.
 
-Every margin navigation link wraps its label and Lucide arrow icon in `.margin-note__inner`; a single 1px bottom rule underlines the label and arrow together (`.margin-note__sublink` for Certifications). All margin labels, sublinks, descriptions, and group labels share the serif stack (Instrument Serif) with no italics, and Certifications uses the same serif at 1rem so it sits with Projects, Reading, and Blog instead of standing apart. Hover accents are scoped to the hovered link only, so hovering Certifications never colours Projects (and vice versa). Icons never appear on Projects, Reading, Blog, or Certifications rows; only social icons in Other links and arrow icons remain. Rows use `--delay` 80/160/240/320ms on a 0.58s `leaf-in` fade/4px rise. At 1440×900 the full leaf and footer fit exactly; taller viewports center the leaf.
+Every margin navigation link wraps its label and Lucide arrow icon in `.margin-note__inner`; a single 1px bottom rule underlines the label and arrow together (`.margin-note__sublink` for Certifications and Blog). All margin labels, sublinks, descriptions, and group labels share the serif stack (Instrument Serif) with no italics, and Certifications/Blog use the same serif at 1rem so they sit with Projects and Reading instead of standing apart. Hover accents are scoped to the hovered link only, so hovering Certifications never colours Projects (and vice versa). Icons never appear on Projects, Reading, Blog, or Certifications rows; only social icons in Other links and arrow icons remain. Rows use `--delay` 80/160/240ms on a 0.58s `leaf-in` fade/4px rise. At 1440×900 the full leaf and footer fit exactly; taller viewports center the leaf.
 
 ### Shared inner masthead, page descriptions, lists, and back buttons
 
@@ -136,7 +136,7 @@ All motion is CSS; the build emits zero JavaScript files.
 
 | Motion | Implementation | Timing / curve |
 | --- | --- | --- |
-| Page entrance | `@keyframes leaf-in` opacity 0→1, translateY 4px→0 | 0.58s `cubic-bezier(.22,1,.36,1)`; fill both; delays 0/80/160/240/320ms |
+| Page entrance | `@keyframes leaf-in` opacity 0→1, translateY 4px→0 | 0.58s `cubic-bezier(.22,1,.36,1)`; fill both; delays 0/80/160/240ms |
 | Underline / color links | 1px bottom-rule and color transitions; underline runs under label and arrow together; scoped to the hovered link only | 0.22s ease |
 | Vertical rule | Home margin note's faint red left rule deepens on row hover/focus-within; no horizontal connector line | 0.3s ease |
 | Annotation nudge | Home `.margin-note` translateX 0→4px on row hover/focus-within; inner-page `.note-margin` stays still | 0.45s `var(--ease)` |
@@ -170,14 +170,14 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - **Reading copy:** index intro in the same voice; reading notes say reviews are to be added instead of showing source synopses as reviews. 35 entries public. Ratings, badges, and notes are not rendered.
 - **Project / certification / blog / 404 copy:** plain first-person sentences, minimal punctuation, no marketing or clinical tone. Project bodies, index descriptions, and Details bullets are general-audience prose; blog description is “My article and opinion about everything”.
 - **Punctuation:** curly apostrophes in HTML; em dashes not used in visible copy; no exclamation marks.
-- **Outbound links:** eight links plus a Discord handle, split into `Danke Hidayat` (GitHub, Bluesky, Email) and `Nishimiya` (AniList, AO3, GitHub `nishimi-ya`, teal.fm, libre.fm, Discord).
+- **Outbound links:** seven links plus a Discord handle, split into `Danke Hidayat` (GitHub, Bluesky, Email) and `Nishimiya` (AniList, AO3, GitHub `nishimi-ya`, teal.fm, Discord).
 
 ## 7. Technical architecture
 
 - `src/layouts/BaseLayout.astro` begins `<body>` with the HTML direction contract comment (THESIS/OWN-WORLD/STORY/FIRST VIEWPORT/FORM/SEED `7aaade9e`/FINISH). It renders skip link, `<main id="main">`, `<SiteFooter />`; no JS.
 - `src/components/BaseHead.astro`: title, meta description, canonical, robots (`noindex, nofollow` when `PUBLIC_INDEXABLE=false` or `noindex` prop), white theme-color, Open Graph/Twitter, favicon `/favicon.svg`, sitemap link, RSS alternate link `/rss.xml`, single Instrument Serif roman preload.
 - `src/components/SiteFooter.astro`: single `© year Danke Hidayat` line.
-- `src/data/site-config.ts`: name, website, home-first-line description, `ao3Url`, two `linkGroups` with labels, hrefs/handles, and icon names (eight outbound links plus the Discord handle; Nishimiya includes GitHub `nishimi-ya` and libre.fm).
+- `src/data/site-config.ts`: name, website, home-first-line description, `ao3Url`, two `linkGroups` with labels, hrefs/handles, icon names, and brand colours (seven outbound links plus the Discord handle; Nishimiya includes GitHub `nishimi-ya`).
 - `src/data/projects.ts`: per-project tech arrays and links, including Hatsuboshi Gakuen Tribute's live site and GitHub repository.
 - `src/data/certifications.ts`: 11 certificates with issuer, dates, optional credential ID and URL; helpers sort newest first.
 - `src/content.config.ts`: Zod schemas for `blog`, `projects`, and `shelf` collections. 35 shelf MDX, 8 project MD files, and `src/content/blog/_template.md` as a hidden draft template.
@@ -186,7 +186,7 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `src/pages/blog/[slug].astro`: renders published MDX posts with metadata, description, tags, updated date, and newer/older links.
 - `src/pages/rss.xml.ts`: `@astrojs/rss` feed for published posts, generated with `context.site`.
 - `astro.config.mjs`: static output, `PUBLIC_SITE_URL` fallback, trailing slash always, compressed HTML, inline stylesheets auto, `markdown.shikiConfig.theme = 'github-light'`, integrations `mdx()`, `sitemap()`, `icon()`. No redirects.
-- `src/styles/site.css`: only stylesheet (~21.0 KB raw, ~4.5 KB gzip, 21,023 / 4,474 bytes at last build); no `font-style: italic` rules remain.
+- `src/styles/site.css`: only stylesheet (~21.0 KB raw, ~4.5 KB gzip, 21,016 / 4,480 bytes at last build); no `font-style: italic` rules remain.
 - `public/fonts/`: Instrument Serif roman WOFF2 (15 KB) + OFL license. `public/favicon.svg`: generated from the Lucide `book-open` glyph with accent stroke (`#900000`). It is no longer the `notebook-pen` note icon.
 - No images, media manifest, video, or script directories remain.
 - Build output: 49 pages plus `/rss.xml`, 56 files, ~468 KB total; zero JS files.
@@ -198,10 +198,10 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `pnpm lint` — pass.
 - `pnpm typecheck` — pass (0 errors, 0 warnings, 0 hints).
 - `CI=true pnpm build` — pass, 49 pages plus `/rss.xml`; no content warnings with the draft template present.
-- `pnpm test` — 38 Playwright tests pass across desktop and mobile (320/390/768/1440), reduced-motion project, keyboard/a11y, footer AA contrast, smoke, roman/no-unicode-arrow checks, social-label typography, margin-label serif consistency, isolated hover accents, project/certification/blog checks, RSS feed check, page-description/back-button check, 404 checks.
+- `pnpm test` — 39 Playwright tests pass across desktop and mobile (320/390/768/1440), reduced-motion project, keyboard/a11y, footer AA contrast, smoke, roman/no-unicode-arrow checks, social-label typography, brand-coloured flat Other links, margin-label serif consistency, isolated hover accents, project/certification/blog checks, RSS feed check, page-description/back-button check, 404 checks.
 - Blog post route, index listing, prose styles, mobile layout, and RSS item output were verified against a temporary unpublished fixture during development, then the fixture was removed; the shipped blog is intentionally empty.
 - Home measured 900px scrollHeight at 1440×900, footer bottom exactly 900.
-- Screenshots inspected at 1440×900 and 390×844 for home (default and hover), projects index and detail, certifications, reading index and note, blog index and post template, and 404: book-title mastheads with serif standfirst descriptions, outlined-arrow back buttons, borderless ledger rows, Lucide arrows inside shared underlines, serif margin notes, no italics, social icons only in Other links, and the home leaf plus footer still fitting 900px.
+- Screenshots inspected at 1440×900 and 390×844 for home (default and hover), projects index and detail, certifications, reading index and note, blog index and post template, and 404: book-title mastheads with serif standfirst descriptions, outlined-arrow back buttons, borderless ledger rows, Lucide arrows inside shared underlines, serif margin notes with Blog nested under Reading, brand-coloured flat social icons with no underlines/hover, no italics, and the home leaf plus footer still fitting 900px.
 - Impeccable detector (`detect.mjs --json`) run; see build verdict.
 - Browser edge: `@view-transition` is progressive enhancement; unsupported browsers get instant navigation with no loss of content.
 
