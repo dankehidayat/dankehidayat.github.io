@@ -72,8 +72,8 @@ No gradients, shadows, tinted panels, dark mode, or secondary accents. The red a
 A single white sheet (`<article class="leaf">`):
 
 1. **Book head:** `<h1>Danke Hidayat</h1>` in Instrument Serif, followed by a short red rule and a faint full-width hairline. No subtitle, role, eyebrow, portrait, or logo.
-2. **Row 1 — greeting:** “Hello, welcome to my tiny corner on the internet. I’m a software developer with a clinical research background and the occasional DevOps on the side.” Margin: **Projects** link (serif regular label plus Lucide `arrow-right`, no leading icon, no description) with a **Certifications** sublink inline after it.
-3. **Row 2 — personal note:** yuri manga/novels/anime, AO3 writing under the pen name “Nishimiya” (AO3 inline link), favorite pairings (Saijou Claudine x Tendou Maya, Raika Suga x Miku Mahashi, Sayo Hikawa x Hina Hikawa), and multi-fandom line (Revue Starlight, BanG Dream!, Gakuen Idolmaster). Margin: **Reading** link with a **Blog** sublink snapped inline after it. Neither has a description on the home page.
+2. **Row 1 — greeting:** “Hello, welcome to my tiny corner on the internet. I’m a software developer with a clinical research background and the occasional DevOps on the side.” Margin: **Projects** link (serif regular label plus Lucide `arrow-right`, no leading icon, no description) with a **Certifications** sublink stacked underneath.
+3. **Row 2 — personal note:** yuri manga/novels/anime, AO3 writing under the pen name “Nishimiya” (AO3 inline link), favorite pairings (Saijou Claudine x Tendou Maya, Raika Suga x Miku Mahashi, Sayo Hikawa x Hina Hikawa), and multi-fandom line (Revue Starlight, BanG Dream!, Gakuen Idolmaster). Margin: **Reading** link with a **Blog** sublink snapped underneath. Neither has a description on the home page.
 4. **Row 3 — additions and links:** “Lots of random stuff will be added gradually on my website.” and “And here are my links if you want to find me somewhere else.” Margin `<nav aria-label="Other links">`: static label **Other links**, then two groups. These are the only items with social icons:
    - `Danke Hidayat` — GitHub, Bluesky, Email.
    - `Nishimiya` — AniList, AO3, GitHub (`nishimi-ya`), teal.fm, Discord handle `nishimiya2438` (static, not a link).
@@ -186,7 +186,7 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `src/pages/blog/[slug].astro`: renders published MDX posts with metadata, description, tags, updated date, and newer/older links.
 - `src/pages/rss.xml.ts`: `@astrojs/rss` feed for published posts, generated with `context.site`.
 - `astro.config.mjs`: static output, `PUBLIC_SITE_URL` fallback, trailing slash always, compressed HTML, inline stylesheets auto, `markdown.shikiConfig.theme = 'github-light'`, integrations `mdx()`, `sitemap()`, `icon()`. No redirects.
-- `src/styles/site.css`: only stylesheet (~20.7 KB raw, ~4.4 KB gzip, 20,683 / 4,426 bytes at last build); no `font-style: italic` rules remain.
+- `src/styles/site.css`: only stylesheet (~20.7 KB raw, ~4.4 KB gzip, 20,705 / 4,442 bytes at last build); no `font-style: italic` rules remain.
 - `public/fonts/`: Instrument Serif roman WOFF2 (15 KB) + OFL license. `public/favicon.svg`: generated from the Lucide `book-open` glyph with accent stroke (`#900000`). It is no longer the `notebook-pen` note icon.
 - No images, media manifest, video, or script directories remain.
 - Build output: 49 pages plus `/rss.xml`, 56 files, ~468 KB total; zero JS files.

@@ -227,7 +227,8 @@ a:focus-visible {
 }
 
 .margin-note__link {
-    display: inline-flex;
+    display: flex;
+    width: fit-content;
     align-items: center;
     min-height: 2rem;
     font-family: var(--serif);
@@ -1157,7 +1158,8 @@ a:focus-visible {
 }
 
 .margin-note__sublink {
-    display: inline-flex;
+    display: flex;
+    width: fit-content;
     align-items: center;
     min-height: 1.9rem;
     margin-top: 0.12rem;
