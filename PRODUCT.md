@@ -29,7 +29,7 @@ No `/work/`, project pages, colophon, archive, tag pages, or redirects. Old URLs
 ## Content truth
 
 - First-person facts only: development and operations side by side; reading mostly manga with anime and light novels; a plain list of what is finished and in progress.
-- Reading collection: 35 MDX entries in `src/content/shelf/`. Entries whose title, creator, description, note, or body contains explicit yuri or GL wording are filtered out of public pages in `src/lib/shelf.ts`, leaving 29 public entries. Ratings, badges, and favourite flags may exist in content data but are not displayed on the public reading index or note pages.
+- Reading collection: 35 MDX entries in `src/content/shelf/`. Entries whose title, creator, description, note, or body contains explicit yuri or GL wording are filtered out of public pages in `src/lib/shelf.ts`, leaving 28 public entries. Ratings, badges, and favourite flags may exist in content data but are not displayed on the public reading index or note pages.
 - Links: GitHub `https://github.com/dankehidayat`, Bluesky `https://bsky.app/profile/dankehidayat.my.id`, AniList `https://anilist.co/user/Nishihime/`, Email `mailto:contact@dankehidayat.my.id`.
 - No fabricated metrics, clients, testimonials, projects, publications, or personal routines.
 
@@ -37,7 +37,7 @@ No `/work/`, project pages, colophon, archive, tag pages, or redirects. Old URLs
 
 - **Margin Notes:** a single white sheet. The name sits at the head of a reading column in Georgia serif, followed by a short red rule. Body text is Lucida Grande / Lucida Sans Unicode / Verdana. Two annotations live in the right margin, aligned to the sentences they annotate: **Reading** and **Elsewhere**.
 - **Interaction:** hovering or focusing a leaf row draws a thin red hairline across the gutter and nudges the annotation a few pixels. On small screens the annotations fold beneath their paragraphs with a hanging red rule.
-- **Palette:** white `#ffffff`, ink `#2a2a2a` (`#333` body copy), strong `#1c1c1c`, muted `#666666`, faint `#8b8b8b`, rules `#dddddd` / `#efefef`, accent `#900000`.
+- **Palette:** white `#ffffff`, ink `#2a2a2a` (`#333` body copy), strong `#1c1c1c`, muted `#666666`, faint `#6b6b6b`, rules `#dddddd` / `#efefef`, accent `#900000`.
 - **Type:** Georgia / Iowan Old Style / Times New Roman serif stack for name and reading titles; Lucida Grande / Lucida Sans Unicode / Verdana / Helvetica / Arial sans stack for body and links. No webfonts, no font downloads.
 - **No images, icons, illustration, video, or decorative graphics.** No webfont files. No monogram, seal, or logo.
 

@@ -23,7 +23,7 @@ Defined in `src/styles/site.css`.
 | `--ink` | `#2a2a2a` | Primary text (body copy uses `#333`) |
 | `--ink-strong` | `#1c1c1c` | Name and reading-note display titles |
 | `--muted` | `#666666` | Secondary text, metadata |
-| `--faint` | `#8b8b8b` | Footer, faint metadata |
+| `--faint` | `#6b6b6b` | Footer, faint metadata (AA contrast on white) |
 | `--rule` | `#dddddd` | Section rules |
 | `--hairline` | `#efefef` | Catalogue row dividers, margin hairline |
 | `--accent` | `#900000` | Rule under name/Reading heading, link hover, active margin line, focus ring (higher specificity), stamp-like emphasis is avoided |
@@ -84,7 +84,7 @@ The name, rule, and three rows enter with a 0.58s `leaf-in` fade/4px rise, stagg
 - Heading `Reading` in Georgia with red rule/hairline.
 - Intro: one short line about mostly manga, some anime and light novels; finished and still reading kept in one place.
 - Groups by category (manga, light novels, anime, fiction, letters & non-fiction, romance — only non-empty groups). Group label is italic serif in the left margin; entries are a one-column list (`<ol role="list">`), each row a link with Georgia title, optional italic sans English title, and creator in soft sans. Rows separated by 1px hairlines. No covers, ratings, badges, counts, or numbered counters.
-- Filtering: `src/lib/shelf.ts` excludes entries whose title/creator/description/note/body match `\byuri\b|\bgl\b` before sorting. 29 of 35 source entries are public.
+- Filtering: `src/lib/shelf.ts` excludes entries whose title/creator/description/note/body match `\byuri\b|\bgl\b` before sorting. 28 of 35 source entries are public.
 - Footer as on home.
 
 ### Reading note `/reading/[slug]/`
@@ -133,12 +133,12 @@ Transform, opacity, clip/paint and background-size only. No JS, no scroll listen
 
 ## 6. Content and voice
 
-- **Name:** Danke Hidayat only. No alias, monogram, seal, or alternate name anywhere.
+- **Name:** Danke Hidayat only in all visible copy and metadata. No pen name, alias, monogram, or seal is displayed. External profile URLs (such as the AniList account link) may contain the owner's account handle; only the plain service label is shown.
 - **Home copy:** three short paragraphs built only from verified facts — software and operations; reading mostly manga, some anime and light novels; small page. No taglines, role lists, slogans, or invented memory.
 - **Reading copy:** category, title, English title, creator, status. Descriptions/notes come from the content collection; they are not rewritten with invented detail. Entries mentioning yuri/GL are excluded from public pages.
 - **Error copy:** plain: "This page is not here. It may have moved, or the link may have been wrong."
 - **Punctuation:** standard curly apostrophes in rendered HTML (`&rsquo;`); em dashes are not used in visible copy; no exclamation marks.
-- **Outbound links:** GitHub, Bluesky, AniList, email — no other identities or profiles.
+- **Outbound links:** GitHub, Bluesky, AniList, email — labelled plainly by service; no other identities or profiles.
 
 ## 7. Technical architecture
 
@@ -160,7 +160,7 @@ Transform, opacity, clip/paint and background-size only. No JS, no scroll listen
 - `pnpm lint` — pass.
 - `pnpm typecheck` — pass (0 errors, 0 warnings, 0 hints).
 - `CI=true pnpm build` — pass, 31 pages.
-- `pnpm test` — 27 Playwright tests pass across desktop, mobile viewports (320/390/768/1440), reduced-motion project, keyboard/a11y, smoke, and 404 checks.
+- `pnpm test` — 28 Playwright tests pass across desktop, mobile viewports (320/390/768/1440), reduced-motion project, keyboard/a11y, footer AA contrast, smoke, and 404 checks.
 - Screenshots inspected at 1440×900 and 390×844 for home (default and hover), Reading index, reading note, and 404.
 - Impeccable detector (`detect.mjs --json`) run at finish; see build verdict in the final report.
 - Browser edge: `@view-transition` is progressive enhancement; unsupported browsers get instant navigation with no loss of content.

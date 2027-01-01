@@ -88,6 +88,36 @@ test('mobile touch targets meet the 44px floor', async ({ page }) => {
     for (const height of readingTargets) expect(height).toBeGreaterThanOrEqual(43.5);
 });
 
+test('footer text meets AA contrast on white', async ({ page }) => {
+    await page.goto('/');
+    const colors = await page.evaluate(() => {
+        const footer = document.querySelector('.site-foot__inner');
+        if (!footer) return null;
+        return {
+            color: getComputedStyle(footer).color,
+            background: getComputedStyle(document.body).backgroundColor
+        };
+    });
+    expect(colors).not.toBeNull();
+
+    const parse = (value: string) => {
+        const match = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if (!match) throw new Error(`Unparsed color: ${value}`);
+        return [Number(match[1]), Number(match[2]), Number(match[3])];
+    };
+    const luminance = (rgb: number[]) => {
+        const [r, g, b] = rgb.map((channel) => {
+            const value = channel / 255;
+            return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const foreground = luminance(parse(colors!.color));
+    const background = luminance(parse(colors!.background));
+    const ratio = (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+});
+
 test('back link has a visible focus ring on reading pages', async ({ page }) => {
     await page.goto('/reading/');
     const back = page.locator('.back-link');

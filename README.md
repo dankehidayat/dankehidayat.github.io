@@ -58,7 +58,7 @@ links:
     href: ...
 ```
 
-`src/lib/shelf.ts` sorts entries by category then title and groups them for `/reading/`. Entries whose title, creator, description, note, or body contains explicit `yuri` or `gl` wording are kept in the repository but left out of the public pages. There are 35 source entries and 29 public entries. Add or edit a file, then run `pnpm typecheck && pnpm build`.
+`src/lib/shelf.ts` sorts entries by category then title and groups them for `/reading/`. Entries whose title, creator, description, note, or body contains explicit `yuri` or `gl` wording are kept in the repository but left out of the public pages. There are 35 source entries and 28 public entries. Add or edit a file, then run `pnpm typecheck && pnpm build`.
 
 ## Environment
 
