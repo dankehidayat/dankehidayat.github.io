@@ -76,6 +76,7 @@ A single white sheet (`<article class="leaf">`):
 5. **Row 4 — links:** “And here are my links if you want to find me somewhere else.” Margin `<nav aria-label="Other links">`: static label **Other links**, then two groups. These are the only items with social icons:
    - `Danke Hidayat` — GitHub, Bluesky, Email.
    - `Nishimiya` — AniList, AO3, teal.fm, Discord handle `nishimiya2438` (static, not a link).
+   - Group labels use the same sans as the links (0.75rem, weight 600, letter-spacing 0.02em, muted ink), with 0.7rem between groups.
 6. **Footer:** `© 2027 Danke Hidayat`.
 
 Every margin navigation link wraps its label and Lucide arrow icon in `.margin-note__inner`; a single 1px bottom rule underlines the label and arrow together (`.margin-note__sublink` for Certifications). Icons never appear on Projects, Reading, Blog, or Certifications rows; only social icons in Other links and arrow icons remain. Rows use `--delay` 80/160/240/320ms on a 0.58s `leaf-in` fade/4px rise. At 1440×900 the full leaf and footer fit exactly; taller viewports center the leaf.
@@ -99,7 +100,7 @@ Every margin navigation link wraps its label and Lucide arrow icon in `.margin-n
 
 ### Projects `/projects/` and `/projects/[slug]/`
 
-- Index: back link (Lucide `arrow-left` + “Danke Hidayat”), heading `Projects`, intro “These are my projects. Mostly software, sensors, and things I built for myself. More will be added gradually.”, a Certifications link with label and Lucide `arrow-right` underlined together (no leading badge icon), then year groups (2026, 2025, 2024, 2023) using the same catalogue geometry: roman year in the margin, project title + first three tech labels, linked to detail pages.
+- Index: back link (Lucide `arrow-left` + “Danke Hidayat”), heading `Projects`, intro “These are my projects. Mostly software, sensors, and things I built for myself. More will be added gradually.”, a Certifications link with label and Lucide `arrow-right` underlined together (no leading badge icon), then year groups (2026, 2025, 2024, 2023) using the same catalogue geometry: roman year in the margin, project title + short description, linked to detail pages. Tech stacks are not listed on the index; they live under `Built with` on detail pages.
 - Detail: back to Projects (Lucide `arrow-left` + “Projects”), serif title, month/year, rendered project Markdown, right margin with roman `Details` (facts), `Built with` (tech list), `Links`; placeholder line if body empty; plain previous/next pager with Lucide arrows and underline.
 - No screenshots, cards, counters, or work-experience timeline.
 
@@ -170,7 +171,7 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `src/content.config.ts`: Zod schemas for `shelf` and `projects` collections. 35 shelf MDX + 7 project MD files.
 - `src/lib/shelf.ts`: sorting by category order/title, labels, grouping.
 - `astro.config.mjs`: static output, `PUBLIC_SITE_URL` fallback, trailing slash always, compressed HTML, inline stylesheets auto, integrations `mdx()`, `sitemap()`, `icon()`. No redirects.
-- `src/styles/site.css`: only stylesheet (~18.3 KB raw, ~4.0 KB gzip); no `font-style: italic` rules remain.
+- `src/styles/site.css`: only stylesheet (~18.4 KB raw, ~4.0 KB gzip); no `font-style: italic` rules remain.
 - `public/fonts/`: Instrument Serif roman WOFF2 (15 KB) + OFL license. `public/favicon.svg`: generated from the Lucide `notebook-pen` glyph with accent stroke.
 - No images, media manifest, video, or script directories remain.
 - Build output: 48 pages, 54 files, ~452 KB total; index HTML ~5.2 KB gzip; Reading index ~3.6 KB gzip; CSS ~4.0 KB gzip; zero JS.
@@ -182,7 +183,7 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `pnpm lint` — pass.
 - `pnpm typecheck` — pass (0 errors, 0 warnings, 0 hints).
 - `CI=true pnpm build` — pass, 48 pages.
-- `pnpm test` — 33 Playwright tests pass across desktop and mobile (320/390/768/1440), reduced-motion project, keyboard/a11y, footer AA contrast, smoke, roman/no-unicode-arrow checks, project/certification/blog checks, 404 checks.
+- `pnpm test` — 34 Playwright tests pass across desktop and mobile (320/390/768/1440), reduced-motion project, keyboard/a11y, footer AA contrast, smoke, roman/no-unicode-arrow checks, social-label typography, project/certification/blog checks, 404 checks.
 - Home measured 900px scrollHeight at 1440×900, footer bottom exactly 900.
 - Screenshots inspected at 1440×900 and 390×844 for home (default and hover), projects index and detail, certifications, reading index and note, blog, and 404 after the icon/underline/roman pass: Lucide arrows sit inside shared underlines, no italics, social icons only in Other links.
 - Impeccable detector (`detect.mjs --json`) run; see build verdict.

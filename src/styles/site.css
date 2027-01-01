@@ -514,6 +514,14 @@ a:focus-visible {
     font-family: var(--sans);
 }
 
+.book__desc {
+    max-width: 36rem;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #555;
+}
+
 /* --------------------------------------------------------------------------
    Reading note page
    -------------------------------------------------------------------------- */
@@ -1048,19 +1056,21 @@ a:focus-visible {
 }
 
 .link-group {
-    margin-top: 0.5rem;
+    margin-top: 0.7rem;
 }
 
 .link-group:first-of-type {
-    margin-top: 0.25rem;
+    margin-top: 0.35rem;
 }
 
 .link-group__label {
-    margin: 0 0 0.1rem;
-    font-family: var(--serif);
-    font-size: 0.78rem;
-    line-height: 1.35;
-    color: var(--faint);
+    margin: 0 0 0.2rem;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: var(--muted);
 }
 
 .margin-note__list {

@@ -62,6 +62,28 @@ test('home links to margin notes and split Other links', async ({ page }) => {
     await expect(page.locator('a[href="/work/"], a[href="/colophon/"]')).toHaveCount(0);
 });
 
+test('social group labels share the link sans and keep their spacing', async ({ page }) => {
+    await page.goto('/');
+    const styles = await page.evaluate(() => {
+        const label = document.querySelector('.link-group__label');
+        const link = document.querySelector('.margin-note__list a');
+        if (!label || !link) return null;
+        const labelStyle = getComputedStyle(label);
+        return {
+            labelFamily: labelStyle.fontFamily,
+            labelStyle: labelStyle.fontStyle,
+            labelWeight: Number.parseInt(labelStyle.fontWeight, 10),
+            labelSpacing: Number.parseFloat(labelStyle.letterSpacing),
+            linkFamily: getComputedStyle(link).fontFamily
+        };
+    });
+    expect(styles).not.toBeNull();
+    expect(styles!.labelFamily).toBe(styles!.linkFamily);
+    expect(styles!.labelStyle).toBe('normal');
+    expect(styles!.labelWeight).toBeGreaterThanOrEqual(600);
+    expect(styles!.labelSpacing).toBeGreaterThanOrEqual(0.1);
+});
+
 test('copy stays roman and arrows are icon-library glyphs', async ({ page }) => {
     await page.goto('/');
     for (const selector of ['.margin-note__link', '.margin-note__text', '.link-group__label']) {
@@ -125,6 +147,11 @@ test('projects index and detail keep the project records', async ({ page }) => {
     await expect(page.locator('h1')).toHaveText('Projects');
     await expect(page.locator('.projects-page .book__link')).toHaveCount(7);
     await expect(page.locator('.projects-page')).toContainText('These are my projects.');
+    await expect(page.locator('.projects-page .book__desc')).toHaveCount(7);
+    await expect(page.locator('.projects-page')).toContainText(
+        'Real-time smart energy and climate monitoring for ESP32 sensor fleets'
+    );
+    await expect(page.locator('.projects-page')).not.toContainText('React · TypeScript · Fastify');
 
     await page.goto('/projects/selene/');
     await expect(page).toHaveTitle('Selene · Projects · Danke Hidayat');

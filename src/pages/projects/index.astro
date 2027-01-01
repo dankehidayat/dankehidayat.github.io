@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { projectMeta } from '../../data/projects';
 
 const projects = (await getCollection('projects')).sort(
     (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
@@ -59,11 +58,9 @@ const groups = years.map((year) => ({
                                 <li class="book">
                                     <a class="book__link" href={`/projects/${project.id}/`}>
                                         <span class="book__title">{project.data.title}</span>
-                                        {projectMeta[project.id] && (
+                                        {project.data.description && (
                                             <span class="book__sub">
-                                                <span class="book__creator">
-                                                    {projectMeta[project.id].tech.slice(0, 3).join(' · ')}
-                                                </span>
+                                                <span class="book__desc">{project.data.description}</span>
                                             </span>
                                         )}
                                     </a>

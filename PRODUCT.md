@@ -65,12 +65,12 @@ First person, neutral and plain, in Danke's own cadence: short declaratives brai
 
 ## Technical contract
 
-- Static Astro build; `trailingSlash: always`; one stylesheet in `src/styles/site.css` (~18.3 KB raw, ~4.0 KB gzip).
+- Static Astro build; `trailingSlash: always`; one stylesheet in `src/styles/site.css` (~18.4 KB raw, ~4.0 KB gzip).
 - Zero runtime JS; 48 pages; `dist/` roughly 452 KB across 54 files.
 - Motion is CSS-only: `leaf-in` entrance stagger, underline/icon transitions, gutter hairline draw and 4px annotation nudge on hover/focus, 160ms `@view-transition` fade where supported, all removed under `prefers-reduced-motion: reduce`.
 - Home fits inside 1440x900 (footer bottom at 900); centered on taller desktops; annotations fold below `860px`; no horizontal overflow from 320px up; 44px minimum touch targets on mobile.
 - Semantics: one `h1` per page, skip link, visible focus outline, `lang="en"`, labelled landmarks, accessible link names, external links tagged in screen-reader text.
-- Verification: `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` (33 Playwright tests: smoke, responsive, reduced-motion, keyboard/a11y), Impeccable detector, desktop/mobile screenshots.
+- Verification: `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` (34 Playwright tests: smoke, responsive, reduced-motion, keyboard/a11y), Impeccable detector, desktop/mobile screenshots.
 
 ## Out of scope
 
