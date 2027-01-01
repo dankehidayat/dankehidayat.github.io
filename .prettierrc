@@ -3,19 +3,9 @@
     "singleQuote": true,
     "trailingComma": "none",
     "tabWidth": 4,
-    "plugins": ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
+    "plugins": ["prettier-plugin-astro"],
     "overrides": [
-        {
-            "files": ["*.md", "*.mdx", "*.yaml"],
-            "options": {
-                "tabWidth": 2
-            }
-        },
-        {
-            "files": "*.astro",
-            "options": {
-                "parser": "astro"
-            }
-        }
+        { "files": ["*.md", "*.mdx", "*.yaml", "*.json"], "options": { "tabWidth": 2 } },
+        { "files": "*.astro", "options": { "parser": "astro" } }
     ]
 }

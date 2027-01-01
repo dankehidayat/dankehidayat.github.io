@@ -1,0 +1,98 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getShelf, categoryLabels, type ShelfEntry } from '../../lib/shelf';
+
+export async function getStaticPaths() {
+    const entries = await getShelf();
+    return entries.map((entry, index) => ({
+        params: { slug: entry.id },
+        props: {
+            entry,
+            prev: entries[index - 1] ?? null,
+            next: entries[index + 1] ?? null
+        }
+    }));
+}
+
+interface Props {
+    entry: ShelfEntry;
+    prev: ShelfEntry | null;
+    next: ShelfEntry | null;
+}
+
+const { entry, prev, next } = Astro.props;
+const data = entry.data;
+const hasBody = Boolean(entry.body?.trim());
+const { Content } = hasBody ? await render(entry) : { Content: null };
+const metaLine = [categoryLabels[data.category], data.status === 'reading' ? 'Reading' : 'Finished'];
+---
+
+<BaseLayout title={`${data.title} · Reading · Danke Hidayat`} description={data.description}>
+    <article class="note-page">
+        <header class="inner-head">
+            <a class="back-link" href="/reading/">← Reading</a>
+        </header>
+
+        <header class="note-head">
+            <h1 class="note-head__title">{data.title}</h1>
+            {data.english && <p class="note-head__eng">{data.english}</p>}
+            <p class="note-head__byline">{data.creator}</p>
+            <p class="note-head__meta">{metaLine.join(' · ')}</p>
+        </header>
+
+        <div class="note-grid">
+            <div class="note-body">
+                <p class="note-body__desc">{data.description}</p>
+                {
+                    Content && (
+                        <div class="prose">
+                            <Content />
+                        </div>
+                    )
+                }
+            </div>
+
+            {
+                (data.note || data.links.length > 0) && (
+                    <aside class="note-margin" aria-label="Margin notes">
+                        {data.note && <p class="note-margin__note">{data.note}</p>}
+                        {data.links.length > 0 && (
+                            <ul class="note-margin__links" role="list">
+                                {data.links.map((link) => (
+                                    <li>
+                                        <a href={link.href} target="_blank" rel="noopener noreferrer">
+                                            {link.label}
+                                            <span class="sr-only"> (opens in a new tab)</span>
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </aside>
+                )
+            }
+        </div>
+
+        <nav class="note-pager" aria-label="Adjacent entries">
+            {
+                prev ? (
+                    <a class="note-pager__link" href={`/reading/${prev.id}/`}>
+                        ← {prev.data.title}
+                    </a>
+                ) : (
+                    <span />
+                )
+            }
+            {
+                next ? (
+                    <a class="note-pager__link note-pager__link--next" href={`/reading/${next.id}/`}>
+                        {next.data.title} →
+                    </a>
+                ) : (
+                    <span />
+                )
+            }
+        </nav>
+    </article>
+</BaseLayout>

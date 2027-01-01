@@ -1,0 +1,101 @@
+import { test, expect } from '@playwright/test';
+
+const routes = ['/', '/reading/', '/reading/yagate-kimi-ni-naru/', '/not-a-real-page/'];
+
+test('skip link is the first tab stop and reaches main', async ({ page }) => {
+    await page.goto('/');
+    await page.keyboard.press('Tab');
+    const focused = await page.evaluate(() => {
+        const active = document.activeElement;
+        if (!(active instanceof HTMLElement)) return null;
+        const style = getComputedStyle(active);
+        return {
+            tag: active.tagName,
+            className: active.className,
+            href: active.getAttribute('href'),
+            outlineStyle: style.outlineStyle,
+            outlineWidth: style.outlineWidth
+        };
+    });
+    expect(focused).not.toBeNull();
+    expect(focused!.tag).toBe('A');
+    expect(focused!.className).toContain('skip');
+    expect(focused!.href).toBe('#main');
+    expect(focused!.outlineStyle).not.toBe('none');
+    expect(focused!.outlineWidth).not.toBe('0px');
+
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#main$/);
+});
+
+test('home links are reachable by keyboard with a visible focus ring', async ({ page }) => {
+    await page.goto('/');
+    const reading = page.locator('.margin-note--reading a');
+    await reading.focus();
+    const outline = await reading.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return { style: style.outlineStyle, width: style.outlineWidth };
+    });
+    expect(outline.style).not.toBe('none');
+    expect(outline.width).not.toBe('0px');
+    await expect(reading).toHaveAttribute('href', '/reading/');
+});
+
+test('every public page has one h1, a language, and accessible link names', async ({ page }) => {
+    for (const path of routes) {
+        await page.goto(path);
+        await expect(page.locator('h1')).toHaveCount(1);
+        await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+        const unnamed = await page.locator('a').evaluateAll((links) =>
+            links
+                .filter((link) => {
+                    const text = (link.textContent ?? '').replace(/\s+/g, ' ').trim();
+                    const aria = link.getAttribute('aria-label')?.trim() ?? '';
+                    return text.length === 0 && aria.length === 0;
+                })
+                .map((link) => link.outerHTML)
+        );
+        expect(unnamed).toEqual([]);
+
+        const duplicateIds = await page.evaluate(() => {
+            const seen = new Set<string>();
+            const duplicates: string[] = [];
+            for (const element of document.querySelectorAll('[id]')) {
+                if (seen.has(element.id)) duplicates.push(element.id);
+                seen.add(element.id);
+            }
+            return duplicates;
+        });
+        expect(duplicateIds).toEqual([]);
+    }
+});
+
+test('mobile touch targets meet the 44px floor', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const homeTargets = await page.locator('.margin-note a').evaluateAll((links) =>
+        links.map((link) => link.getBoundingClientRect().height)
+    );
+    expect(homeTargets.length).toBeGreaterThan(0);
+    for (const height of homeTargets) expect(height).toBeGreaterThanOrEqual(43.5);
+
+    await page.goto('/reading/');
+    const readingTargets = await page.locator('.back-link, .book__link').evaluateAll((links) =>
+        links.map((link) => link.getBoundingClientRect().height)
+    );
+    expect(readingTargets.length).toBeGreaterThan(5);
+    for (const height of readingTargets) expect(height).toBeGreaterThanOrEqual(43.5);
+});
+
+test('back link has a visible focus ring on reading pages', async ({ page }) => {
+    await page.goto('/reading/');
+    const back = page.locator('.back-link');
+    await back.focus();
+    const outline = await back.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return { style: style.outlineStyle, width: style.outlineWidth };
+    });
+    expect(outline.style).not.toBe('none');
+    expect(outline.width).not.toBe('0px');
+});

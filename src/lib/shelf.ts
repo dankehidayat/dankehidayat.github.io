@@ -1,65 +1,51 @@
-/**
- * Shelf — the catalogued leisure corner.
- * Shared ordering and labels for the /florilegium pages.
- */
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type ShelfEntry = CollectionEntry<'shelf'>;
+export type ShelfCategory = ShelfEntry['data']['category'];
 
-export const shelfCategoryOrder = [
-    'manga',
-    'anime',
-    'light-novel',
-    'fiction',
-    'non-fiction',
-    'romance'
-] as const;
-
-export const categoryLabels: Record<(typeof shelfCategoryOrder)[number], string> = {
+export const categoryLabels: Record<ShelfCategory, string> = {
     manga: 'Manga',
-    anime: 'Anime',
     'light-novel': 'Light novels',
+    anime: 'Anime',
     fiction: 'Fiction',
-    'non-fiction': 'Non-fiction',
+    'non-fiction': 'Letters & non-fiction',
     romance: 'Romance'
 };
 
-/** Drawer order: category blocks, titles alphabetical inside each block. */
+export const categoryOrder: ShelfCategory[] = ['manga', 'light-novel', 'anime', 'fiction', 'non-fiction', 'romance'];
+
+const keptOutOfPublicList = /\byuri\b|\bgl\b/i;
+
+function isPublicEntry(entry: ShelfEntry): boolean {
+    const text = [
+        entry.data.title,
+        entry.data.english ?? '',
+        entry.data.creator,
+        entry.data.description,
+        entry.data.note ?? '',
+        entry.body ?? ''
+    ].join(' ');
+    return !keptOutOfPublicList.test(text);
+}
+
 export async function getShelf(): Promise<ShelfEntry[]> {
-    const entries = await getCollection('shelf');
+    const entries = (await getCollection('shelf')).filter(isPublicEntry);
     return entries.sort((a, b) => {
-        const ca = shelfCategoryOrder.indexOf(a.data.category);
-        const cb = shelfCategoryOrder.indexOf(b.data.category);
-        if (ca !== cb) return ca - cb;
+        const order =
+            a.data.category === b.data.category
+                ? 0
+                : categoryOrder.indexOf(a.data.category) - categoryOrder.indexOf(b.data.category);
+        if (order !== 0) return order;
         return a.data.title.localeCompare(b.data.title);
     });
 }
 
-// Cover jackets live in src/assets/images/covers/. The filenames are harvested
-// at compile time through Vite's static glob, so the lookup never depends on
-// the path a page module resolves from at build time (a runtime fs probe
-// against import.meta.url silently failed for the index page). Globbing
-// src/assets (not public/) is what lets each jacket get a width laddered
-// srcset — from public/ they shipped whole at up to 176KB for a 264px slot,
-// and Vite emitted a second hashed copy of every jacket that no page ever
-// referenced.
-//
-// `eager: true` is load-bearing: a lazy glob hands back loader *functions*,
-// so `mod.default` would be undefined and every cover would silently fall
-// through to its monogram tile.
-const coverFiles = import.meta.glob<{ default: ImageMetadata }>(
-    '../../src/assets/images/covers/*.{jpg,jpeg}',
-    { eager: true }
-);
-const availableCovers = new Map<string, ImageMetadata>(
-    Object.entries(coverFiles).map(([p, mod]) => [
-        (p.split('/').pop() ?? p).replace(/\.jpe?g$/i, ''),
-        mod.default
-    ])
-);
-
-/** Cover jacket for an entry, or null when there is no jacket (monogram tile). */
-export function coverPathFor(entry: ShelfEntry): ImageMetadata | null {
-    const key = entry.data.cover ?? entry.id;
-    return availableCovers.get(key) ?? null;
+export function groupShelf(entries: ShelfEntry[]) {
+    return categoryOrder
+        .map((category) => ({
+            category,
+            label: categoryLabels[category],
+            entries: entries.filter((entry) => entry.data.category === category)
+        }))
+        .filter((group) => group.entries.length > 0);
 }

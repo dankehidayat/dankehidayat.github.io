@@ -1,0 +1,927 @@
+/* ==========================================================================
+   Margin Notes — Danke Hidayat
+   A white book leaf, Georgia serif, Lucida/Verdana sans, red margin hairlines.
+   ========================================================================== */
+
+@view-transition {
+    navigation: auto;
+}
+
+:root {
+    color-scheme: light;
+
+    --paper: #ffffff;
+    --ink: #2a2a2a;
+    --ink-strong: #1c1c1c;
+    --muted: #666666;
+    --faint: #8b8b8b;
+    --rule: #dddddd;
+    --hairline: #efefef;
+    --accent: #900000;
+
+    --serif: Georgia, 'Iowan Old Style', 'Times New Roman', Times, serif;
+    --sans: 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, Arial, sans-serif;
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --pad: clamp(1.35rem, 5vw, 3.5rem);
+    --gap: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: break-word;
+}
+
+main {
+    flex: 1;
+}
+
+::selection {
+    background: var(--accent);
+    color: #fff;
+}
+
+a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-decoration-color: #a8a8a8;
+    text-underline-offset: 3px;
+    transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+}
+
+a:hover,
+a:focus-visible {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    padding: 0.65rem 0.9rem;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    text-decoration: none;
+}
+
+.skip:focus {
+    transform: none;
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   The book leaf (home + 404)
+   -------------------------------------------------------------------------- */
+
+.leaf {
+    width: min(100%, 64rem);
+    margin-inline: auto;
+    padding: clamp(4.25rem, 12vh, 8rem) var(--pad) clamp(2.75rem, 8vh, 5rem);
+}
+
+.leaf__head {
+    margin-bottom: clamp(2rem, 4vw, 2.7rem);
+}
+
+.leaf__name {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 1rem + 3.4vw, 3.5rem);
+    line-height: 1.03;
+    letter-spacing: -0.025em;
+    color: var(--ink-strong);
+    text-wrap: balance;
+}
+
+.leaf__rule {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 1px;
+    margin-top: 1.25rem;
+    background: var(--rule);
+}
+
+.leaf__rule::before {
+    content: '';
+    position: absolute;
+    top: -0.5px;
+    left: 0;
+    width: 3.1rem;
+    height: 2px;
+    background: var(--accent);
+}
+
+.leaf__row {
+    display: grid;
+    grid-template-columns: minmax(0, 36rem) 14rem;
+    column-gap: var(--gap);
+    align-items: start;
+}
+
+.leaf__row + .leaf__row {
+    margin-top: 1.35rem;
+}
+
+.leaf__text {
+    max-width: 36rem;
+    font-family: var(--sans);
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+    line-height: 1.72;
+    color: #333;
+}
+
+.leaf__text p {
+    margin: 0;
+}
+
+.leaf__text p + p {
+    margin-top: 0.9rem;
+}
+
+.leaf__text a {
+    color: var(--ink-strong);
+}
+
+.leaf__text a:hover,
+.leaf__text a:focus-visible {
+    color: var(--accent);
+}
+
+.leaf__lead {
+    font-size: clamp(1.06rem, 0.97rem + 0.45vw, 1.28rem);
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    color: #222;
+    max-width: 34em;
+}
+
+/* --------------------------------------------------------------------------
+   Marginalia
+   -------------------------------------------------------------------------- */
+
+.margin-note {
+    position: relative;
+    padding-top: 0.1rem;
+    font-family: var(--serif);
+    color: #3c3c3c;
+    transition: transform 0.5s var(--ease);
+}
+
+.margin-note::before {
+    content: '';
+    position: absolute;
+    top: 3.05rem;
+    right: 100%;
+    width: var(--gap);
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.58s var(--ease);
+    pointer-events: none;
+}
+
+.leaf__row:hover .margin-note,
+.leaf__row:focus-within .margin-note {
+    transform: translateX(4px);
+}
+
+.leaf__row:hover .margin-note::before,
+.leaf__row:focus-within .margin-note::before {
+    transform: scaleX(1);
+}
+
+.margin-note__link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    min-height: 2rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--ink-strong);
+    text-decoration: none;
+}
+
+.margin-note__label {
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--ink-strong);
+}
+
+.margin-note__link .margin-note__label {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: #a8a8a8;
+    text-underline-offset: 3px;
+    transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+}
+
+.leaf__row:hover .margin-note__link .margin-note__label,
+.leaf__row:focus-within .margin-note__link .margin-note__label,
+.margin-note__link:hover .margin-note__label,
+.margin-note__link:focus-visible .margin-note__label {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+}
+
+.margin-note__arrow {
+    display: inline-block;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 0.76rem;
+    line-height: 1;
+    transition: transform 0.42s var(--ease);
+}
+
+.leaf__row:hover .margin-note__arrow,
+.leaf__row:focus-within .margin-note__arrow {
+    transform: translateX(3px);
+}
+
+.margin-note__text {
+    margin: 0.3rem 0 0;
+    max-width: 13.5rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.88rem;
+    line-height: 1.58;
+    color: var(--muted);
+}
+
+.margin-note--elsewhere .margin-note__label {
+    color: var(--ink-strong);
+}
+
+.margin-note__list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.18rem 1.25rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+}
+
+.margin-note__list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.9rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+/* Home: centre the leaf in the sheet on tall desktops. */
+@media (min-width: 861px) and (min-height: 700px) {
+    .home #main {
+        display: flex;
+        align-items: center;
+    }
+
+    .home .leaf {
+        padding-block: clamp(2.5rem, 5vh, 4rem);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Inner page shell
+   -------------------------------------------------------------------------- */
+
+.inner-head {
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--muted);
+    text-decoration: underline;
+    text-decoration-color: #c7c7c7;
+    text-underline-offset: 3px;
+}
+
+.reading-page,
+.note-page {
+    width: min(100%, 64rem);
+    margin-inline: auto;
+    padding: clamp(2.75rem, 6vw, 4.25rem) var(--pad) clamp(4rem, 10vh, 6rem);
+}
+
+/* --------------------------------------------------------------------------
+   Reading index
+   -------------------------------------------------------------------------- */
+
+.reading-head {
+    max-width: 40rem;
+    margin-bottom: clamp(2.75rem, 6vw, 4rem);
+}
+
+.reading-head__title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 1rem + 3.2vw, 3.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--ink-strong);
+}
+
+.reading-head__intro {
+    margin: 1.55rem 0 0;
+    max-width: 33rem;
+    font-family: var(--sans);
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+    line-height: 1.72;
+    color: #444;
+}
+
+.catalogue__group {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 38rem);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+    padding: 1.9rem 0 2.15rem;
+    border-top: 1px solid var(--rule);
+}
+
+.catalogue__kind {
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.96rem;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.catalogue__items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.book + .book {
+    border-top: 1px solid var(--hairline);
+}
+
+.book__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    padding: 0.82rem 0;
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.42s var(--ease);
+}
+
+.book__link:hover,
+.book__link:focus-visible {
+    transform: translateX(3px);
+    color: var(--ink);
+}
+
+.book__title {
+    font-family: var(--serif);
+    font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.18rem);
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: #d2d2d2;
+    text-underline-offset: 3px;
+    transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+}
+
+.book__link:hover .book__title,
+.book__link:focus-visible .book__title {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+}
+
+.book__sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.7rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.book__eng {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.book__creator {
+    font-family: var(--sans);
+}
+
+/* --------------------------------------------------------------------------
+   Reading note page
+   -------------------------------------------------------------------------- */
+
+.note-head {
+    max-width: 42rem;
+    margin-bottom: clamp(2rem, 5vw, 2.8rem);
+}
+
+.note-head__title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.9rem, 1rem + 2.6vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--ink-strong);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+.note-head__eng {
+    margin: 0.45rem 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1rem, 0.94rem + 0.3vw, 1.15rem);
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.note-head__byline {
+    margin: 1.05rem 0 0;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #333;
+}
+
+.note-head__meta {
+    margin: 0.35rem 0 0;
+    font-family: var(--sans);
+    font-size: 0.76rem;
+    line-height: 1.5;
+    letter-spacing: 0.015em;
+    color: var(--muted);
+}
+
+.note-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 36rem) 14rem;
+    column-gap: var(--gap);
+    align-items: start;
+}
+
+.note-body {
+    max-width: 36rem;
+    font-family: var(--sans);
+    font-size: clamp(1rem, 0.95rem + 0.22vw, 1.08rem);
+    line-height: 1.75;
+    color: #333;
+}
+
+.note-body__desc {
+    margin: 0;
+}
+
+.prose p {
+    margin: 1.05rem 0 0;
+}
+
+.prose p + p {
+    margin-top: 1.05rem;
+}
+
+.prose em,
+.prose i {
+    font-family: var(--serif);
+}
+
+.note-margin {
+    position: relative;
+    padding-top: 0.12rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: var(--muted);
+    transition: transform 0.5s var(--ease);
+}
+
+.note-margin::before {
+    content: '';
+    position: absolute;
+    top: 0.72rem;
+    right: 100%;
+    width: var(--gap);
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.58s var(--ease);
+    pointer-events: none;
+}
+
+.note-grid:hover .note-margin,
+.note-grid:focus-within .note-margin {
+    transform: translateX(4px);
+}
+
+.note-grid:hover .note-margin::before,
+.note-grid:focus-within .note-margin::before {
+    transform: scaleX(1);
+}
+
+.note-margin__note {
+    margin: 0;
+    max-width: 14rem;
+    font-family: var(--serif);
+    font-style: italic;
+    overflow-wrap: anywhere;
+}
+
+.note-margin__links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+.note-margin__note + .note-margin__links {
+    margin-top: 1.1rem;
+}
+
+.note-margin__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.9rem;
+    color: var(--ink);
+}
+
+.note-pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-top: clamp(3rem, 8vw, 5rem);
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--serif);
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+.note-pager__link {
+    max-width: 48%;
+    color: #333;
+    text-decoration: underline;
+    text-decoration-color: #c7c7c7;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.note-pager__link--next {
+    margin-left: auto;
+    text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   Not found
+   -------------------------------------------------------------------------- */
+
+.leaf--missing {
+    padding-block: clamp(5rem, 16vh, 9rem) 4rem;
+}
+
+.leaf--missing .leaf__name {
+    font-size: clamp(1.9rem, 1rem + 2.6vw, 3rem);
+    line-height: 1.12;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.site-foot__inner {
+    width: min(100%, 64rem);
+    margin-inline: auto;
+    padding: 1.1rem var(--pad) 1.45rem;
+    color: var(--faint);
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   Motion — pure CSS, transform + opacity only
+   -------------------------------------------------------------------------- */
+
+@keyframes leaf-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes page-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes page-in {
+    from {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+::view-transition-old(root) {
+    animation: 160ms ease both page-out;
+}
+
+::view-transition-new(root) {
+    animation: 220ms var(--ease) both page-in;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .leaf__head,
+    .leaf__row,
+    .reading-head,
+    .catalogue__group,
+    .note-head,
+    .note-grid,
+    .note-pager,
+    .site-foot__inner {
+        animation: leaf-in 0.58s var(--ease) both;
+    }
+
+    .leaf__row {
+        animation-delay: var(--delay, 120ms);
+    }
+
+    .reading-head,
+    .note-head {
+        animation-delay: 0ms;
+    }
+
+    .catalogue__group {
+        animation-delay: 100ms;
+    }
+
+    .note-grid {
+        animation-delay: 90ms;
+    }
+
+    .note-pager,
+    .site-foot__inner {
+        animation-delay: 170ms;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Small screens — annotations fold beneath the text as footnotes
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+    .leaf {
+        padding: clamp(3.25rem, 8vh, 4.75rem) var(--pad) clamp(2.5rem, 6vh, 3.5rem);
+    }
+
+    .leaf__row,
+    .note-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .leaf__row + .leaf__row {
+        margin-top: 1.55rem;
+    }
+
+    .margin-note {
+        margin-top: 1.25rem;
+        margin-left: 1.15rem;
+        padding-left: 1.1rem;
+    }
+
+    .margin-note::before {
+        top: 0;
+        left: 0;
+        right: auto;
+        bottom: 0;
+        width: 1px;
+        height: auto;
+        transform: none;
+    }
+
+    .leaf__row:hover .margin-note,
+    .leaf__row:focus-within .margin-note,
+    .leaf__row:hover .margin-note::before,
+    .leaf__row:focus-within .margin-note::before {
+        transform: none;
+    }
+
+    .margin-note__link {
+        min-height: 44px;
+        align-items: center;
+    }
+
+    .margin-note__arrow {
+        transform: translateY(0.5px);
+    }
+
+    .leaf__row:hover .margin-note__arrow,
+    .leaf__row:focus-within .margin-note__arrow {
+        transform: translate(3px, 0.5px);
+    }
+
+    .margin-note__text {
+        margin-top: 0.15rem;
+        max-width: 22rem;
+    }
+
+    .margin-note__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1.35rem;
+        margin-top: 0.35rem;
+    }
+
+    .margin-note__list a {
+        min-height: 44px;
+    }
+
+    .note-margin {
+        margin-top: 1.5rem;
+        margin-left: 1.15rem;
+        padding-left: 1.1rem;
+    }
+
+    .note-margin::before {
+        top: 0;
+        left: 0;
+        right: auto;
+        bottom: 0;
+        width: 1px;
+        height: auto;
+        transform: none;
+    }
+
+    .note-grid:hover .note-margin,
+    .note-grid:focus-within .note-margin,
+    .note-grid:hover .note-margin::before,
+    .note-grid:focus-within .note-margin::before {
+        transform: none;
+    }
+
+    .note-margin__note {
+        max-width: 24rem;
+    }
+
+    .note-margin__links a {
+        min-height: 44px;
+    }
+
+    .catalogue__group {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0.9rem;
+        padding: 1.55rem 0 1.85rem;
+    }
+
+    .catalogue__kind {
+        margin-top: 0;
+        font-size: 0.94rem;
+    }
+
+    .book__link {
+        padding: 0.85rem 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .margin-note {
+        margin-left: 0.8rem;
+        padding-left: 0.95rem;
+    }
+
+    .note-margin {
+        margin-left: 0.8rem;
+        padding-left: 0.95rem;
+    }
+
+    .note-pager {
+        gap: 1.2rem;
+        font-size: 0.86rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion — final state immediately, no transitions or view fades
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none !important;
+    }
+
+    .leaf__row:hover .margin-note,
+    .leaf__row:focus-within .margin-note,
+    .leaf__row:hover .margin-note__arrow,
+    .leaf__row:focus-within .margin-note__arrow,
+    .note-grid:hover .note-margin,
+    .note-grid:focus-within .note-margin,
+    .book__link:hover,
+    .book__link:focus-visible {
+        transform: none !important;
+    }
+
+    .margin-note::before,
+    .note-margin::before {
+        transition: none !important;
+    }
+}

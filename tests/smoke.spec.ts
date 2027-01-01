@@ -1,156 +1,100 @@
-import {
-    ROUTES,
-    expect,
-    formatIssues,
-    gotoAndSettle,
-    mapWithConcurrency,
-    test
-} from './fixtures';
+import { test, expect } from '@playwright/test';
 
-/**
- * Smoke suite — the floor every release stands on.
- *
- * For every route: it exists, it identifies itself, it announces itself to
- * crawlers, it runs clean, and nothing it links to is broken.
- */
+const readingDetail = '/reading/yagate-kimi-ni-naru/';
 
-test.describe('routes return 200 with the expected heading', () => {
-    for (const route of ROUTES) {
-        test(`${route.path} serves 200 and one level-1 heading`, async ({ page, pageIssues }) => {
-            const response = await gotoAndSettle(page, route.path);
-            expect(response, `${route.path} did not return a response`).not.toBeNull();
-            expect(response?.status(), `${route.path} HTTP status`).toBe(200);
+const forbiddenOnHome = /Nishimiya|西宮|AO3|archiveofourown|colophon|D\.H\.|\byuri\b|\bwork\b|\bprojects?\b|portfolio|available for|open to work|freelance|developer|engineer/i;
 
-            const h1 = page.getByRole('heading', { level: 1 });
-            await expect(h1, `${route.path} must expose exactly one h1`).toHaveCount(1);
-            await expect(h1, `${route.path} h1 accessible name`).toHaveAccessibleName(route.h1);
-            if (route.note) {
-                test.info().annotations.push({ type: 'note', description: route.note });
-            }
+test('home is a single plain leaf for Danke Hidayat', async ({ page }) => {
+    await page.goto('/');
+    await expect(page).toHaveTitle('Danke Hidayat');
+    await expect(page.locator('h1')).toHaveText('Danke Hidayat');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
-            // `pageIssues` is asserted here so a module that throws while the
-            // document boots is caught on every route, not just the first.
-            expect(pageIssues, `console/page errors on ${route.path}:\n${formatIssues(pageIssues)}`).toEqual(
-                []
-            );
-        });
+    const text = await page.locator('body').innerText();
+    expect(text).not.toMatch(forbiddenOnHome);
+    expect(text).toContain('I write software');
+    expect(text).not.toMatch(/tagline|subtitle/i);
+});
+
+test('home links to the margin notes and elsewhere', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.margin-note--reading a')).toHaveAttribute('href', '/reading/');
+
+    const hrefs = await page.locator('.margin-note--elsewhere a').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    expect(hrefs).toEqual(
+        expect.arrayContaining([
+            'https://github.com/dankehidayat',
+            'https://bsky.app/profile/dankehidayat.my.id',
+            'https://anilist.co/user/Nishihime/',
+            'mailto:contact@dankehidayat.my.id'
+        ])
+    );
+    expect(hrefs.join(' ')).not.toMatch(/archiveofourown|ao3/i);
+    await expect(page.locator('a[href="/work/"], a[href="/colophon/"]')).toHaveCount(0);
+});
+
+test('no images, video, or embeds on any public page', async ({ page }) => {
+    for (const path of ['/', '/reading/', readingDetail, '/missing-page/']) {
+        await page.goto(path);
+        await expect(page.locator('img, video, audio, iframe, object, embed')).toHaveCount(0);
+        await expect(page.locator('a[href*="youtube"], a[href*="youtu.be"], a[href*="vimeo"], a[href*="unsplash"]')).toHaveCount(0);
+        await expect(page.locator('a[href*="archiveofourown"], a[href*="ao3"]')).toHaveCount(0);
     }
 });
 
-test.describe('document head is complete and non-empty', () => {
-    for (const route of ROUTES) {
-        test(`${route.path} declares title, description and canonical`, async ({ page }) => {
-            await gotoAndSettle(page, route.path);
+test('reading index is plain and filters out yuri wording', async ({ page }) => {
+    await page.goto('/reading/');
+    await expect(page).toHaveTitle('Reading · Danke Hidayat');
+    await expect(page.locator('h1')).toHaveText('Reading');
+    await expect(page.locator('.book__link').first()).toBeVisible();
 
-            const title = await page.title();
-            expect(title.trim(), `${route.path} <title>`).not.toBe('');
+    const count = await page.locator('.book__link').count();
+    expect(count).toBeGreaterThan(15);
 
-            const description = page.locator('meta[name="description"]');
-            await expect(description, `${route.path} meta[name=description]`).toHaveCount(1);
-            const descriptionContent = (await description.getAttribute('content')) ?? '';
-            expect(descriptionContent.trim(), `${route.path} description content`).not.toBe('');
+    const text = await page.locator('body').innerText();
+    expect(text).not.toMatch(/Nishimiya|西宮|AO3|archiveofourown|colophon|\byuri\b|\bgl\b/i);
+    expect(text).not.toMatch(/kissing|ship|pairing/i);
+});
 
-            const canonical = page.locator('link[rel="canonical"]');
-            await expect(canonical, `${route.path} link[rel=canonical]`).toHaveCount(1);
-            const canonicalHref = (await canonical.getAttribute('href')) ?? '';
-            expect(canonicalHref.trim(), `${route.path} canonical href`).not.toBe('');
-            expect(canonicalHref, `${route.path} canonical must be absolute`).toMatch(/^https?:\/\//);
-        });
+test('reading detail keeps the note but drops the spec table', async ({ page }) => {
+    await page.goto(readingDetail);
+    await expect(page).toHaveTitle(/Reading · Danke Hidayat$/);
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('.note-body__desc')).toBeVisible();
+    await expect(page.locator('dl')).toHaveCount(0);
+    await expect(page.locator('a.back-link[href="/reading/"]')).toBeVisible();
+    await expect(page.locator('.note-head__meta')).toContainText(/Manga|Light novels|Anime|Fiction|Letters & non-fiction|Romance/);
+    await expect(page.locator('.note-head__meta')).toContainText(/Reading|Finished/);
+});
+
+test('old work and colophon routes are gone', async ({ page }) => {
+    for (const path of ['/work/', '/work/selene/', '/colophon/']) {
+        const response = await page.goto(path);
+        expect(response?.status()).toBe(404);
+        await expect(page.locator('h1')).toHaveText('This page is not here.');
     }
 });
 
-test.describe('social cards are present', () => {
-    for (const route of ROUTES) {
-        test(`${route.path} carries Open Graph and Twitter card tags`, async ({ page }) => {
-            await gotoAndSettle(page, route.path);
-
-            const requiredOpenGraph = [
-                'meta[property="og:type"]',
-                'meta[property="og:url"]',
-                'meta[property="og:title"]',
-                'meta[property="og:description"]',
-                'meta[property="og:image"]'
-            ];
-            for (const selector of requiredOpenGraph) {
-                const tag = page.locator(selector);
-                await expect(tag, `${route.path} ${selector}`).toHaveCount(1);
-                const content = (await tag.getAttribute('content')) ?? '';
-                expect(content.trim(), `${route.path} ${selector} content`).not.toBe('');
-            }
-
-            const twitterCard = page.locator('meta[name="twitter:card"]');
-            await expect(twitterCard, `${route.path} meta[name=twitter:card]`).toHaveCount(1);
-            expect(((await twitterCard.getAttribute('content')) ?? '').trim()).not.toBe('');
-
-            // og:url and the canonical link must name the same document.
-            const canonical = (await page.locator('link[rel="canonical"]').getAttribute('href')) ?? '';
-            const ogUrl = (await page.locator('meta[property="og:url"]').getAttribute('content')) ?? '';
-            expect(ogUrl, `${route.path} og:url must match canonical`).toBe(canonical);
-        });
-    }
+test('each route answers with the expected status', async ({ page }) => {
+    const home = await page.goto('/');
+    expect(home?.status()).toBe(200);
+    const reading = await page.goto('/reading/');
+    expect(reading?.status()).toBe(200);
+    const detail = await page.goto(readingDetail);
+    expect(detail?.status()).toBe(200);
+    const missing = await page.goto('/not-a-real-page/');
+    expect(missing?.status()).toBe(404);
 });
 
-test.describe('internal links resolve', () => {
-    for (const route of ROUTES) {
-        test(`${route.path} has no broken internal links`, async ({ page, request }) => {
-            await gotoAndSettle(page, route.path);
+test('no console errors on the home and reading pages', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (message) => {
+        if (message.type() === 'error') errors.push(message.text());
+    });
+    page.on('pageerror', (error) => errors.push(error.message));
 
-            const hrefs = await page.evaluate(() => {
-                const found = new Set<string>();
-                for (const anchor of document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]')) {
-                    const href = anchor.getAttribute('href');
-                    if (!href || href.startsWith('//')) continue;
-                    // Drop query/hash: the link check is about the document.
-                    found.add(href.split('#')[0].split('?')[0]);
-                }
-                return [...found].filter((href) => href.length > 0);
-            });
-
-            expect(hrefs.length, `${route.path} should link somewhere`).toBeGreaterThan(0);
-
-            const broken = await mapWithConcurrency(hrefs, 8, async (href) => {
-                const response = await request.get(href, { maxRedirects: 0 });
-                return response.status() >= 400 ? `${href} -> ${response.status()}` : null;
-            });
-
-            expect(
-                broken.filter(Boolean),
-                `broken internal links on ${route.path}:\n${broken.filter(Boolean).join('\n')}`
-            ).toEqual([]);
-        });
-    }
-});
-
-test.describe('in-page anchors resolve', () => {
-    for (const route of ROUTES) {
-        test(`${route.path} in-page anchors point at real elements`, async ({ page }) => {
-            await gotoAndSettle(page, route.path);
-
-            const fragments = await page.evaluate(() => {
-                const found = new Set<string>();
-                for (const anchor of document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
-                    const href = anchor.getAttribute('href') ?? '';
-                    // `href="#"` is the empty fragment — "top of this
-                    // document", not a named target, so it has nothing to
-                    // resolve against. (The atelier gallery link uses it and
-                    // stays `hidden` until its script fills it in.)
-                    if (href.length < 2) continue;
-                    found.add(href.slice(1));
-                }
-                return [...found];
-            });
-
-            expect(fragments.length, `${route.path} should have in-page anchors`).toBeGreaterThan(0);
-
-            const missing = await page.evaluate(
-                (ids) => ids.filter((id) => !document.getElementById(id)),
-                fragments
-            );
-
-            expect(
-                missing,
-                `in-page anchors on ${route.path} with no target element: ${missing.join(', ')}`
-            ).toEqual([]);
-        });
-    }
+    await page.goto('/');
+    await page.goto('/reading/');
+    await page.goto(readingDetail);
+    expect(errors).toEqual([]);
 });

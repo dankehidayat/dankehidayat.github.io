@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getShelf, groupShelf } from '../../lib/shelf';
+
+const entries = await getShelf();
+const groups = groupShelf(entries);
+---
+
+<BaseLayout
+    title="Reading · Danke Hidayat"
+    description="A plain reading list kept by Danke Hidayat: manga, light novels, anime, and a few other books."
+>
+    <article class="reading-page">
+        <header class="inner-head">
+            <a class="back-link" href="/">← Danke Hidayat</a>
+        </header>
+
+        <header class="reading-head">
+            <h1 class="reading-head__title">Reading</h1>
+            <span class="leaf__rule" aria-hidden="true"></span>
+            <p class="reading-head__intro">
+                Mostly manga, with some anime and light novels beside it. What I&rsquo;ve finished and what I&rsquo;m
+                still reading, kept in one place.
+            </p>
+        </header>
+
+        <div class="catalogue">
+            {
+                groups.map((group) => (
+                    <section class="catalogue__group" aria-labelledby={`kind-${group.category}`}>
+                        <h2 class="catalogue__kind" id={`kind-${group.category}`}>
+                            {group.label}
+                        </h2>
+                        <ol class="catalogue__items" role="list">
+                            {group.entries.map((entry) => (
+                                <li class="book">
+                                    <a class="book__link" href={`/reading/${entry.id}/`}>
+                                        <span class="book__title">{entry.data.title}</span>
+                                        {(entry.data.english || entry.data.creator) && (
+                                            <span class="book__sub">
+                                                {entry.data.english && (
+                                                    <span class="book__eng">{entry.data.english}</span>
+                                                )}
+                                                <span class="book__creator">{entry.data.creator}</span>
+                                            </span>
+                                        )}
+                                    </a>
+                                </li>
+                            ))}
+                        </ol>
+                    </section>
+                ))
+            }
+        </div>
+    </article>
+</BaseLayout>

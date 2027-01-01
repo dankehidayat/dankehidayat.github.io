@@ -1,35 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const title = 'Page not found';
-const description = 'This page has moved or never existed.';
 ---
 
-<BaseLayout title={title} description={description} pageType="website">
-    <section class="content-page not-found">
-        <div class="site-shell">
-            <header class="page-header" data-head>
-                <span class="section-tick" aria-hidden="true"></span>
-                <h1 class="page-title">Page not found</h1>
-                <p class="page-lede">This page has moved or never existed. Nothing pressed here.</p>
-                <div class="not-found-actions">
-                    <a class="btn btn-primary" href="/">Back to home</a>
-                </div>
-            </header>
+<BaseLayout title="Not found · Danke Hidayat" description="This page is not here." noindex>
+    <article class="leaf leaf--missing" aria-labelledby="missing-title">
+        <header class="leaf__head">
+            <h1 class="leaf__name" id="missing-title">This page is not here.</h1>
+            <span class="leaf__rule" aria-hidden="true"></span>
+        </header>
+        <div class="leaf__row">
+            <div class="leaf__text">
+                <p>It may have moved, or the link may have been wrong.</p>
+                <p><a href="/">← Back to Danke Hidayat</a></p>
+            </div>
         </div>
-    </section>
+    </article>
 </BaseLayout>
-
-<style is:global>
-    .not-found .page-header {
-        max-width: 34rem;
-        padding-block: clamp(4rem, 10vh, 7rem);
-    }
-
-    .not-found-actions {
-        display: flex;
-        gap: 0.75rem;
-        margin-top: 2rem;
-        flex-wrap: wrap;
-    }
-</style>
