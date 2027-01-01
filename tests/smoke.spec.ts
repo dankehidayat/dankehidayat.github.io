@@ -24,21 +24,18 @@ test('home is a plain leaf for Danke Hidayat', async ({ page }) => {
     expect(text).toContain('under the pen name “Nishimiya.”');
     expect(text).toContain('and Sayo Hikawa x Hina Hikawa.');
     expect(text).toContain('Lots of random stuff will be added gradually on my website.');
-    expect(text).toContain(
-        'A collection of projects I’ve created during my college years and outside of college.'
-    );
-    expect(text).toContain('Collection of books that I’ve read across the year.');
     expect(text).not.toMatch(/tagline|subtitle|available for|open to work|freelance|colophon|Elsewhere/i);
+    await expect(page.locator('.margin-note__text')).toHaveCount(0);
 });
 
-test('margin link labels, sublinks, and descriptions share one serif typeface', async ({ page }) => {
+test('margin link labels and sublinks share one serif typeface', async ({ page }) => {
     await page.goto('/');
     const families = await page
         .locator(
-            '.margin-note__link, .margin-note__sublink, .margin-note__text, .margin-note__label--static, .link-group__label'
+            '.margin-note__link, .margin-note__sublink, .margin-note__label--static, .link-group__label'
         )
         .evaluateAll((elements) => elements.map((element) => getComputedStyle(element).fontFamily));
-    expect(families.length).toBeGreaterThan(8);
+    expect(families.length).toBeGreaterThanOrEqual(7);
     expect(new Set(families).size).toBe(1);
     expect(families[0]).toContain('Instrument Serif');
 });
@@ -174,7 +171,7 @@ test('social group labels use the margin serif with room to breathe', async ({ p
 
 test('copy stays roman and arrows are icon-library glyphs', async ({ page }) => {
     await page.goto('/');
-    for (const selector of ['.margin-note__link', '.margin-note__text', '.link-group__label']) {
+    for (const selector of ['.margin-note__link', '.margin-note__sublink', '.link-group__label']) {
         await expect(page.locator(selector).first()).toHaveCSS('font-style', 'normal');
     }
     const homeText = await page.locator('body').innerText();

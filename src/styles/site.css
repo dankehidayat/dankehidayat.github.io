@@ -293,20 +293,6 @@ a:focus-visible {
     transform: translateX(3px);
 }
 
-.margin-note__text {
-    margin: 0.3rem 0 0;
-    max-width: 13.5rem;
-    font-family: var(--serif);
-    font-size: 0.98rem;
-    line-height: 1.5;
-    letter-spacing: 0.005em;
-    color: var(--muted);
-}
-
-.margin-note--elsewhere .margin-note__label {
-    color: var(--ink-strong);
-}
-
 .margin-note__list {
     list-style: none;
     display: grid;
@@ -1037,11 +1023,6 @@ a:focus-visible {
         align-items: center;
     }
 
-    .margin-note__text {
-        margin-top: 0.15rem;
-        max-width: 22rem;
-    }
-
     .margin-note__list {
         display: flex;
         flex-wrap: wrap;
@@ -1198,11 +1179,6 @@ a:focus-visible {
 .margin-note__sublink:hover .margin-note__inner,
 .margin-note__sublink:focus-visible .margin-note__inner {
     border-color: currentColor;
-}
-
-.margin-note__text--sub {
-    margin-top: 0.15rem;
-    font-size: 0.92rem;
 }
 
 .margin-note__label--static {

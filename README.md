@@ -45,7 +45,7 @@ pnpm test         # Playwright smoke, responsive, reduced-motion, a11y specs
 pnpm test:ui      # Playwright interactive UI
 ```
 
-The build emits 49 pages plus `/rss.xml` in roughly 468 KB total (56 files): one 21 KB stylesheet (~4.5 KB gzip), one font file, the favicon, and HTML. No JavaScript files are emitted.
+The build emits 49 pages plus `/rss.xml` in roughly 468 KB total (56 files): one 20.7 KB stylesheet (~4.4 KB gzip), one font file, the favicon, and HTML. No JavaScript files are emitted.
 
 ## Content
 

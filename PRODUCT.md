@@ -44,7 +44,7 @@ No work-experience timeline, résumé, project screenshots, `/work/`, colophon, 
 
 ## Design world
 
-- **Margin Notes, refined:** one white sheet. Instrument Serif sets the name, page headings, reading titles, and all margin annotations — main links, the Certifications sublink, descriptions, Other links, and the Danke Hidayat / Nishimiya group labels. Lucida Grande / Lucida Sans Unicode / Verdana set body text, list metadata, and social link labels. A small red rule sits under the name. Annotations live in a right margin column aligned to the paragraphs they annotate: Projects (+ Certifications), Reading (+ Blog), and Other links.
+- **Margin Notes, refined:** one white sheet. Instrument Serif sets the name, page headings, reading titles, and all margin annotations — main links, the Certifications and Blog sublinks, Other links, and the Danke Hidayat / Nishimiya group labels. The home menu links have no descriptions under them. Lucida Grande / Lucida Sans Unicode / Verdana set body text, list metadata, and social link labels. A small red rule sits under the name. Annotations live in a right margin column aligned to the paragraphs they annotate: Projects (+ Certifications), Reading (+ Blog), and Other links.
 - **Inner pages and descriptions:** Projects, Reading, Certifications, and Blog share a book-title masthead — short red tick, large serif title, and the page description set as a serif standfirst beneath the title (max 37rem, 1.32–1.65rem, line-height 1.4), closed by one hairline. Lists drop row borders and read as airy ledgers: a marginal group label with its own red tick, serif entry titles, and a second column of sans metadata or description. Mobile stacks title and metadata cleanly.
 - **Back button:** a serif label (1.08rem, 44px minimum target) beside a small outlined arrow panel (2.15rem × 1.65rem) with a red Lucide arrow. Hover or focus fills the panel red, turns the arrow white, and nudges it left 2px.
 - **Blog post:** small sans meta line (date · reading time), large serif title, serif standfirst description, plain tag line, sans prose column with serif headings, lists, red-ruled quotes, light Shiki code blocks, updated date, and the shared pager.
@@ -72,7 +72,7 @@ First person, neutral and plain, in Danke's own cadence: short declaratives brai
 
 ## Technical contract
 
-- Static Astro build; `trailingSlash: always`; one stylesheet in `src/styles/site.css` (~21 KB raw, ~4.5 KB gzip).
+- Static Astro build; `trailingSlash: always`; one stylesheet in `src/styles/site.css` (~20.7 KB raw, ~4.4 KB gzip).
 - Zero runtime JS; 49 pages plus `/rss.xml`; `dist/` roughly 468 KB across 56 files; static build includes blog index, empty post collection, and draft template.
 - Motion is CSS-only: `leaf-in` entrance stagger, underline/arrow transitions, back-arrow nudge, vertical-rule accent and 4px annotation nudge on hover/focus, 160ms `@view-transition` fade where supported, all removed under `prefers-reduced-motion: reduce`.
 - Home fits inside 1440x900 (footer bottom at 900); centered on taller desktops; annotations fold below `860px`; no horizontal overflow from 320px up; 44px minimum touch targets on mobile.
