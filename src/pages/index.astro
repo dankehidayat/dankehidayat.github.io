@@ -20,15 +20,21 @@ import { siteConfig } from '../data/site-config';
             </div>
             <aside class="margin-note margin-note--projects" aria-label="Projects and certifications">
                 <a class="margin-note__link" href="/projects/">
-                    <Icon name="lucide:folder-code" class="margin-note__icon" aria-hidden="true" />
-                    <span class="margin-note__label">Projects</span>
-                    <span class="margin-note__arrow" aria-hidden="true">→</span>
+                    <span class="margin-note__inner">
+                        <span class="margin-note__label">Projects</span>
+                        <Icon name="lucide:arrow-right" class="margin-note__arrow" aria-hidden="true" />
+                    </span>
                 </a>
                 <p class="margin-note__text">Some things I&rsquo;ve built.</p>
                 <a class="margin-note__sublink" href="/certifications/">
-                    <Icon name="lucide:badge-check" class="margin-note__icon" aria-hidden="true" />
-                    <span>Certifications</span>
-                    <span class="margin-note__arrow" aria-hidden="true">→</span>
+                    <span class="margin-note__inner margin-note__inner--sub">
+                        <span>Certifications</span>
+                        <Icon
+                            name="lucide:arrow-right"
+                            class="margin-note__arrow margin-note__arrow--small"
+                            aria-hidden="true"
+                        />
+                    </span>
                 </a>
             </aside>
         </div>
@@ -41,15 +47,16 @@ import { siteConfig } from '../data/site-config';
                         AO3<span class="sr-only"> (opens in a new tab)</span>
                     </a>
                     under the pen name &ldquo;Nishimiya.&rdquo; My favorite pairings are Saijou Claudine x Tendou Maya,
-                    Raika Suga x Miku Mahashi, and Sayo x Hina sisters. I&rsquo;m multi-fandom: Revue Starlight, BanG
+                    Raika Suga x Miku Mahashi, and Sayo Hikawa x Hina Hikawa. I&rsquo;m multi-fandom: Revue Starlight, BanG
                     Dream!, and Gakuen Idolmaster.
                 </p>
             </div>
             <aside class="margin-note margin-note--reading" aria-label="Reading">
                 <a class="margin-note__link" href="/reading/">
-                    <Icon name="lucide:book-open" class="margin-note__icon" aria-hidden="true" />
-                    <span class="margin-note__label">Reading</span>
-                    <span class="margin-note__arrow" aria-hidden="true">→</span>
+                    <span class="margin-note__inner">
+                        <span class="margin-note__label">Reading</span>
+                        <Icon name="lucide:arrow-right" class="margin-note__arrow" aria-hidden="true" />
+                    </span>
                 </a>
                 <p class="margin-note__text">Yuri manga, novels, and anime I&rsquo;ve read.</p>
             </aside>
@@ -61,9 +68,10 @@ import { siteConfig } from '../data/site-config';
             </div>
             <aside class="margin-note margin-note--blog" aria-label="Blog">
                 <a class="margin-note__link" href="/blog/">
-                    <Icon name="lucide:notebook-pen" class="margin-note__icon" aria-hidden="true" />
-                    <span class="margin-note__label">Blog</span>
-                    <span class="margin-note__arrow" aria-hidden="true">→</span>
+                    <span class="margin-note__inner">
+                        <span class="margin-note__label">Blog</span>
+                        <Icon name="lucide:arrow-right" class="margin-note__arrow" aria-hidden="true" />
+                    </span>
                 </a>
                 <p class="margin-note__text">Nothing here yet. Starting from zero.</p>
             </aside>

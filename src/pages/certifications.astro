@@ -27,7 +27,12 @@ const groups = [...grouped.entries()]
 >
     <article class="reading-page cert-page">
         <header class="inner-head">
-            <a class="back-link" href="/">← Danke Hidayat</a>
+            <a class="back-link" href="/">
+                <span class="back-link__inner">
+                    <Icon name="lucide:arrow-left" class="inline-icon" aria-hidden="true" />
+                    <span>Danke Hidayat</span>
+                </span>
+            </a>
         </header>
 
         <header class="reading-head">
@@ -62,12 +67,14 @@ const groups = [...grouped.entries()]
                                             target="_blank"
                                             rel="noopener noreferrer"
                                         >
-                                            <Icon
-                                                name="lucide:arrow-up-right"
-                                                class="cert__icon"
-                                                aria-hidden="true"
-                                            />
-                                            <span>Credential</span>
+                                            <span class="cert__link-inner">
+                                                <Icon
+                                                    name="lucide:arrow-up-right"
+                                                    class="cert__icon"
+                                                    aria-hidden="true"
+                                                />
+                                                <span>Credential</span>
+                                            </span>
                                             <span class="sr-only"> (opens in a new tab)</span>
                                         </a>
                                     )}

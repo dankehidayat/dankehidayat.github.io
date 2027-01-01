@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { projectMeta } from '../../data/projects';
 
@@ -38,7 +39,12 @@ const year = entry.data.publishDate.getFullYear();
 >
     <article class="reading-page note-page project-page">
         <header class="inner-head">
-            <a class="back-link" href="/projects/">← Projects</a>
+            <a class="back-link" href="/projects/">
+                <span class="back-link__inner">
+                    <Icon name="lucide:arrow-left" class="inline-icon" aria-hidden="true" />
+                    <span>Projects</span>
+                </span>
+            </a>
         </header>
 
         <header class="note-head">
@@ -102,7 +108,10 @@ const year = entry.data.publishDate.getFullYear();
             {
                 prev ? (
                     <a class="note-pager__link" href={`/projects/${prev.id}/`}>
-                        ← {prev.data.title}
+                        <span class="note-pager__inner">
+                            <Icon name="lucide:arrow-left" class="inline-icon" aria-hidden="true" />
+                            <span>{prev.data.title}</span>
+                        </span>
                     </a>
                 ) : (
                     <span />
@@ -111,7 +120,10 @@ const year = entry.data.publishDate.getFullYear();
             {
                 next ? (
                     <a class="note-pager__link note-pager__link--next" href={`/projects/${next.id}/`}>
-                        {next.data.title} →
+                        <span class="note-pager__inner">
+                            <span>{next.data.title}</span>
+                            <Icon name="lucide:arrow-right" class="inline-icon" aria-hidden="true" />
+                        </span>
                     </a>
                 ) : (
                     <span />

@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getShelf, categoryLabels, type ShelfEntry } from '../../lib/shelf';
 
@@ -34,7 +35,12 @@ const metaLine = [categoryLabels[data.category], data.status === 'reading' ? 'Re
 >
     <article class="note-page">
         <header class="inner-head">
-            <a class="back-link" href="/reading/">← Reading</a>
+            <a class="back-link" href="/reading/">
+                <span class="back-link__inner">
+                    <Icon name="lucide:arrow-left" class="inline-icon" aria-hidden="true" />
+                    <span>Reading</span>
+                </span>
+            </a>
         </header>
 
         <header class="note-head">
@@ -79,7 +85,10 @@ const metaLine = [categoryLabels[data.category], data.status === 'reading' ? 'Re
             {
                 prev ? (
                     <a class="note-pager__link" href={`/reading/${prev.id}/`}>
-                        ← {prev.data.title}
+                        <span class="note-pager__inner">
+                            <Icon name="lucide:arrow-left" class="inline-icon" aria-hidden="true" />
+                            <span>{prev.data.title}</span>
+                        </span>
                     </a>
                 ) : (
                     <span />
@@ -88,7 +97,10 @@ const metaLine = [categoryLabels[data.category], data.status === 'reading' ? 'Re
             {
                 next ? (
                     <a class="note-pager__link note-pager__link--next" href={`/reading/${next.id}/`}>
-                        {next.data.title} →
+                        <span class="note-pager__inner">
+                            <span>{next.data.title}</span>
+                            <Icon name="lucide:arrow-right" class="inline-icon" aria-hidden="true" />
+                        </span>
                     </a>
                 ) : (
                     <span />

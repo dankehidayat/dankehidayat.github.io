@@ -38,11 +38,11 @@ No gradients, shadows, tinted panels, dark mode, or secondary accents. The red a
 | Reading / page headings | Instrument Serif stack | 400 | Reading index and inner headings `clamp(2.2rem, 1rem + 3.2vw, 3.25rem)`; note title `clamp(1.9rem, 1rem + 2.6vw, 3rem)` |
 | Reading titles in list | Instrument Serif stack | 400 | `clamp(1.05rem, 0.98rem + 0.3vw, 1.18rem)` |
 | Body / lead | `'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, Arial, sans-serif` | 400 | 16px base, line-height 1.65; lead `clamp(1.06rem, 0.97rem + 0.45vw, 1.28rem)`; leaf copy `clamp(1rem, 0.95rem + 0.2vw, 1.0625rem)` / 1.72, measure ≈ 36rem |
-| Margin labels / links | Instrument Serif + sans mix | 400 / italic | Margin link 1.08rem; italic prose 0.9rem / 1.45; group label 0.78rem italic serif |
-| Reading placeholder | Instrument Serif italic | 400 italic | 1.18–1.42rem, muted |
+| Margin labels / links | Instrument Serif + sans mix | 400 regular | Margin link 1.08rem; margin prose 0.95rem / 1.58; group label 0.78rem serif; no italics |
+| Reading placeholder | Instrument Serif | 400 regular | 1.18–1.42rem, muted |
 | Footer | sans stack | 400 | 0.72rem, faint ink |
 
-`@font-face` loads Instrument Serif roman and italic from `/fonts/*.woff2` with `font-display: optional`, preloaded in `BaseHead.astro`. Fallback metrics keep the system Georgia/Iowan/Times ghost close enough to avoid visible swap shift; no other webfonts are shipped.
+`@font-face` loads Instrument Serif roman only from `/fonts/instrument-serif-roman.woff2` with `font-display: optional`, preloaded in `BaseHead.astro`. The italic file is not shipped and no interface or site copy is italicised. Fallback metrics keep the system Georgia/Iowan/Times ghost close enough to avoid visible swap shift; no other webfonts are shipped.
 
 ### Geometry and space
 
@@ -70,51 +70,53 @@ No gradients, shadows, tinted panels, dark mode, or secondary accents. The red a
 A single white sheet (`<article class="leaf">`):
 
 1. **Book head:** `<h1>Danke Hidayat</h1>` in Instrument Serif, followed by a short red rule and a faint full-width hairline. No subtitle, role, eyebrow, portrait, or logo.
-2. **Row 1 — greeting:** “Hello, welcome to my tiny corner on the internet. I’m a software developer with a clinical research background and the occasional DevOps on the side.” Margin: **Projects** link with folder icon and “Some things I’ve built.”, plus a **Certifications** sublink with badge icon.
-3. **Row 2 — personal note:** yuri manga/novels/anime, AO3 writing under the pen name “Nishimiya” (AO3 inline link), favorite pairings (Saijou Claudine x Tendou Maya, Raika Suga x Miku Mahashi, Sayo x Hina sisters), and multi-fandom line (Revue Starlight, BanG Dream!, Gakuen Idolmaster). Margin: **Reading** link with book icon and “Yuri manga, novels, and anime I’ve read.”
-4. **Row 3 — gradual additions:** “Lots of random stuff will be added gradually on my website.” Margin: **Blog** link with notebook-pen icon and “Nothing here yet. Starting from zero.”
-5. **Row 4 — links:** “And here are my links if you want to find me somewhere else.” Margin `<nav aria-label="Other links">`: static label **Other links**, then two groups:
+2. **Row 1 — greeting:** “Hello, welcome to my tiny corner on the internet. I’m a software developer with a clinical research background and the occasional DevOps on the side.” Margin: **Projects** link (serif regular label plus Lucide `arrow-right`, no leading icon) and “Some things I’ve built.”, plus a **Certifications** sublink with an arrow icon and no leading icon.
+3. **Row 2 — personal note:** yuri manga/novels/anime, AO3 writing under the pen name “Nishimiya” (AO3 inline link), favorite pairings (Saijou Claudine x Tendou Maya, Raika Suga x Miku Mahashi, Sayo Hikawa x Hina Hikawa), and multi-fandom line (Revue Starlight, BanG Dream!, Gakuen Idolmaster). Margin: **Reading** link with arrow icon only and “Yuri manga, novels, and anime I’ve read.”
+4. **Row 3 — gradual additions:** “Lots of random stuff will be added gradually on my website.” Margin: **Blog** link with arrow icon only and “Nothing here yet. Starting from zero.”
+5. **Row 4 — links:** “And here are my links if you want to find me somewhere else.” Margin `<nav aria-label="Other links">`: static label **Other links**, then two groups. These are the only items with social icons:
    - `Danke Hidayat` — GitHub, Bluesky, Email.
    - `Nishimiya` — AniList, AO3, teal.fm, Discord handle `nishimiya2438` (static, not a link).
 6. **Footer:** `© 2027 Danke Hidayat`.
 
-Rows use `--delay` 80/160/240/320ms on a 0.58s `leaf-in` fade/4px rise. At 1440×900 the full leaf and footer fit exactly; taller viewports center the leaf.
+Every margin navigation link wraps its label and Lucide arrow icon in `.margin-note__inner`; a single 1px bottom rule underlines the label and arrow together (`.margin-note__sublink` for Certifications). Icons never appear on Projects, Reading, Blog, or Certifications rows; only social icons in Other links and arrow icons remain. Rows use `--delay` 80/160/240/320ms on a 0.58s `leaf-in` fade/4px rise. At 1440×900 the full leaf and footer fit exactly; taller viewports center the leaf.
 
 ### Reading `/reading/`
 
-- Back link `← Danke Hidayat`.
+- Back link: Lucide `arrow-left` icon + “Danke Hidayat”, underlined together.
 - Heading `Reading` with red rule/hairline.
 - Intro: “Yuri manga, novels, and anime I’ve read. I’m writing my own reviews as I go, so some pages only have a title and a name for now.”
-- Groups by category (manga, light novels, anime, fiction, letters & non-fiction, romance — non-empty only). Group label is italic serif in the left margin; entries form a one-column linked list with serif title, optional italic English title, creator, and 1px hairline rows. No covers, ratings, badges, counts, or numbered counters.
+- Groups by category (manga, light novels, anime, fiction, letters & non-fiction, romance — non-empty only). Group label is roman serif in the left margin; entries form a one-column linked list with serif title, optional roman English title, creator, and 1px hairline rows. No covers, ratings, badges, counts, or numbered counters.
 - All 35 source entries are public; `src/lib/shelf.ts` no longer filters wording.
 
 ### Reading note `/reading/[slug]/`
 
-- Back link `← Reading`.
-- Head: Instrument Serif title, optional italic English title, creator, single meta line `Category · Reading|Finished` (ratings and badges not published).
-- Body: either the MDX body under `.prose`, or the italic placeholder “My review is still to be added.” Original synopsis/description and note fields are not displayed.
-- Links margin: `Links` as an aria-label only; user-provided link labels (e.g. `Details`, `Official site`) appear as underlined links.
-- Pager: hairline then previous/next title links.
+- Back link: Lucide `arrow-left` icon + “Reading”, underlined together.
+- Head: Instrument Serif roman title, optional roman English title, creator, single meta line `Category · Reading|Finished` (ratings and badges not published).
+- Body: either the MDX body under `.prose`, or the roman placeholder “My review is still to be added.” Original synopsis/description and note fields are not displayed.
+- Links margin: `Links` as an aria-label only; user-provided link labels (e.g. `Details`, `Official site`) appear as underlined links, roman.
+- Pager: hairline then previous/next title links, each with a Lucide `arrow-left` / `arrow-right` icon and a shared underline under icon and title.
 - No `<dl>` specification sheet, rating table, badges, images, or related-title grids.
 
 ### Projects `/projects/` and `/projects/[slug]/`
 
-- Index: back link, heading `Projects`, intro “These are my projects. Mostly software, sensors, and things I built for myself. More will be added gradually.”, a Certifications link, then year groups (2026, 2025, 2024, 2023) using the same catalogue geometry: year in the margin, project title + first three tech labels, linked to detail pages.
-- Detail: back to Projects, serif title, month/year, rendered project Markdown, right margin with `Details` (facts), `Built with` (tech list), `Links`; placeholder line if body empty; plain previous/next pager.
+- Index: back link (Lucide `arrow-left` + “Danke Hidayat”), heading `Projects`, intro “These are my projects. Mostly software, sensors, and things I built for myself. More will be added gradually.”, a Certifications link with label and Lucide `arrow-right` underlined together (no leading badge icon), then year groups (2026, 2025, 2024, 2023) using the same catalogue geometry: roman year in the margin, project title + first three tech labels, linked to detail pages.
+- Detail: back to Projects (Lucide `arrow-left` + “Projects”), serif title, month/year, rendered project Markdown, right margin with roman `Details` (facts), `Built with` (tech list), `Links`; placeholder line if body empty; plain previous/next pager with Lucide arrows and underline.
 - No screenshots, cards, counters, or work-experience timeline.
 
 ### Certifications `/certifications/`
 
-- Back link, heading `Certifications`, intro “Certificates I’ve collected so far, grouped by issuer. More will be added gradually.”
-- Groups IBM, EDUCBA, Cisco; certificates sorted newest first with title, issue date and credential ID when present, and a `↗ Credential` link from Lucide `arrow-up-right` for the nine entries with URLs. No resume, education, or work history.
+- Back link: Lucide `arrow-left` + “Danke Hidayat”.
+- Heading `Certifications`, intro “Certificates I’ve collected so far, grouped by issuer. More will be added gradually.”
+- Groups IBM, EDUCBA, Cisco; certificates sorted newest first with title, issue date and credential ID when present, and a `Credential` link with Lucide `arrow-up-right` and a shared underline for the nine entries with URLs. No resume, education, or work history.
 
 ### Blog `/blog/`
 
-- Back link, heading `Blog`, intro “Nothing here yet. I’m starting from zero.” Empty by design.
+- Back link: Lucide `arrow-left` + “Danke Hidayat”.
+- Heading `Blog`, intro “Nothing here yet. I’m starting from zero.” Empty by design.
 
 ### 404
 
-- Reuses `.leaf.leaf--missing`: Instrument Serif `This page is not here.`, red rule, “I might have moved it around while tidying up, or the link could be wrong. You can head back to the front page.”, `← Back to Danke Hidayat`. `noindex`.
+- Reuses `.leaf.leaf--missing`: Instrument Serif `This page is not here.`, red rule, “I might have moved it around while tidying up, or the link could be wrong. You can head back to the front page.”, back link with Lucide `arrow-left` + “Back to Danke Hidayat”, underlined together. `noindex`.
 
 ## 4. Motion
 
@@ -123,10 +125,10 @@ All motion is CSS; the build emits zero JavaScript files.
 | Motion | Implementation | Timing / curve |
 | --- | --- | --- |
 | Page entrance | `@keyframes leaf-in` opacity 0→1, translateY 4px→0 | 0.58s `cubic-bezier(.22,1,.36,1)`; fill both; delays 0/80/160/240/320ms |
-| Underline / color links | text-decoration and color transitions | 0.2–0.28s `var(--ease)` |
+| Underline / color links | 1px bottom-rule and color transitions; underline runs under label and arrow together | 0.22s ease |
 | Margin hairline | `.margin-note::before` scaleX(0)→1 on row hover/focus-within | 0.45s `var(--ease)` |
 | Annotation nudge | `.margin-note` translateX 0→4px on row hover/focus-within | 0.45s `var(--ease)` |
-| Icon nudge | `.margin-note__icon` translateX 1px + accent on hover/focus-within | 0.45s `var(--ease)` |
+| Arrow nudge | `.margin-note__arrow` (Lucide SVG) translateX 3px on row hover/focus-within; social `.margin-note__icon` nudges 1px | 0.42–0.45s `var(--ease)` |
 | Cross-document fade | `@view-transition { navigation: auto }` and old/new root animations | 160–220ms ease |
 
 Transform, opacity, and paint transitions only. No JS, no scroll listeners, no requestAnimationFrame, no libraries.
@@ -151,7 +153,7 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 ## 6. Content and voice
 
 - **Identity:** Danke Hidayat everywhere in title, headings, footer, and metadata. Nishimiya appears only as the stated AO3 pen name and as the persona link-group label, per the owner's request. AO3 profile link is allowed; AO3 works and NSFW content are not listed.
-- **Home copy:** owner-provided first-person cadence, grammar-fixed only. Includes a later addition: “and Sayo x Hina sisters” in the favorite pairings.
+- **Home copy:** owner-provided first-person cadence, grammar-fixed only. Includes the corrected pairing “Sayo Hikawa x Hina Hikawa”.
 - **Reading copy:** index intro in the same voice; reading notes say reviews are to be added instead of showing source synopses as reviews. 35 entries public. Ratings, badges, and notes are not rendered.
 - **Project / certification / blog / 404 copy:** plain first-person sentences, minimal punctuation, no marketing or clinical tone.
 - **Punctuation:** curly apostrophes in HTML; em dashes not used in visible copy; no exclamation marks.
@@ -160,7 +162,7 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 ## 7. Technical architecture
 
 - `src/layouts/BaseLayout.astro` begins `<body>` with the HTML direction contract comment (THESIS/OWN-WORLD/STORY/FIRST VIEWPORT/FORM/SEED `7aaade9e`/FINISH). It renders skip link, `<main id="main">`, `<SiteFooter />`; no JS.
-- `src/components/BaseHead.astro`: title, meta description, canonical, robots (`noindex, nofollow` when `PUBLIC_INDEXABLE=false` or `noindex` prop), white theme-color, Open Graph/Twitter, favicon `/favicon.svg`, sitemap link, Instrument Serif preloads.
+- `src/components/BaseHead.astro`: title, meta description, canonical, robots (`noindex, nofollow` when `PUBLIC_INDEXABLE=false` or `noindex` prop), white theme-color, Open Graph/Twitter, favicon `/favicon.svg`, sitemap link, single Instrument Serif roman preload.
 - `src/components/SiteFooter.astro`: single `© year Danke Hidayat` line.
 - `src/data/site-config.ts`: name, website, home-first-line description, `ao3Url`, two `linkGroups` with labels, hrefs/handles, and icon names.
 - `src/data/projects.ts`: per-project tech arrays and links.
@@ -168,10 +170,10 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `src/content.config.ts`: Zod schemas for `shelf` and `projects` collections. 35 shelf MDX + 7 project MD files.
 - `src/lib/shelf.ts`: sorting by category order/title, labels, grouping.
 - `astro.config.mjs`: static output, `PUBLIC_SITE_URL` fallback, trailing slash always, compressed HTML, inline stylesheets auto, integrations `mdx()`, `sitemap()`, `icon()`. No redirects.
-- `src/styles/site.css`: only stylesheet (~17.2 KB raw, ~3.8 KB gzip).
-- `public/fonts/`: Instrument Serif roman/italic WOFF2 + OFL license. `public/favicon.svg`: generated from the Lucide `notebook-pen` glyph with accent stroke.
+- `src/styles/site.css`: only stylesheet (~18.3 KB raw, ~4.0 KB gzip); no `font-style: italic` rules remain.
+- `public/fonts/`: Instrument Serif roman WOFF2 (15 KB) + OFL license. `public/favicon.svg`: generated from the Lucide `notebook-pen` glyph with accent stroke.
 - No images, media manifest, video, or script directories remain.
-- Build output: 48 pages, 55 files, ~452 KB total; index HTML ~5.2 KB gzip; Reading index ~3.6 KB gzip; CSS ~3.8 KB gzip; zero JS.
+- Build output: 48 pages, 54 files, ~452 KB total; index HTML ~5.2 KB gzip; Reading index ~3.6 KB gzip; CSS ~4.0 KB gzip; zero JS.
 - Deployment: `vercel.json` sets framework astro, trailing slashes, security headers (nosniff, referrer policy, permissions policy, X-Frame-Options DENY, CSP frame-ancestors none, HSTS), immutable cache for `/_astro/(.*)`, and `ignoreCommand`; no redirects.
 - CI: Quality (`pnpm install --frozen-lockfile`, lint, typecheck, build) and E2E (Chromium install + `pnpm test`).
 
@@ -180,9 +182,9 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `pnpm lint` — pass.
 - `pnpm typecheck` — pass (0 errors, 0 warnings, 0 hints).
 - `CI=true pnpm build` — pass, 48 pages.
-- `pnpm test` — 32 Playwright tests pass across desktop and mobile (320/390/768/1440), reduced-motion project, keyboard/a11y, footer AA contrast, smoke, project/certification/blog checks, 404 checks.
+- `pnpm test` — 33 Playwright tests pass across desktop and mobile (320/390/768/1440), reduced-motion project, keyboard/a11y, footer AA contrast, smoke, roman/no-unicode-arrow checks, project/certification/blog checks, 404 checks.
 - Home measured 900px scrollHeight at 1440×900, footer bottom exactly 900.
-- Screenshots inspected at 1440×900 and 390×844 for home (default and hover), projects index and detail, certifications, reading index and note, blog, and 404.
+- Screenshots inspected at 1440×900 and 390×844 for home (default and hover), projects index and detail, certifications, reading index and note, blog, and 404 after the icon/underline/roman pass: Lucide arrows sit inside shared underlines, no italics, social icons only in Other links.
 - Impeccable detector (`detect.mjs --json`) run; see build verdict.
 - Browser edge: `@view-transition` is progressive enhancement; unsupported browsers get instant navigation with no loss of content.
 

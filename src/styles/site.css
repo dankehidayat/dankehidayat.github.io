@@ -11,14 +11,6 @@
     font-display: optional;
 }
 
-@font-face {
-    font-family: 'Instrument Serif';
-    src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
-    font-weight: 400;
-    font-style: italic;
-    font-display: optional;
-}
-
 @view-transition {
     navigation: auto;
 }
@@ -255,52 +247,63 @@ a:focus-visible {
 
 .margin-note__link {
     display: inline-flex;
-    align-items: baseline;
-    gap: 0.3rem;
+    align-items: center;
     min-height: 2rem;
     font-family: var(--serif);
-    font-style: italic;
     font-size: 0.98rem;
     line-height: 1.5;
     color: var(--ink-strong);
     text-decoration: none;
+    transition: color 0.22s ease;
+}
+
+.margin-note__inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding-bottom: 1px;
+    border-bottom: 1px solid #a8a8a8;
+    transition: border-color 0.22s ease;
+}
+
+.margin-note__inner--sub {
+    border-bottom-color: #bdbdbd;
 }
 
 .margin-note__label {
     margin: 0;
     font-family: var(--serif);
-    font-style: italic;
     font-weight: 400;
     font-size: 0.98rem;
     line-height: 1.5;
-    color: var(--ink-strong);
+    color: inherit;
 }
 
-.margin-note__link .margin-note__label {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-decoration-color: #a8a8a8;
-    text-underline-offset: 3px;
-    transition:
-        color 0.22s ease,
-        text-decoration-color 0.22s ease;
-}
-
-.leaf__row:hover .margin-note__link .margin-note__label,
-.leaf__row:focus-within .margin-note__link .margin-note__label,
-.margin-note__link:hover .margin-note__label,
-.margin-note__link:focus-visible .margin-note__label {
+.leaf__row:hover .margin-note__link,
+.leaf__row:focus-within .margin-note__link,
+.margin-note__link:hover,
+.margin-note__link:focus-visible {
     color: var(--accent);
-    text-decoration-color: currentColor;
+}
+
+.margin-note__link:hover .margin-note__inner,
+.margin-note__link:focus-visible .margin-note__inner,
+.leaf__row:hover .margin-note__link .margin-note__inner,
+.leaf__row:focus-within .margin-note__link .margin-note__inner {
+    border-color: currentColor;
 }
 
 .margin-note__arrow {
-    display: inline-block;
-    font-family: var(--sans);
-    font-style: normal;
-    font-size: 0.76rem;
-    line-height: 1;
+    width: 0.82rem;
+    height: 0.82rem;
+    flex: none;
+    color: currentColor;
     transition: transform 0.42s var(--ease);
+}
+
+.margin-note__arrow--small {
+    width: 0.72rem;
+    height: 0.72rem;
 }
 
 .leaf__row:hover .margin-note__arrow,
@@ -312,7 +315,6 @@ a:focus-visible {
     margin: 0.3rem 0 0;
     max-width: 13.5rem;
     font-family: var(--serif);
-    font-style: italic;
     font-size: 0.88rem;
     line-height: 1.58;
     color: var(--muted);
@@ -369,9 +371,27 @@ a:focus-visible {
     font-size: 0.75rem;
     line-height: 1.4;
     color: var(--muted);
-    text-decoration: underline;
-    text-decoration-color: #c7c7c7;
-    text-underline-offset: 3px;
+    text-decoration: none;
+}
+
+.back-link__inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding-bottom: 1px;
+    border-bottom: 1px solid #c7c7c7;
+    transition: border-color 0.22s ease;
+}
+
+.back-link:hover .back-link__inner,
+.back-link:focus-visible .back-link__inner {
+    border-color: currentColor;
+}
+
+.inline-icon {
+    width: 0.76rem;
+    height: 0.76rem;
+    flex: none;
 }
 
 .reading-page,
@@ -421,7 +441,6 @@ a:focus-visible {
 .catalogue__kind {
     margin: 0.35rem 0 0;
     font-family: var(--serif);
-    font-style: italic;
     font-weight: 400;
     font-size: 0.96rem;
     line-height: 1.4;
@@ -487,7 +506,6 @@ a:focus-visible {
 
 .book__eng {
     font-family: var(--serif);
-    font-style: italic;
     font-size: 0.9rem;
     color: #555;
 }
@@ -520,7 +538,6 @@ a:focus-visible {
 .note-head__eng {
     margin: 0.45rem 0 0;
     font-family: var(--serif);
-    font-style: italic;
     font-size: clamp(1rem, 0.94rem + 0.3vw, 1.15rem);
     line-height: 1.45;
     color: var(--muted);
@@ -579,7 +596,6 @@ a:focus-visible {
     position: relative;
     padding-top: 0.12rem;
     font-family: var(--serif);
-    font-style: italic;
     font-size: 0.9rem;
     line-height: 1.58;
     color: var(--muted);
@@ -614,7 +630,6 @@ a:focus-visible {
     margin: 0;
     max-width: 14rem;
     font-family: var(--serif);
-    font-style: italic;
     overflow-wrap: anywhere;
 }
 
@@ -657,15 +672,31 @@ a:focus-visible {
 
 .note-pager__link {
     max-width: 48%;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: #333;
-    text-decoration: underline;
-    text-decoration-color: #c7c7c7;
-    text-underline-offset: 3px;
+    text-decoration: none;
     overflow-wrap: anywhere;
+}
+
+.note-pager__inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding-bottom: 1px;
+    border-bottom: 1px solid #c7c7c7;
+    transition: border-color 0.22s ease;
+}
+
+.note-pager__link:hover .note-pager__inner,
+.note-pager__link:focus-visible .note-pager__inner {
+    border-color: currentColor;
 }
 
 .note-pager__link--next {
     margin-left: auto;
+    justify-content: flex-end;
     text-align: right;
 }
 
@@ -818,13 +849,9 @@ a:focus-visible {
         align-items: center;
     }
 
-    .margin-note__arrow {
-        transform: translateY(0.5px);
-    }
-
     .leaf__row:hover .margin-note__arrow,
     .leaf__row:focus-within .margin-note__arrow {
-        transform: translate(3px, 0.5px);
+        transform: translateX(3px);
     }
 
     .margin-note__text {
@@ -961,7 +988,7 @@ a:focus-visible {
 
 .margin-note__link {
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.35rem;
     font-size: 1.08rem;
 }
 
@@ -988,13 +1015,24 @@ a:focus-visible {
 .margin-note__sublink {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
     min-height: 1.9rem;
     margin-top: 0.1rem;
     font-family: var(--sans);
     font-size: 0.78rem;
     line-height: 1.4;
     color: var(--ink);
+    text-decoration: none;
+    transition: color 0.22s ease;
+}
+
+.margin-note__sublink:hover,
+.margin-note__sublink:focus-visible {
+    color: var(--accent);
+}
+
+.margin-note__sublink:hover .margin-note__inner,
+.margin-note__sublink:focus-visible .margin-note__inner {
+    border-color: currentColor;
 }
 
 .margin-note__label--static {
@@ -1020,7 +1058,6 @@ a:focus-visible {
 .link-group__label {
     margin: 0 0 0.1rem;
     font-family: var(--serif);
-    font-style: italic;
     font-size: 0.78rem;
     line-height: 1.35;
     color: var(--faint);
@@ -1060,11 +1097,6 @@ a:focus-visible {
     color: var(--muted);
 }
 
-.leaf__row:hover .margin-note__sublink .margin-note__icon,
-.leaf__row:focus-within .margin-note__sublink .margin-note__icon {
-    transform: translateX(1px);
-}
-
 .page-link {
     margin: 1.15rem 0 0;
     font-family: var(--sans);
@@ -1075,21 +1107,41 @@ a:focus-visible {
 .page-link a {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.3rem;
     min-height: 44px;
     color: var(--ink);
+    text-decoration: none;
 }
 
-.page-link__icon {
-    width: 0.9rem;
-    height: 0.9rem;
+.page-link__text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding-bottom: 1px;
+    border-bottom: 1px solid #a8a8a8;
+    transition: border-color 0.22s ease;
+}
+
+.page-link a:hover .page-link__text,
+.page-link a:focus-visible .page-link__text {
+    border-color: currentColor;
+}
+
+.page-link__arrow {
+    width: 0.74rem;
+    height: 0.74rem;
     flex: none;
-    color: var(--accent);
+    color: currentColor;
+    transition: transform 0.42s var(--ease);
+}
+
+.page-link a:hover .page-link__arrow,
+.page-link a:focus-visible .page-link__arrow {
+    transform: translateX(3px);
 }
 
 .note-body__desc--placeholder {
     font-family: var(--serif);
-    font-style: italic;
     font-size: clamp(1.18rem, 1rem + 0.5vw, 1.42rem);
     line-height: 1.5;
     color: var(--muted);
@@ -1110,7 +1162,6 @@ a:focus-visible {
 .margin-heading {
     margin: 0 0 0.4rem;
     font-family: var(--serif);
-    font-style: italic;
     font-weight: 400;
     font-size: 0.95rem;
     line-height: 1.35;
@@ -1178,13 +1229,27 @@ a:focus-visible {
 .cert__link {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
     flex: none;
     min-height: 1.9rem;
     font-family: var(--sans);
     font-size: 0.76rem;
     line-height: 1.4;
     color: var(--muted);
+    text-decoration: none;
+}
+
+.cert__link-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-bottom: 1px;
+    border-bottom: 1px solid #bdbdbd;
+    transition: border-color 0.22s ease;
+}
+
+.cert__link:hover .cert__link-inner,
+.cert__link:focus-visible .cert__link-inner {
+    border-color: currentColor;
 }
 
 .cert__icon {
@@ -1235,8 +1300,10 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     .leaf__row:hover .margin-note__icon,
     .leaf__row:focus-within .margin-note__icon,
-    .leaf__row:hover .margin-note__sublink .margin-note__icon,
-    .leaf__row:focus-within .margin-note__sublink .margin-note__icon {
+    .leaf__row:hover .margin-note__arrow,
+    .leaf__row:focus-within .margin-note__arrow,
+    .page-link a:hover .page-link__arrow,
+    .page-link a:focus-visible .page-link__arrow {
         transform: none !important;
     }
 }

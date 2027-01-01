@@ -31,7 +31,7 @@ No work-experience timeline, résumé, project screenshots, `/work/`, colophon, 
 
 ## Content truth
 
-- **Home copy** is Danke's text, lightly grammar-fixed: his greeting, background, reading taste, AO3 pen name and profile link, favorite pairings (Saijou Claudine x Tendou Maya, Raika Suga x Miku Mahashi, Sayo x Hina sisters), fandoms (Revue Starlight, BanG Dream!, Gakuen Idolmaster), "Lots of random stuff will be added gradually", and a plain links sentence.
+- **Home copy** is Danke's text, lightly grammar-fixed: his greeting, background, reading taste, AO3 pen name and profile link, favorite pairings (Saijou Claudine x Tendou Maya, Raika Suga x Miku Mahashi, Sayo Hikawa x Hina Hikawa), fandoms (Revue Starlight, BanG Dream!, Gakuen Idolmaster), "Lots of random stuff will be added gradually", and a plain links sentence.
 - **Reading:** 35 MDX entries in `src/content/shelf/`, all public. Descriptions in frontmatter are source synopses and are not published; every reading page currently shows `My review is still to be added.` No ratings, badges, covers, or status counters are displayed.
 - **Projects:** seven records restored from the owner's earlier content (`selene`, `flowpoint-next`, `flora`, `neon`, `eco-office`, `ecobin-sorter`, `hydrolevi`), with tech stacks and outbound links. Bodies remain in Danke's own informal voice.
 - **Certifications:** eleven entries from `src/data/certifications.ts`, grouped IBM / EDUCBA / Cisco, newest first; nine have credential links. Work experience is intentionally excluded.
@@ -42,9 +42,9 @@ No work-experience timeline, résumé, project screenshots, `/work/`, colophon, 
 
 - **Margin Notes, refined:** one white sheet. Instrument Serif sets the name, headings, and margin links; Lucida Grande / Lucida Sans Unicode / Verdana set body text. A small red rule sits under the name. Annotations live in a right margin column aligned to the paragraphs they annotate: Projects (+ Certifications), Reading, Blog, and Other links.
 - **Interaction:** hovering or focusing a leaf row draws a thin red hairline across the gutter and nudges the annotation four pixels; icons shift with it. On small screens the annotations fold beneath their paragraphs with a hanging red rule.
-- **Icons:** `astro-icon` with Simple Icons (GitHub, Bluesky, AniList, AO3, Discord) and Lucide (mail, music, folder, book, notebook, badge, arrow). No hand-drawn interface icons. The favicon reuses the Lucide `notebook-pen` glyph.
+- **Icons:** `astro-icon` with Simple Icons (GitHub, Bluesky, AniList, AO3, Discord) and Lucide (mail, music, arrows) — social icons appear only in the Other links margin, and arrow icons are used for navigation links. Projects, Reading, Blog, and Certifications have no leading icons; arrow links underline the label and arrow together. No hand-drawn interface icons. The favicon reuses the Lucide `notebook-pen` glyph.
 - **Palette:** white `#ffffff`, ink `#2a2a2a` (`#333` body), strong `#1c1c1c`, muted `#666666`, faint `#6b6b6b`, rules `#dddddd` / `#efefef`, accent `#900000`.
-- **Typography:** self-hosted Instrument Serif roman and italic (OFL, ~15 KB each, preloaded, `font-display: optional`) with Georgia/Iowan/Times fallback; system sans for body. Fluid name scale `clamp(2.7rem, 1.4rem + 4.2vw, 4.5rem)`.
+- **Typography:** self-hosted Instrument Serif roman only (OFL, ~15 KB, preloaded, `font-display: optional`) with Georgia/Iowan/Times fallback; system sans for body. No italics in interface or site copy. Fluid name scale `clamp(2.7rem, 1.4rem + 4.2vw, 4.5rem)`.
 - **No images, video, illustration, or decorative graphics.** No project screenshots, artwork, or media pipeline.
 
 ## Non-negotiable constraints
@@ -65,12 +65,12 @@ First person, neutral and plain, in Danke's own cadence: short declaratives brai
 
 ## Technical contract
 
-- Static Astro build; `trailingSlash: always`; one stylesheet in `src/styles/site.css` (~17.2 KB raw, ~3.8 KB gzip).
-- Zero runtime JS; 48 pages; `dist/` roughly 452 KB across 55 files.
+- Static Astro build; `trailingSlash: always`; one stylesheet in `src/styles/site.css` (~18.3 KB raw, ~4.0 KB gzip).
+- Zero runtime JS; 48 pages; `dist/` roughly 452 KB across 54 files.
 - Motion is CSS-only: `leaf-in` entrance stagger, underline/icon transitions, gutter hairline draw and 4px annotation nudge on hover/focus, 160ms `@view-transition` fade where supported, all removed under `prefers-reduced-motion: reduce`.
 - Home fits inside 1440x900 (footer bottom at 900); centered on taller desktops; annotations fold below `860px`; no horizontal overflow from 320px up; 44px minimum touch targets on mobile.
 - Semantics: one `h1` per page, skip link, visible focus outline, `lang="en"`, labelled landmarks, accessible link names, external links tagged in screen-reader text.
-- Verification: `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` (32 Playwright tests: smoke, responsive, reduced-motion, keyboard/a11y), Impeccable detector, desktop/mobile screenshots.
+- Verification: `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` (33 Playwright tests: smoke, responsive, reduced-motion, keyboard/a11y), Impeccable detector, desktop/mobile screenshots.
 
 ## Out of scope
 

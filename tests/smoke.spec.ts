@@ -22,7 +22,7 @@ test('home is a plain leaf for Danke Hidayat', async ({ page }) => {
     expect(text).toContain('Hello, welcome to my tiny corner on the internet.');
     expect(text).toContain('I really love reading yuri manga, novels, and anime.');
     expect(text).toContain('under the pen name “Nishimiya.”');
-    expect(text).toContain('and Sayo x Hina sisters.');
+    expect(text).toContain('and Sayo Hikawa x Hina Hikawa.');
     expect(text).toContain('Lots of random stuff will be added gradually on my website.');
     expect(text).not.toMatch(/tagline|subtitle|available for|open to work|freelance|colophon|Elsewhere/i);
 });
@@ -34,6 +34,12 @@ test('home links to margin notes and split Other links', async ({ page }) => {
     await expect(page.locator('.margin-note--projects a').last()).toHaveAttribute('href', '/certifications/');
     await expect(page.locator('.margin-note--blog a')).toHaveAttribute('href', '/blog/');
     await expect(page.locator('a[href="https://archiveofourown.org/users/nishimiya"]')).not.toHaveCount(0);
+
+    // Margin navigations use proper arrow icons rather than unicode arrows or extra leading icons.
+    await expect(page.locator('svg.margin-note__arrow')).toHaveCount(4);
+    await expect(page.locator('.margin-note--projects .margin-note__icon')).toHaveCount(0);
+    await expect(page.locator('.margin-note--reading .margin-note__icon')).toHaveCount(0);
+    await expect(page.locator('.margin-note--blog .margin-note__icon')).toHaveCount(0);
 
     const otherLinks = page.locator('.margin-note--links');
     await expect(otherLinks).toContainText('Other links');
@@ -54,6 +60,29 @@ test('home links to margin notes and split Other links', async ({ page }) => {
     );
     expect(hrefs).toHaveLength(6);
     await expect(page.locator('a[href="/work/"], a[href="/colophon/"]')).toHaveCount(0);
+});
+
+test('copy stays roman and arrows are icon-library glyphs', async ({ page }) => {
+    await page.goto('/');
+    for (const selector of ['.margin-note__link', '.margin-note__text', '.link-group__label']) {
+        await expect(page.locator(selector).first()).toHaveCSS('font-style', 'normal');
+    }
+    const homeText = await page.locator('body').innerText();
+    expect(homeText).not.toContain('→');
+    expect(homeText).not.toContain('←');
+
+    await page.goto('/reading/');
+    for (const selector of ['.catalogue__kind', '.book__eng']) {
+        await expect(page.locator(selector).first()).toHaveCSS('font-style', 'normal');
+    }
+
+    await page.goto(readingDetail);
+    for (const selector of ['.note-head__eng', '.note-body__desc--placeholder', '.margin-heading, .note-margin__links']) {
+        const locator = page.locator(selector).first();
+        if ((await locator.count()) > 0) {
+            await expect(locator).toHaveCSS('font-style', 'normal');
+        }
+    }
 });
 
 test('no images, video, or embeds on any public page', async ({ page }) => {

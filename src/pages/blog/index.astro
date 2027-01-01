@@ -1,11 +1,17 @@
 ---
+import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Blog · Danke Hidayat" description="A blog by Danke Hidayat. Nothing here yet; starting from zero.">
     <article class="reading-page blog-page">
         <header class="inner-head">
-            <a class="back-link" href="/">← Danke Hidayat</a>
+            <a class="back-link" href="/">
+                <span class="back-link__inner">
+                    <Icon name="lucide:arrow-left" class="inline-icon" aria-hidden="true" />
+                    <span>Danke Hidayat</span>
+                </span>
+            </a>
         </header>
 
         <header class="reading-head">

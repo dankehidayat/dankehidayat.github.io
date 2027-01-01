@@ -22,7 +22,12 @@ const groups = years.map((year) => ({
 >
     <article class="reading-page projects-page">
         <header class="inner-head">
-            <a class="back-link" href="/">← Danke Hidayat</a>
+            <a class="back-link" href="/">
+                <span class="back-link__inner">
+                    <Icon name="lucide:arrow-left" class="inline-icon" aria-hidden="true" />
+                    <span>Danke Hidayat</span>
+                </span>
+            </a>
         </header>
 
         <header class="reading-head">
@@ -34,9 +39,10 @@ const groups = years.map((year) => ({
             </p>
             <p class="page-link">
                 <a href="/certifications/">
-                    <Icon name="lucide:badge-check" class="page-link__icon" aria-hidden="true" />
-                    <span>Certifications</span>
-                    <span aria-hidden="true">→</span>
+                    <span class="page-link__text">
+                        <span>Certifications</span>
+                        <Icon name="lucide:arrow-right" class="page-link__arrow" aria-hidden="true" />
+                    </span>
                 </a>
             </p>
         </header>

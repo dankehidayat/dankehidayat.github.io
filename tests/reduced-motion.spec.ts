@@ -30,8 +30,8 @@ test('margin annotations do not nudge or animate under reduced motion', async ({
     const transform = await note.evaluate((element) => getComputedStyle(element).transform);
     expect(['none', 'matrix(1, 0, 0, 1, 0, 0)']).toContain(transform);
 
-    const iconTransform = await row.locator('.margin-note__icon').first().evaluate((element) => getComputedStyle(element).transform);
-    expect(['none', 'matrix(1, 0, 0, 1, 0, 0)']).toContain(iconTransform);
+    const arrowTransform = await row.locator('.margin-note__arrow').first().evaluate((element) => getComputedStyle(element).transform);
+    expect(['none', 'matrix(1, 0, 0, 1, 0, 0)']).toContain(arrowTransform);
 
     const before = await note.evaluate((element) => {
         const style = getComputedStyle(element, '::before');

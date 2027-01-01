@@ -26,7 +26,7 @@ The full system is documented in [DESIGN.md](DESIGN.md).
 
 - Astro 5 static output, TypeScript strict, MDX content collections for reading entries and projects, `@astrojs/sitemap`.
 - `astro-icon` with `@iconify-json/simple-icons` and `@iconify-json/lucide`; icons are inlined at build time.
-- Self-hosted Instrument Serif (roman and italic WOFF2, OFL).
+- Self-hosted Instrument Serif (roman WOFF2, OFL).
 - No UI framework, CSS framework, or client-side runtime dependencies.
 - ESLint (JS, TypeScript, Astro), `astro check`, Prettier, Playwright (system Chrome locally, bundled Chromium in CI).
 
@@ -42,7 +42,7 @@ pnpm test         # Playwright smoke, responsive, reduced-motion, a11y specs
 pnpm test:ui      # Playwright interactive UI
 ```
 
-The build emits 48 pages in roughly 450 KB total (55 files): one 17.2 KB stylesheet (~3.8 KB gzip), two font files, the favicon, and HTML. No JavaScript files are emitted.
+The build emits 48 pages in roughly 450 KB total (54 files): one 18.3 KB stylesheet (~4.0 KB gzip), one font file, the favicon, and HTML. No JavaScript files are emitted.
 
 ## Content
 
@@ -93,4 +93,4 @@ Promotion PRs use merge commits (`devel` → `staging` → `main`). CI (`.github
 
 ## Credits
 
-Text and code by Danke Hidayat. Type uses self-hosted Instrument Serif (SIL Open Font License) with system Georgia/Iowan/Times and Lucida Grande/Verdana fallbacks. Icons come from Simple Icons and Lucide via `astro-icon`. The favicon is a Lucide `notebook-pen` glyph. No third-party artwork, photography, media, trackers, or cookies are used.
+Text and code by Danke Hidayat. Type uses self-hosted Instrument Serif roman (SIL Open Font License) with system Georgia/Iowan/Times and Lucida Grande/Verdana fallbacks, without italics. Icons come from Simple Icons and Lucide via `astro-icon`: social links in Other links and arrow icons for navigation. The favicon is a Lucide `notebook-pen` glyph. No third-party artwork, photography, media, trackers, or cookies are used.
