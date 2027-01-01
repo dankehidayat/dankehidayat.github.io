@@ -14,22 +14,8 @@ export const categoryLabels: Record<ShelfCategory, string> = {
 
 export const categoryOrder: ShelfCategory[] = ['manga', 'light-novel', 'anime', 'fiction', 'non-fiction', 'romance'];
 
-const keptOutOfPublicList = /\byuri\b|\bgl\b/i;
-
-function isPublicEntry(entry: ShelfEntry): boolean {
-    const text = [
-        entry.data.title,
-        entry.data.english ?? '',
-        entry.data.creator,
-        entry.data.description,
-        entry.data.note ?? '',
-        entry.body ?? ''
-    ].join(' ');
-    return !keptOutOfPublicList.test(text);
-}
-
 export async function getShelf(): Promise<ShelfEntry[]> {
-    const entries = (await getCollection('shelf')).filter(isPublicEntry);
+    const entries = await getCollection('shelf');
     return entries.sort((a, b) => {
         const order =
             a.data.category === b.data.category

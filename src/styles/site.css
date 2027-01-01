@@ -1,7 +1,23 @@
 /* ==========================================================================
    Margin Notes — Danke Hidayat
-   A white book leaf, Georgia serif, Lucida/Verdana sans, red margin hairlines.
+   A white book leaf, Instrument Serif, Lucida/Verdana sans, red margin hairlines.
    ========================================================================== */
+
+@font-face {
+    font-family: 'Instrument Serif';
+    src: url('/fonts/instrument-serif-roman.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: optional;
+}
+
+@font-face {
+    font-family: 'Instrument Serif';
+    src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: italic;
+    font-display: optional;
+}
 
 @view-transition {
     navigation: auto;
@@ -19,7 +35,7 @@
     --hairline: #efefef;
     --accent: #900000;
 
-    --serif: Georgia, 'Iowan Old Style', 'Times New Roman', Times, serif;
+    --serif: 'Instrument Serif', Georgia, 'Iowan Old Style', 'Times New Roman', Times, serif;
     --sans: 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, Arial, sans-serif;
 
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -131,9 +147,9 @@ a:focus-visible {
     margin: 0;
     font-family: var(--serif);
     font-weight: 400;
-    font-size: clamp(2.1rem, 1rem + 3.4vw, 3.5rem);
-    line-height: 1.03;
-    letter-spacing: -0.025em;
+    font-size: clamp(2.7rem, 1.4rem + 4.2vw, 4.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
     color: var(--ink-strong);
     text-wrap: balance;
 }
@@ -165,7 +181,7 @@ a:focus-visible {
 }
 
 .leaf__row + .leaf__row {
-    margin-top: 1.35rem;
+    margin-top: 1.25rem;
 }
 
 .leaf__text {
@@ -333,7 +349,7 @@ a:focus-visible {
     }
 
     .home .leaf {
-        padding-block: clamp(2.5rem, 5vh, 4rem);
+        padding-block: clamp(1.75rem, 3.2vh, 2.75rem);
     }
 }
 
@@ -673,7 +689,7 @@ a:focus-visible {
 .site-foot__inner {
     width: min(100%, 64rem);
     margin-inline: auto;
-    padding: 1.1rem var(--pad) 1.45rem;
+    padding: 0.95rem var(--pad) 1.15rem;
     color: var(--faint);
     font-family: var(--sans);
     font-size: 0.72rem;
@@ -923,5 +939,304 @@ a:focus-visible {
     .margin-note::before,
     .note-margin::before {
         transition: none !important;
+    }
+}
+
+/* ==========================================================================
+   Refinement — designed leaf, icons, projects, certifications, blog
+   ========================================================================== */
+
+.margin-note {
+    padding-left: 1.15rem;
+    box-shadow: -1px 0 0 #f0dddd;
+    transition:
+        transform 0.55s var(--ease),
+        box-shadow 0.3s ease;
+}
+
+.leaf__row:hover .margin-note,
+.leaf__row:focus-within .margin-note {
+    box-shadow: -1px 0 0 var(--accent);
+}
+
+.margin-note__link {
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 1.08rem;
+}
+
+.margin-note__icon {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex: none;
+    color: var(--muted);
+    transition:
+        color 0.22s ease,
+        transform 0.45s var(--ease);
+}
+
+.leaf__row:hover .margin-note__icon,
+.leaf__row:focus-within .margin-note__icon {
+    color: var(--accent);
+    transform: translateX(1px);
+}
+
+.margin-note__text {
+    font-size: 0.95rem;
+}
+
+.margin-note__sublink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 1.9rem;
+    margin-top: 0.1rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+.margin-note__label--static {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.15rem;
+    text-decoration: none;
+}
+
+.margin-note--links {
+    font-family: var(--serif);
+}
+
+.link-group {
+    margin-top: 0.5rem;
+}
+
+.link-group:first-of-type {
+    margin-top: 0.25rem;
+}
+
+.link-group__label {
+    margin: 0 0 0.1rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: var(--faint);
+}
+
+.margin-note__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.margin-note__list a,
+.link-static {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.38rem;
+    min-height: 1.75rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: var(--ink);
+}
+
+.margin-note__list .margin-note__icon {
+    width: 0.82rem;
+    height: 0.82rem;
+}
+
+.link-static {
+    color: var(--ink);
+}
+
+.link-static__handle {
+    color: var(--muted);
+}
+
+.leaf__row:hover .margin-note__sublink .margin-note__icon,
+.leaf__row:focus-within .margin-note__sublink .margin-note__icon {
+    transform: translateX(1px);
+}
+
+.page-link {
+    margin: 1.15rem 0 0;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+.page-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    color: var(--ink);
+}
+
+.page-link__icon {
+    width: 0.9rem;
+    height: 0.9rem;
+    flex: none;
+    color: var(--accent);
+}
+
+.note-body__desc--placeholder {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.18rem, 1rem + 0.5vw, 1.42rem);
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.note-body > .prose p:first-child {
+    margin-top: 0;
+}
+
+.note-margin > .note-margin__links:first-child {
+    margin-top: 0;
+}
+
+.margin-section + .margin-section {
+    margin-top: 1.2rem;
+}
+
+.margin-heading {
+    margin: 0 0 0.4rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    color: var(--ink-strong);
+}
+
+.margin-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: #4a4a4a;
+}
+
+.margin-list li + li {
+    margin-top: 0.45rem;
+}
+
+.margin-text {
+    margin: 0;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: #4a4a4a;
+}
+
+.cert + .cert {
+    border-top: 1px solid var(--hairline);
+}
+
+.cert {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 0;
+}
+
+.cert__main {
+    min-width: 0;
+}
+
+.cert__title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.18rem);
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+}
+
+.cert__meta {
+    margin: 0.25rem 0 0;
+    font-family: var(--sans);
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.cert__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex: none;
+    min-height: 1.9rem;
+    font-family: var(--sans);
+    font-size: 0.76rem;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.cert__icon {
+    width: 0.85rem;
+    height: 0.85rem;
+    flex: none;
+}
+
+@media (max-width: 860px) {
+    .margin-note {
+        box-shadow: none;
+    }
+
+    .margin-note__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1.15rem;
+    }
+
+    .margin-note__list a {
+        min-height: 44px;
+    }
+
+    .margin-note__label--static {
+        margin-bottom: 0;
+    }
+
+    .margin-note__sublink {
+        min-height: 44px;
+    }
+
+    .link-static {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 640px) {
+    .cert {
+        flex-direction: column;
+        gap: 0.15rem;
+    }
+
+    .cert__link {
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .leaf__row:hover .margin-note__icon,
+    .leaf__row:focus-within .margin-note__icon,
+    .leaf__row:hover .margin-note__sublink .margin-note__icon,
+    .leaf__row:focus-within .margin-note__sublink .margin-note__icon {
+        transform: none !important;
     }
 }

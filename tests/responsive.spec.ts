@@ -1,6 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-const routes = ['/', '/reading/', '/reading/yagate-kimi-ni-naru/', '/not-a-real-page/'];
+const routes = [
+    '/',
+    '/reading/',
+    '/reading/yagate-kimi-ni-naru/',
+    '/projects/',
+    '/projects/selene/',
+    '/certifications/',
+    '/blog/',
+    '/not-a-real-page/'
+];
 const viewports = [
     { width: 320, height: 720 },
     { width: 390, height: 844 },
@@ -38,7 +47,7 @@ test('desktop home stays close to one screen', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
-    expect(height).toBeLessThanOrEqual(1040);
+    expect(height).toBeLessThanOrEqual(1120);
 });
 
 test('mobile folds annotations beneath their paragraphs', async ({ page }) => {

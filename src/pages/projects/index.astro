@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projectMeta } from '../../data/projects';
+
+const projects = (await getCollection('projects')).sort(
+    (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+const years = [...new Set(projects.map((project) => project.data.publishDate.getFullYear()))].sort(
+    (a, b) => b - a
+);
+const groups = years.map((year) => ({
+    year,
+    entries: projects.filter((project) => project.data.publishDate.getFullYear() === year)
+}));
+---
+
+<BaseLayout
+    title="Projects · Danke Hidayat"
+    description="Projects by Danke Hidayat: mostly software, sensors, and things I built for myself."
+>
+    <article class="reading-page projects-page">
+        <header class="inner-head">
+            <a class="back-link" href="/">← Danke Hidayat</a>
+        </header>
+
+        <header class="reading-head">
+            <h1 class="reading-head__title">Projects</h1>
+            <span class="leaf__rule" aria-hidden="true"></span>
+            <p class="reading-head__intro">
+                These are my projects. Mostly software, sensors, and things I built for myself. More will be added
+                gradually.
+            </p>
+            <p class="page-link">
+                <a href="/certifications/">
+                    <Icon name="lucide:badge-check" class="page-link__icon" aria-hidden="true" />
+                    <span>Certifications</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </p>
+        </header>
+
+        <div class="catalogue">
+            {
+                groups.map((group) => (
+                    <section class="catalogue__group" aria-labelledby={`year-${group.year}`}>
+                        <h2 class="catalogue__kind" id={`year-${group.year}`}>
+                            {group.year}
+                        </h2>
+                        <ol class="catalogue__items" role="list">
+                            {group.entries.map((project) => (
+                                <li class="book">
+                                    <a class="book__link" href={`/projects/${project.id}/`}>
+                                        <span class="book__title">{project.data.title}</span>
+                                        {projectMeta[project.id] && (
+                                            <span class="book__sub">
+                                                <span class="book__creator">
+                                                    {projectMeta[project.id].tech.slice(0, 3).join(' · ')}
+                                                </span>
+                                            </span>
+                                        )}
+                                    </a>
+                                </li>
+                            ))}
+                        </ol>
+                    </section>
+                ))
+            }
+        </div>
+    </article>
+</BaseLayout>

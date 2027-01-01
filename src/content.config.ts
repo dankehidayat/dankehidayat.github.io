@@ -15,6 +15,19 @@ const seoSchema = (image: ImageFunction) =>
         pageType: z.enum(['website', 'article']).default('website')
     });
 
+const projects = defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
+    schema: ({ image }) =>
+        z.object({
+            title: z.string(),
+            description: z.string().optional(),
+            publishDate: z.coerce.date(),
+            isFeatured: z.boolean().default(false),
+            facts: z.array(z.string()).default([]),
+            seo: seoSchema(image).optional()
+        })
+});
+
 const shelf = defineCollection({
     loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/shelf' }),
     schema: ({ image }) =>
@@ -34,4 +47,4 @@ const shelf = defineCollection({
         })
 });
 
-export const collections = { shelf };
+export const collections = { projects, shelf };

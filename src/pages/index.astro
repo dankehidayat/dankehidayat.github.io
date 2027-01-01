@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Icon } from 'astro-icon/components';
 import { siteConfig } from '../data/site-config';
 ---
 
@@ -12,57 +13,100 @@ import { siteConfig } from '../data/site-config';
 
         <div class="leaf__row" style="--delay: 80ms">
             <div class="leaf__text">
-                <p class="leaf__lead">I write software, and I stay close to the systems that keep it running.</p>
-                <p>
-                    Development and operations, side by side. Most days go into reading logs, tightening a script, or
-                    finding the one line that caused the trouble.
+                <p class="leaf__lead">
+                    Hello, welcome to my tiny corner on the internet. I&rsquo;m a software developer with a clinical
+                    research background and the occasional DevOps on the side.
                 </p>
             </div>
+            <aside class="margin-note margin-note--projects" aria-label="Projects and certifications">
+                <a class="margin-note__link" href="/projects/">
+                    <Icon name="lucide:folder-code" class="margin-note__icon" aria-hidden="true" />
+                    <span class="margin-note__label">Projects</span>
+                    <span class="margin-note__arrow" aria-hidden="true">→</span>
+                </a>
+                <p class="margin-note__text">Some things I&rsquo;ve built.</p>
+                <a class="margin-note__sublink" href="/certifications/">
+                    <Icon name="lucide:badge-check" class="margin-note__icon" aria-hidden="true" />
+                    <span>Certifications</span>
+                    <span class="margin-note__arrow" aria-hidden="true">→</span>
+                </a>
+            </aside>
         </div>
 
         <div class="leaf__row" style="--delay: 160ms">
             <div class="leaf__text">
                 <p>
-                    I read a lot too, mostly manga, with some anime and light novels beside it. I keep a plain list of
-                    what I&rsquo;ve finished. It isn&rsquo;t a review column; I just like knowing what stayed.
+                    I really love reading yuri manga, novels, and anime. I&rsquo;ve also done some writing on
+                    <a href={siteConfig.ao3Url} target="_blank" rel="noopener noreferrer">
+                        AO3<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    under the pen name &ldquo;Nishimiya.&rdquo; My favorite pairings are Saijou Claudine x Tendou Maya,
+                    Raika Suga x Miku Mahashi, and Sayo x Hina sisters. I&rsquo;m multi-fandom: Revue Starlight, BanG
+                    Dream!, and Gakuen Idolmaster.
                 </p>
             </div>
             <aside class="margin-note margin-note--reading" aria-label="Reading">
                 <a class="margin-note__link" href="/reading/">
+                    <Icon name="lucide:book-open" class="margin-note__icon" aria-hidden="true" />
                     <span class="margin-note__label">Reading</span>
                     <span class="margin-note__arrow" aria-hidden="true">→</span>
                 </a>
-                <p class="margin-note__text">What I&rsquo;ve read, and what&rsquo;s still open.</p>
+                <p class="margin-note__text">Yuri manga, novels, and anime I&rsquo;ve read.</p>
             </aside>
         </div>
 
         <div class="leaf__row" style="--delay: 240ms">
             <div class="leaf__text">
-                <p>
-                    This page is small on purpose. No feed, no news, nothing that needs checking. The margin has the
-                    rest.
-                </p>
+                <p>Lots of random stuff will be added gradually on my website.</p>
             </div>
-            <nav class="margin-note margin-note--elsewhere" aria-label="Elsewhere">
-                <p class="margin-note__label">Elsewhere</p>
-                <ul class="margin-note__list" role="list">
-                    {
-                        siteConfig.links.map((link) => (
-                            <li>
-                                <a
-                                    href={link.href}
-                                    target={link.href.startsWith('http') ? '_blank' : undefined}
-                                    rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                                >
-                                    {link.label}
-                                    {link.href.startsWith('http') && (
-                                        <span class="sr-only"> (opens in a new tab)</span>
-                                    )}
-                                </a>
-                            </li>
-                        ))
-                    }
-                </ul>
+            <aside class="margin-note margin-note--blog" aria-label="Blog">
+                <a class="margin-note__link" href="/blog/">
+                    <Icon name="lucide:notebook-pen" class="margin-note__icon" aria-hidden="true" />
+                    <span class="margin-note__label">Blog</span>
+                    <span class="margin-note__arrow" aria-hidden="true">→</span>
+                </a>
+                <p class="margin-note__text">Nothing here yet. Starting from zero.</p>
+            </aside>
+        </div>
+
+        <div class="leaf__row" style="--delay: 320ms">
+            <div class="leaf__text">
+                <p>And here are my links if you want to find me somewhere else.</p>
+            </div>
+            <nav class="margin-note margin-note--links" aria-label="Other links">
+                <p class="margin-note__label margin-note__label--static">Other links</p>
+                {
+                    siteConfig.linkGroups.map((group) => (
+                        <div class="link-group">
+                            <p class="link-group__label">{group.label}</p>
+                            <ul class="margin-note__list" role="list">
+                                {group.links.map((link) => (
+                                    <li>
+                                        {link.href ? (
+                                            <a
+                                                href={link.href}
+                                                target={link.href.startsWith('http') ? '_blank' : undefined}
+                                                rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                                            >
+                                                <Icon name={link.icon} class="margin-note__icon" aria-hidden="true" />
+                                                <span>{link.label}</span>
+                                                {link.href.startsWith('http') && (
+                                                    <span class="sr-only"> (opens in a new tab)</span>
+                                                )}
+                                            </a>
+                                        ) : (
+                                            <span class="link-static">
+                                                <Icon name={link.icon} class="margin-note__icon" aria-hidden="true" />
+                                                <span>{link.label}</span>
+                                                <span class="link-static__handle">{link.handle}</span>
+                                            </span>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))
+                }
             </nav>
         </div>
     </article>

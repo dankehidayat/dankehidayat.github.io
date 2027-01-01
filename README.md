@@ -1,28 +1,33 @@
 # dankehidayat.my.id
 
-Personal site of Danke Hidayat. One plain note, a reading list, and a few links, set as a single annotated book leaf.
+Personal site of Danke Hidayat. One white book leaf with a short note, reading list, projects, certifications, and an empty blog waiting for its first post.
 
-- **Home** (`/`) — name, a short first-person note, and two margin annotations: Reading and Elsewhere.
-- **Reading** (`/reading/`) — a typographic list of what I have read and am reading.
-- **Reading notes** (`/reading/[slug]/`) — a short description, an optional margin note, and links.
+- **Home** (`/`) — name, four short paragraphs, and margin annotations: Projects, Certifications, Reading, Blog, and Other links.
+- **Reading** (`/reading/`) — a grouped typographic list of all 35 yuri manga, light novels, anime, and other books kept in the collection.
+- **Reading notes** (`/reading/[slug]/`) — title, creator, category and status, a links margin, and a placeholder until Danke's own review is written.
+- **Projects** (`/projects/` and `/projects/[slug]/`) — seven project records grouped by year.
+- **Certifications** (`/certifications/`) — eleven certificates grouped by issuer (IBM, EDUCBA, Cisco).
+- **Blog** (`/blog/`) — intentionally empty.
 - **404** — a plain missing-page leaf.
 
-No portfolio, work history, images, video, webfonts, analytics, cookies, or client-side JavaScript ship.
+No work experience, résumé, project screenshots, images, video, analytics, cookies, or client-side JavaScript ship.
 
 ## Design
 
-**Margin Notes.** Everything sits on one white sheet. Georgia sets the name and reading titles; Lucida Grande / Lucida Sans Unicode / Verdana set body text; small grey serif italics carry margin labels. Ink is `#2a2a2a`, rules are `#ddd`, and a single `#900` red is the only accent. No cards, badges, shadows, rounded corners, or colored panels.
+**Margin Notes.** Everything sits on one white sheet. Instrument Serif sets the name, headings, and margin links; Lucida Grande / Lucida Sans Unicode / Verdana set body text. Ink is `#2a2a2a`, rules are `#ddd`, and a single `#900` red is the only accent. Small icons come from `astro-icon` using the Simple Icons and Lucide sets. No cards, badges, shadows, rounded corners, or colored panels.
 
-The reading column is `minmax(0, 36rem)` with a `14rem` margin column beside it. On hover or keyboard focus inside a row, a thin red hairline draws across the gutter and the annotation nudges four pixels. Below `860px` the margin notes fold beneath their paragraphs with a hanging red rule. On desktop the home leaf centers vertically when the viewport is tall enough.
+The reading column is `minmax(0, 36rem)` with a `14rem` margin column beside it. On hover or keyboard focus inside a row, a thin red hairline draws across the gutter and the annotation nudges four pixels. Below `860px` the margin notes fold beneath their paragraphs with a hanging red rule. On desktop the home leaf fits inside a 1440x900 viewport and centers vertically on taller screens.
 
-Motion is CSS only: a short entrance stagger, underline and arrow transitions, the gutter-line draw, and a 160ms cross-document fade where `@view-transition` is supported. Under `prefers-reduced-motion: reduce`, animation, transitions, nudges, and transforms are removed; all content is visible immediately without JavaScript.
+Motion is CSS only: a short entrance stagger, underline and icon transitions, the gutter-line draw, and a 160ms cross-document fade where `@view-transition` is supported. Under `prefers-reduced-motion: reduce`, animation, transitions, nudges, and transforms are removed; all content is visible immediately without JavaScript.
 
 The full system is documented in [DESIGN.md](DESIGN.md).
 
 ## Stack
 
-- Astro 5 static output, TypeScript strict, MDX content collection for reading entries, `@astrojs/sitemap`.
-- No UI framework, CSS framework, or runtime dependencies.
+- Astro 5 static output, TypeScript strict, MDX content collections for reading entries and projects, `@astrojs/sitemap`.
+- `astro-icon` with `@iconify-json/simple-icons` and `@iconify-json/lucide`; icons are inlined at build time.
+- Self-hosted Instrument Serif (roman and italic WOFF2, OFL).
+- No UI framework, CSS framework, or client-side runtime dependencies.
 - ESLint (JS, TypeScript, Astro), `astro check`, Prettier, Playwright (system Chrome locally, bundled Chromium in CI).
 
 ## Scripts
@@ -37,11 +42,11 @@ pnpm test         # Playwright smoke, responsive, reduced-motion, a11y specs
 pnpm test:ui      # Playwright interactive UI
 ```
 
-The build emits roughly 230 KB total (35 files): one 19.5 KB stylesheet and no JavaScript or image assets.
+The build emits 48 pages in roughly 450 KB total (55 files): one 17.2 KB stylesheet (~3.8 KB gzip), two font files, the favicon, and HTML. No JavaScript files are emitted.
 
-## Reading collection
+## Content
 
-Entries live in `src/content/shelf/*.mdx` with frontmatter validated in `src/content.config.ts`:
+Reading entries live in `src/content/shelf/*.mdx` with frontmatter validated in `src/content.config.ts`:
 
 ```yaml
 title: ...
@@ -49,16 +54,18 @@ english: ...        # optional
 creator: ...
 category: manga | light-novel | anime | fiction | non-fiction | romance
 status: reading | done
-rating: 0-10        # optional
-description: ...
-note: ...           # optional footnote
-badge: favorite | all-time  # optional
+rating: 0-10        # optional, not published
+description: ...    # source synopsis, replaced on the site by Danke's own review
+note: ...           # optional, not published
+badge: favorite | all-time  # optional, not published
 links:
   - label: ...
     href: ...
 ```
 
-`src/lib/shelf.ts` sorts entries by category then title and groups them for `/reading/`. Entries whose title, creator, description, note, or body contains explicit `yuri` or `gl` wording are kept in the repository but left out of the public pages. There are 35 source entries and 28 public entries. Add or edit a file, then run `pnpm typecheck && pnpm build`.
+`src/lib/shelf.ts` sorts all 35 entries by category then title and groups them for `/reading/`. Reading detail pages show a placeholder review (`My review is still to be added.`) until a body is written in the MDX file; the original synopsis is not shown.
+
+Projects live in `src/content/projects/*.md` (7 files); tech stacks and links are in `src/data/projects.ts`. Certifications are in `src/data/certifications.ts` and are grouped by issuer on `/certifications/`. Outbound links and their two groups (`Danke Hidayat` and `Nishimiya`) are in `src/data/site-config.ts`. Add or edit content, then run `pnpm typecheck && pnpm build`.
 
 ## Environment
 
@@ -86,4 +93,4 @@ Promotion PRs use merge commits (`devel` → `staging` → `main`). CI (`.github
 
 ## Credits
 
-Text and code by Danke Hidayat. Type uses the operating system's Georgia and Lucida Grande / Verdana stacks; no font files are served. No third-party artwork, photography, media, trackers, or cookies are used.
+Text and code by Danke Hidayat. Type uses self-hosted Instrument Serif (SIL Open Font License) with system Georgia/Iowan/Times and Lucida Grande/Verdana fallbacks. Icons come from Simple Icons and Lucide via `astro-icon`. The favicon is a Lucide `notebook-pen` glyph. No third-party artwork, photography, media, trackers, or cookies are used.

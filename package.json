@@ -22,7 +22,10 @@
   "dependencies": {
     "@astrojs/mdx": "^4.3.10",
     "@astrojs/sitemap": "^3.6.0",
-    "astro": "^5.15.9"
+    "@iconify-json/lucide": "^1.2.171",
+    "@iconify-json/simple-icons": "^1.2.108",
+    "astro": "^5.15.9",
+    "astro-icon": "^1.2.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

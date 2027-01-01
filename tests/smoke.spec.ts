@@ -1,70 +1,129 @@
 import { test, expect } from '@playwright/test';
 
 const readingDetail = '/reading/yagate-kimi-ni-naru/';
+const publicRoutes = [
+    '/',
+    '/reading/',
+    readingDetail,
+    '/projects/',
+    '/projects/selene/',
+    '/certifications/',
+    '/blog/',
+    '/not-a-real-page/'
+];
 
-const forbiddenOnHome = /Nishimiya|西宮|AO3|archiveofourown|colophon|D\.H\.|\byuri\b|\bwork\b|\bprojects?\b|portfolio|available for|open to work|freelance|developer|engineer/i;
-
-test('home is a single plain leaf for Danke Hidayat', async ({ page }) => {
+test('home is a plain leaf for Danke Hidayat', async ({ page }) => {
     await page.goto('/');
     await expect(page).toHaveTitle('Danke Hidayat');
     await expect(page.locator('h1')).toHaveText('Danke Hidayat');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
     const text = await page.locator('body').innerText();
-    expect(text).not.toMatch(forbiddenOnHome);
-    expect(text).toContain('I write software');
-    expect(text).not.toMatch(/tagline|subtitle/i);
+    expect(text).toContain('Hello, welcome to my tiny corner on the internet.');
+    expect(text).toContain('I really love reading yuri manga, novels, and anime.');
+    expect(text).toContain('under the pen name “Nishimiya.”');
+    expect(text).toContain('and Sayo x Hina sisters.');
+    expect(text).toContain('Lots of random stuff will be added gradually on my website.');
+    expect(text).not.toMatch(/tagline|subtitle|available for|open to work|freelance|colophon|Elsewhere/i);
 });
 
-test('home links to the margin notes and elsewhere', async ({ page }) => {
+test('home links to margin notes and split Other links', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.margin-note--reading a')).toHaveAttribute('href', '/reading/');
+    await expect(page.locator('.margin-note--projects a').first()).toHaveAttribute('href', '/projects/');
+    await expect(page.locator('.margin-note--projects a').last()).toHaveAttribute('href', '/certifications/');
+    await expect(page.locator('.margin-note--blog a')).toHaveAttribute('href', '/blog/');
+    await expect(page.locator('a[href="https://archiveofourown.org/users/nishimiya"]')).not.toHaveCount(0);
 
-    const hrefs = await page.locator('.margin-note--elsewhere a').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    const otherLinks = page.locator('.margin-note--links');
+    await expect(otherLinks).toContainText('Other links');
+    await expect(otherLinks).toContainText('Danke Hidayat');
+    await expect(otherLinks).toContainText('Nishimiya');
+    await expect(otherLinks).toContainText('nishimiya2438');
+
+    const hrefs = await otherLinks.locator('a').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
     expect(hrefs).toEqual(
         expect.arrayContaining([
             'https://github.com/dankehidayat',
             'https://bsky.app/profile/dankehidayat.my.id',
+            'mailto:contact@dankehidayat.my.id',
             'https://anilist.co/user/Nishihime/',
-            'mailto:contact@dankehidayat.my.id'
+            'https://archiveofourown.org/users/nishimiya',
+            'https://teal.fm/profile/nishi-miya.bsky.social'
         ])
     );
-    expect(hrefs.join(' ')).not.toMatch(/archiveofourown|ao3/i);
+    expect(hrefs).toHaveLength(6);
     await expect(page.locator('a[href="/work/"], a[href="/colophon/"]')).toHaveCount(0);
 });
 
 test('no images, video, or embeds on any public page', async ({ page }) => {
-    for (const path of ['/', '/reading/', readingDetail, '/missing-page/']) {
+    for (const path of publicRoutes) {
         await page.goto(path);
         await expect(page.locator('img, video, audio, iframe, object, embed')).toHaveCount(0);
         await expect(page.locator('a[href*="youtube"], a[href*="youtu.be"], a[href*="vimeo"], a[href*="unsplash"]')).toHaveCount(0);
-        await expect(page.locator('a[href*="archiveofourown"], a[href*="ao3"]')).toHaveCount(0);
     }
 });
 
-test('reading index is plain and filters out yuri wording', async ({ page }) => {
+test('reading index keeps all 35 entries and uses the new intro', async ({ page }) => {
     await page.goto('/reading/');
     await expect(page).toHaveTitle('Reading · Danke Hidayat');
     await expect(page.locator('h1')).toHaveText('Reading');
-    await expect(page.locator('.book__link').first()).toBeVisible();
 
     const count = await page.locator('.book__link').count();
-    expect(count).toBeGreaterThan(15);
+    expect(count).toBeGreaterThanOrEqual(35);
 
     const text = await page.locator('body').innerText();
-    expect(text).not.toMatch(/Nishimiya|西宮|AO3|archiveofourown|colophon|\byuri\b|\bgl\b/i);
-    expect(text).not.toMatch(/kissing|ship|pairing/i);
+    expect(text).toMatch(/Yuri manga, novels, and anime/);
+    expect(text).toMatch(/my own reviews as I go/);
+    await expect(page.locator('a[href="/reading/watashi-no-yuri-mo-eigyou-da-to-omotta/"]')).toBeVisible();
 });
 
-test('reading detail keeps the note but drops the spec table', async ({ page }) => {
+test('reading detail shows the review placeholder instead of the synopsis', async ({ page }) => {
     await page.goto(readingDetail);
     await expect(page).toHaveTitle(/Reading · Danke Hidayat$/);
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('.note-body__desc')).toBeVisible();
+    await expect(page.locator('.note-body__desc')).toHaveText('My review is still to be added.');
     await expect(page.locator('dl')).toHaveCount(0);
     await expect(page.locator('a.back-link[href="/reading/"]')).toBeVisible();
     await expect(page.locator('.note-head__meta')).toContainText(/Manga|Light novels|Anime|Fiction|Letters & non-fiction|Romance/);
     await expect(page.locator('.note-head__meta')).toContainText(/Reading|Finished/);
+});
+
+test('projects index and detail keep the project records', async ({ page }) => {
+    await page.goto('/projects/');
+    await expect(page).toHaveTitle('Projects · Danke Hidayat');
+    await expect(page.locator('h1')).toHaveText('Projects');
+    await expect(page.locator('.projects-page .book__link')).toHaveCount(7);
+    await expect(page.locator('.projects-page')).toContainText('These are my projects.');
+
+    await page.goto('/projects/selene/');
+    await expect(page).toHaveTitle('Selene · Projects · Danke Hidayat');
+    await expect(page.locator('h1')).toHaveText('Selene');
+    await expect(page.locator('.note-body')).toContainText('Selene is the successor');
+    await expect(page.locator('.margin-heading')).toContainText(['Details', 'Built with', 'Links']);
+    await expect(page.locator('a.back-link[href="/projects/"]')).toBeVisible();
+    await expect(page.locator('a[href="/work/"]')).toHaveCount(0);
+});
+
+test('certifications are grouped by issuer', async ({ page }) => {
+    await page.goto('/certifications/');
+    await expect(page).toHaveTitle('Certifications · Danke Hidayat');
+    await expect(page.locator('h1')).toHaveText('Certifications');
+    await expect(page.locator('.catalogue__kind')).toHaveText(['IBM', 'EDUCBA', 'Cisco']);
+    await expect(page.locator('.cert')).toHaveCount(11);
+    await expect(page.locator('.cert-page')).toContainText('Introduction to DevOps');
+    await expect(page.locator('.cert-page')).toContainText('IoT Enabled Farming');
+    await expect(page.locator('.cert-page')).toContainText('Cisco Certified Network Associate Cyber Ops (CCNA)');
+    const credentialLinks = await page.locator('.cert__link').count();
+    expect(credentialLinks).toBe(9);
+});
+
+test('blog is present and empty', async ({ page }) => {
+    await page.goto('/blog/');
+    await expect(page).toHaveTitle('Blog · Danke Hidayat');
+    await expect(page.locator('h1')).toHaveText('Blog');
+    await expect(page.locator('.blog-page')).toContainText('Nothing here yet. I’m starting from zero.');
 });
 
 test('old work and colophon routes are gone', async ({ page }) => {
@@ -76,25 +135,23 @@ test('old work and colophon routes are gone', async ({ page }) => {
 });
 
 test('each route answers with the expected status', async ({ page }) => {
-    const home = await page.goto('/');
-    expect(home?.status()).toBe(200);
-    const reading = await page.goto('/reading/');
-    expect(reading?.status()).toBe(200);
-    const detail = await page.goto(readingDetail);
-    expect(detail?.status()).toBe(200);
-    const missing = await page.goto('/not-a-real-page/');
-    expect(missing?.status()).toBe(404);
+    for (const path of publicRoutes) {
+        const response = await page.goto(path);
+        const expected = path === '/not-a-real-page/' ? 404 : 200;
+        expect(response?.status()).toBe(expected);
+    }
 });
 
-test('no console errors on the home and reading pages', async ({ page }) => {
+test('no console errors on the public pages', async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (message) => {
         if (message.type() === 'error') errors.push(message.text());
     });
     page.on('pageerror', (error) => errors.push(error.message));
 
-    await page.goto('/');
-    await page.goto('/reading/');
-    await page.goto(readingDetail);
+    for (const path of publicRoutes) {
+        if (path === '/not-a-real-page/') continue;
+        await page.goto(path);
+    }
     expect(errors).toEqual([]);
 });

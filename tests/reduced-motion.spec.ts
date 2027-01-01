@@ -30,6 +30,9 @@ test('margin annotations do not nudge or animate under reduced motion', async ({
     const transform = await note.evaluate((element) => getComputedStyle(element).transform);
     expect(['none', 'matrix(1, 0, 0, 1, 0, 0)']).toContain(transform);
 
+    const iconTransform = await row.locator('.margin-note__icon').first().evaluate((element) => getComputedStyle(element).transform);
+    expect(['none', 'matrix(1, 0, 0, 1, 0, 0)']).toContain(iconTransform);
+
     const before = await note.evaluate((element) => {
         const style = getComputedStyle(element, '::before');
         return { transitionDuration: style.transitionDuration, transform: style.transform };
@@ -48,4 +51,12 @@ test('reading pages remain readable with reduced motion', async ({ page }) => {
     await expect(page.locator('.note-body__desc')).toBeVisible();
     const opacity = await page.locator('.note-page').evaluate((element) => getComputedStyle(element).opacity);
     expect(Number.parseFloat(opacity)).toBe(1);
+});
+
+test('projects, certifications, and blog remain visible with reduced motion', async ({ page }) => {
+    for (const path of ['/projects/', '/certifications/', '/blog/']) {
+        await page.goto(path);
+        await expect(page.locator('h1')).toBeVisible();
+        await expect(page.locator('h1')).toHaveCSS('animation-name', 'none');
+    }
 });

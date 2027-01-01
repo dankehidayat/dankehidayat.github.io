@@ -1,6 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-const routes = ['/', '/reading/', '/reading/yagate-kimi-ni-naru/', '/not-a-real-page/'];
+const routes = [
+    '/',
+    '/reading/',
+    '/reading/yagate-kimi-ni-naru/',
+    '/projects/',
+    '/projects/selene/',
+    '/certifications/',
+    '/blog/',
+    '/not-a-real-page/'
+];
 
 test('skip link is the first tab stop and reaches main', async ({ page }) => {
     await page.goto('/');
@@ -77,7 +86,7 @@ test('mobile touch targets meet the 44px floor', async ({ page }) => {
     const homeTargets = await page.locator('.margin-note a').evaluateAll((links) =>
         links.map((link) => link.getBoundingClientRect().height)
     );
-    expect(homeTargets.length).toBeGreaterThan(0);
+    expect(homeTargets.length).toBeGreaterThan(5);
     for (const height of homeTargets) expect(height).toBeGreaterThanOrEqual(43.5);
 
     await page.goto('/reading/');
@@ -86,6 +95,13 @@ test('mobile touch targets meet the 44px floor', async ({ page }) => {
     );
     expect(readingTargets.length).toBeGreaterThan(5);
     for (const height of readingTargets) expect(height).toBeGreaterThanOrEqual(43.5);
+
+    await page.goto('/certifications/');
+    const certTargets = await page.locator('.back-link, .cert__link').evaluateAll((links) =>
+        links.map((link) => link.getBoundingClientRect().height)
+    );
+    expect(certTargets.length).toBeGreaterThan(5);
+    for (const height of certTargets) expect(height).toBeGreaterThanOrEqual(43.5);
 });
 
 test('footer text meets AA contrast on white', async ({ page }) => {

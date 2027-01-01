@@ -1,11 +1,46 @@
+export type SiteLink = {
+    label: string;
+    href?: string;
+    handle?: string;
+    icon: string;
+};
+
+export type LinkGroup = {
+    label: string;
+    links: readonly SiteLink[];
+};
+
 export const siteConfig = {
     name: 'Danke Hidayat',
     website: 'https://dankehidayat.my.id',
-    description: 'Personal site of Danke Hidayat: a short note, a reading list, and links.',
-    links: [
-        { label: 'GitHub', href: 'https://github.com/dankehidayat' },
-        { label: 'Bluesky', href: 'https://bsky.app/profile/dankehidayat.my.id' },
-        { label: 'AniList', href: 'https://anilist.co/user/Nishihime/' },
-        { label: 'Email', href: 'mailto:contact@dankehidayat.my.id' }
-    ]
+    description:
+        "Hello, welcome to my tiny corner on the internet. I'm a software developer with a clinical research background and the occasional DevOps on the side.",
+    ao3Url: 'https://archiveofourown.org/users/nishimiya',
+    linkGroups: [
+        {
+            label: 'Danke Hidayat',
+            links: [
+                { label: 'GitHub', href: 'https://github.com/dankehidayat', icon: 'simple-icons:github' },
+                { label: 'Bluesky', href: 'https://bsky.app/profile/dankehidayat.my.id', icon: 'simple-icons:bluesky' },
+                { label: 'Email', href: 'mailto:contact@dankehidayat.my.id', icon: 'lucide:mail' }
+            ]
+        },
+        {
+            label: 'Nishimiya',
+            links: [
+                { label: 'AniList', href: 'https://anilist.co/user/Nishihime/', icon: 'simple-icons:anilist' },
+                {
+                    label: 'AO3',
+                    href: 'https://archiveofourown.org/users/nishimiya',
+                    icon: 'simple-icons:archiveofourown'
+                },
+                {
+                    label: 'teal.fm',
+                    href: 'https://teal.fm/profile/nishi-miya.bsky.social',
+                    icon: 'lucide:music-2'
+                },
+                { label: 'Discord', handle: 'nishimiya2438', icon: 'simple-icons:discord' }
+            ]
+        }
+    ] satisfies readonly LinkGroup[]
 } as const;

@@ -1,71 +1,77 @@
 # PRODUCT — dankehidayat.my.id
 
 **Owner:** Danke Hidayat
-**Type:** Personal site and reading list
+**Type:** Personal site, reading list, project archive, certifications, empty blog
 **Design direction:** Margin Notes — one annotated book leaf
 **Platform:** Static website (Astro 5, no client JavaScript)
 
 ## What this is
 
-A small personal page for Danke Hidayat: a short note about writing software and operations work, side by side, and reading mostly manga with some anime and light novels. It is deliberately not a portfolio, CV, project archive, blog, or anime shrine. The site itself is the artifact: typography, spacing, and a single margin-note interaction.
+A small personal site for Danke Hidayat. It opens with a plain first-person note in his own register: software development with a clinical research background and occasional DevOps; reading yuri manga, novels, and anime; writing on AO3 under the pen name Nishimiya; favorite pairings and fandoms; and random things to be added gradually. Around it sit a reading list, project records, certifications, an empty blog, and split outbound links. It is deliberately not an anime shrine or a corporate portfolio; the site itself is the artifact and typography carries it.
 
 ## Audience and jobs
 
-- A visitor wants to know who Danke is and what he does, in a few sentences.
-- A reader wants the reading list and a short note on a title.
-- Someone wants a plain way to reach out or follow: GitHub, Bluesky, AniList, email.
-
-Success is a calm, readable visit where the name, note, and links are unmistakable and nothing asks to be maintained or checked.
+- A visitor wants to know who Danke is, what he enjoys, and where to find him, in a few plain sentences.
+- A reader wants the yuri reading list and, eventually, Danke's own notes on each title.
+- Someone wants to see his projects or certificates, or send a note.
+- A visitor exploring the links needs the two identities kept apart: personal links under `Danke Hidayat`, fandom/community links under `Nishimiya`.
 
 ## Routes
 
-- `/` — name, short note, Reading margin annotation, Elsewhere links.
-- `/reading/` — grouped typographic list of public reading entries.
-- `/reading/[slug]/` — reading note: title, English title when present, creator, category and status line, description, optional note, optional body, links, previous/next.
+- `/` — name, four short notes, margin annotations for Projects/Certifications, Reading, Blog, and Other links (grouped Danke Hidayat / Nishimiya).
+- `/reading/` — grouped typographic list of all 35 source entries.
+- `/reading/[slug]/` — title, optional English title, creator, category/status line, review placeholder (or MDX body when written), links margin, previous/next.
+- `/projects/` — seven projects grouped by year, plus a link to Certifications.
+- `/projects/[slug]/` — project body, facts, tech stack, and links.
+- `/certifications/` — eleven certificates grouped by issuer (IBM, EDUCBA, Cisco).
+- `/blog/` — empty; starting from zero.
 - 404 — plain missing-page leaf.
 
-No `/work/`, project pages, colophon, archive, tag pages, or redirects. Old URLs fall through to the 404 page.
+No work-experience timeline, résumé, project screenshots, `/work/`, colophon, archive, tags, or redirects. Old URLs fall through to the 404 page.
 
 ## Content truth
 
-- First-person facts only: development and operations side by side; reading mostly manga with anime and light novels; a plain list of what is finished and in progress.
-- Reading collection: 35 MDX entries in `src/content/shelf/`. Entries whose title, creator, description, note, or body contains explicit yuri or GL wording are filtered out of public pages in `src/lib/shelf.ts`, leaving 28 public entries. Ratings, badges, and favourite flags may exist in content data but are not displayed on the public reading index or note pages.
-- Links: GitHub `https://github.com/dankehidayat`, Bluesky `https://bsky.app/profile/dankehidayat.my.id`, AniList `https://anilist.co/user/Nishihime/`, Email `mailto:contact@dankehidayat.my.id`.
-- No fabricated metrics, clients, testimonials, projects, publications, or personal routines.
+- **Home copy** is Danke's text, lightly grammar-fixed: his greeting, background, reading taste, AO3 pen name and profile link, favorite pairings (Saijou Claudine x Tendou Maya, Raika Suga x Miku Mahashi, Sayo x Hina sisters), fandoms (Revue Starlight, BanG Dream!, Gakuen Idolmaster), "Lots of random stuff will be added gradually", and a plain links sentence.
+- **Reading:** 35 MDX entries in `src/content/shelf/`, all public. Descriptions in frontmatter are source synopses and are not published; every reading page currently shows `My review is still to be added.` No ratings, badges, covers, or status counters are displayed.
+- **Projects:** seven records restored from the owner's earlier content (`selene`, `flowpoint-next`, `flora`, `neon`, `eco-office`, `ecobin-sorter`, `hydrolevi`), with tech stacks and outbound links. Bodies remain in Danke's own informal voice.
+- **Certifications:** eleven entries from `src/data/certifications.ts`, grouped IBM / EDUCBA / Cisco, newest first; nine have credential links. Work experience is intentionally excluded.
+- **Other links:** `Danke Hidayat` — GitHub, Bluesky, Email; `Nishimiya` — AniList, AO3 profile, teal.fm, Discord handle `nishimiya2438`. AO3 works and NSFW material are not listed.
+- No fabricated metrics, clients, testimonials, publications, work history, or personal routines.
 
 ## Design world
 
-- **Margin Notes:** a single white sheet. The name sits at the head of a reading column in Georgia serif, followed by a short red rule. Body text is Lucida Grande / Lucida Sans Unicode / Verdana. Two annotations live in the right margin, aligned to the sentences they annotate: **Reading** and **Elsewhere**.
-- **Interaction:** hovering or focusing a leaf row draws a thin red hairline across the gutter and nudges the annotation a few pixels. On small screens the annotations fold beneath their paragraphs with a hanging red rule.
-- **Palette:** white `#ffffff`, ink `#2a2a2a` (`#333` body copy), strong `#1c1c1c`, muted `#666666`, faint `#6b6b6b`, rules `#dddddd` / `#efefef`, accent `#900000`.
-- **Type:** Georgia / Iowan Old Style / Times New Roman serif stack for name and reading titles; Lucida Grande / Lucida Sans Unicode / Verdana / Helvetica / Arial sans stack for body and links. No webfonts, no font downloads.
-- **No images, icons, illustration, video, or decorative graphics.** No webfont files. No monogram, seal, or logo.
+- **Margin Notes, refined:** one white sheet. Instrument Serif sets the name, headings, and margin links; Lucida Grande / Lucida Sans Unicode / Verdana set body text. A small red rule sits under the name. Annotations live in a right margin column aligned to the paragraphs they annotate: Projects (+ Certifications), Reading, Blog, and Other links.
+- **Interaction:** hovering or focusing a leaf row draws a thin red hairline across the gutter and nudges the annotation four pixels; icons shift with it. On small screens the annotations fold beneath their paragraphs with a hanging red rule.
+- **Icons:** `astro-icon` with Simple Icons (GitHub, Bluesky, AniList, AO3, Discord) and Lucide (mail, music, folder, book, notebook, badge, arrow). No hand-drawn interface icons. The favicon reuses the Lucide `notebook-pen` glyph.
+- **Palette:** white `#ffffff`, ink `#2a2a2a` (`#333` body), strong `#1c1c1c`, muted `#666666`, faint `#6b6b6b`, rules `#dddddd` / `#efefef`, accent `#900000`.
+- **Typography:** self-hosted Instrument Serif roman and italic (OFL, ~15 KB each, preloaded, `font-display: optional`) with Georgia/Iowan/Times fallback; system sans for body. Fluid name scale `clamp(2.7rem, 1.4rem + 4.2vw, 4.5rem)`.
+- **No images, video, illustration, or decorative graphics.** No project screenshots, artwork, or media pipeline.
 
 ## Non-negotiable constraints
 
-- No taglines, subtitles, role lists, eyebrow labels, or hero slogans.
+- No taglines, subtitles, role lists, eyebrow labels, or hero slogans under the name.
 - No live/status dots, pulsing indicators, badges, or pills.
 - No neon, glow, aurora gradients, glassmorphism, particles, rainbow cards, shadows, or rounded-card grids.
-- No uniform repeating card grids, symmetrical Bento stacks, or SaaS-style alternation. Asymmetry comes from a book column and margin notes, not decoration.
-- No corporate or clinical framing; no inventing personal memories, daily routines, or reading notes not present in content.
-- No pen name, alias, AO3 link, project screenshots, work history, résumé, or colophon. Only Danke Hidayat.
-- No third-party art, wallpapers, lilies, stock photography, embeds, analytics, cookies, or hotlinks.
+- No uniform repeating card grids, symmetrical Bento stacks, or SaaS-style alternation. Asymmetry comes from the book column and margin notes.
+- No corporate or clinical framing; no inventing personal memories, routines, or reviews not present in content.
+- Danke Hidayat is the site identity. Nishimiya is his stated AO3 pen name and the label for persona links; it is never used as the site title or as a substitute for his name.
+- No AO3 works list or NSFW content, no work experience or résumé, no project screenshots, no third-party art, wallpapers, stock photography, embeds, analytics, cookies, or hotlinks.
 - No client-side JavaScript, no framework, no CSS framework, no animation library.
 - Content must be complete and legible without JavaScript. Reduced motion settles all content immediately with no transforms or transitions.
 
 ## Voice
 
-Plain, close, unhurried first person. Short declaratives mixed with one longer interior sentence. Concrete and modest about work; reading is described without performance or review-column grandiosity. Clean punctuation, minimal dashes, no exclamation marks or marketing cadence.
+First person, neutral and plain, in Danke's own cadence: short declaratives braided with one longer sentence, close attention to what is in front of him, no performance or marketing cadence. Site-written copy (home, reading intro, project intro, certifications intro, blog, 404) stays close to his wording; grammar is corrected only for readability. Em dashes are not used in visible copy; no exclamation marks.
 
 ## Technical contract
 
-- Static Astro build; `trailingSlash: always`; one stylesheet in `src/styles/site.css` (~19.5 KB raw, ~3.1 KB gzip).
-- Zero runtime JS; total `dist/` around 230 KB across 35 files.
-- Motion is CSS-only: `leaf-in` entrance stagger, underline/arrow transitions, gutter hairline draw and 4px annotation nudge on hover/focus, 160ms `@view-transition` fade where supported, all removed under `prefers-reduced-motion: reduce`.
-- Responsive: desktop two-column leaf; annotations fold below `860px`; no horizontal overflow from 320px up; 44px minimum touch targets on links.
-- Semantics: one `h1` per page, skip link, visible focus outline, `lang="en"`, labelled navigation landmarks, accessible link names.
-- Verification: `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` (Playwright: smoke, responsive, reduced-motion, keyboard/a11y), Impeccable detector, desktop/mobile screenshots.
+- Static Astro build; `trailingSlash: always`; one stylesheet in `src/styles/site.css` (~17.2 KB raw, ~3.8 KB gzip).
+- Zero runtime JS; 48 pages; `dist/` roughly 452 KB across 55 files.
+- Motion is CSS-only: `leaf-in` entrance stagger, underline/icon transitions, gutter hairline draw and 4px annotation nudge on hover/focus, 160ms `@view-transition` fade where supported, all removed under `prefers-reduced-motion: reduce`.
+- Home fits inside 1440x900 (footer bottom at 900); centered on taller desktops; annotations fold below `860px`; no horizontal overflow from 320px up; 44px minimum touch targets on mobile.
+- Semantics: one `h1` per page, skip link, visible focus outline, `lang="en"`, labelled landmarks, accessible link names, external links tagged in screen-reader text.
+- Verification: `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` (32 Playwright tests: smoke, responsive, reduced-motion, keyboard/a11y), Impeccable detector, desktop/mobile screenshots.
 
 ## Out of scope
 
-Work/project pages, experience timeline, certifications, résumé downloads, media pipeline, dark mode, theme toggle, search, CMS, comments, newsletter, analytics, social embeds, old-route redirects.
+Work experience timeline, résumé downloads, media pipeline or images, dark mode, theme toggle, search, CMS, comments, newsletter, analytics, social embeds, AO3 works listing, old-route redirects.
