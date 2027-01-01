@@ -1,17 +1,17 @@
 ---
 title: 'FlowPoint-Next'
-description: "Real-time energy monitoring dashboard with Next.js, Prisma, and Vercel Postgres, collecting data automatically from the Blynk IoT platform."
+description: "My first dashboard for watching electricity readings from my sensors over time."
 publishDate: 'Nov 01 2025'
 isFeatured: true
 facts:
-    - 'Recharts trends across voltage, current, power, energy, frequency, power factor, temperature and humidity.'
-    - 'A five-minute cron pulls readings from the Blynk platform into Vercel Postgres.'
-    - 'REST sensor API with time-range and record-limit parameters; responsive across breakpoints.'
-    - 'Deployed on Vercel with Cloudflare DNS; Prisma-managed schema.'
+    - 'It shows how electricity use changes over time, so patterns are easier to see.'
+    - 'New sensor readings are saved automatically every few minutes.'
+    - 'It works on both desktop and mobile screens.'
+    - 'It is the prototype for Selene, the next version of the project.'
 ---
 
-Flowpoint-next, or as you may call it Flowpoint Next, is built with the Next.js framework. It was my first attempt at building a monitoring dashboard involving the internet of things, with Blynk handling the API communication. The reason I used Blynk was the cost.
+FlowPoint Next is my first attempt at building an energy monitoring dashboard. It is a simple webpage that collects readings from my sensors and shows them as charts I can check any time. Before this, I had only worked with small prototypes, so getting a whole dashboard online felt like a big step.
 
-I'm a college student, and renting a VPS was a no for me, even though with a VPS I can deploy my personal project with ease and without worrying that my local machine would be dead the moment I shut down my workstation. What made it workable was [iot.serangkota.go.id](http://iot.serangkota.go.id/), which hands out a free custom server for hobbyists, students and learners, so anyone can set up an IoT project quickly and easily. I'm grateful I found it.
+I was a college student at the time, so renting a server was not really an option for me. I was lucky to find [iot.serangkota.go.id](http://iot.serangkota.go.id/), a free service for hobbyists and students. Without it, I probably would have stopped at a local project running only on my own computer.
 
-So this really is the prototype design for the successor project called Selene. Selene is based on the Astro JavaScript framework, and the communication from the sensors to the microcontroller to the cloud goes through a VPS. Yes, this project uses a VPS, I borrow a little bit, and I might relocate the whole thing if I get notified someday that I will no longer be able to access it. But that's another story.
+FlowPoint Next became the prototype for Selene, which is the bigger version I am still working on. The name is a little long, and most people just call it FlowPoint. The idea is the same: collect readings, show them clearly, and make it easy for anyone to understand what the sensors are picking up.

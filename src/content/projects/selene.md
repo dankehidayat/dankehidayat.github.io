@@ -1,18 +1,18 @@
 ---
 title: 'Selene'
-description: "Real-time smart energy and climate monitoring for ESP32 sensor fleets: MQTT ingestion, TimescaleDB, dual Mamdani fuzzy engines, and client-side ML forecasting."
+description: "A dashboard that shows temperature, humidity, and electricity use as it changes."
 publishDate: 'Jul 01 2026'
 isFeatured: true
 facts:
-    - 'Dual Mamdani fuzzy engines: 15-rule energy classification (Economical / Normal / Wasteful) and a 14-rule climate engine aligned to ASHRAE 55-2020 and SNI 03-6572.'
-    - 'Client-side ML forecasting ensemble of linear regression, exponential smoothing and hourly pattern matching, with horizons from 1 hour to 1 year, plus Bland-Altman analysis, box plots and decision surfaces.'
-    - 'Live SSE dashboard with auth and RBAC: JWT sessions, User/Admin roles, TOTP 2FA, password reset, login history and notifications.'
-    - 'OTA firmware upload and tracking for ESP32 nodes, on a parser-registry architecture with a standalone ingestor and a Caddy-gated microservices path.'
-    - 'Final assignment for Computer Engineering Technology, Vocational School / IPB University.'
+    - "It reads temperature, humidity, and electricity use, then sorts the room's energy use into economical, normal, or wasteful."
+    - 'It also checks whether the room feels comfortable, based on common comfort standards.'
+    - 'The dashboard shows live readings, past trends, and simple forecasts for the next hour up to a year ahead.'
+    - 'It has separate user and admin access, two-step login, and a way to update the sensor devices remotely.'
+    - 'This was my final assignment for Computer Engineering Technology at IPB University.'
 ---
 
-Selene is the successor of my prototype web dashboard that uses the Next JS framework. Selene uses MQTT for the communication protocol between the sensors and ESP32. Flowpoint and Selene are basically the same IoT project. I use DHT11 and PZEM-004T, which are to measure the temperature and humidity and energy measurement respectively. It's a hybrid technology of a 'federated data' implementation and a monorepo. It's not perfect, but it works. This project will still receive more update support, mostly on the UI and UX.
+Selene is the next version of my first energy dashboard, FlowPoint. It is still an IoT project at heart: small sensors gather temperature, humidity, and electricity readings and send them to a dashboard I can open in a browser. Where FlowPoint was a prototype, Selene is the project I keep improving. Most of that work now goes into making the interface easier to use.
 
-I forgot to mention that this dashboard has RBAC, and as an admin I can upload my .bin file from the compiled Arduino source code via On-The-Air update. And for the MQTT dashboard, I use EMQX. It's quite nice and easy to navigate.
+I forgot to mention that Selene also has user accounts. As an admin, I can update the program on the sensor boards without plugging them in. It is convenient, and it makes me feel like I am actually running a small system. It is not perfect, but it works.
 
-In the future project, when I have some extra budget, I will create a weather station that involves: wind speed, wind direction, temperature & humidity (obviously), and lux detection for luminance in case the weather is about to get cloudy or sunny. It would be great if I can collaborate with the local mayor to implement it, and of course support me by funding the project, and collaborate with other intelligent college students.
+In the future, when I have some extra budget, I want to build a weather station. It would measure wind speed, wind direction, temperature, humidity, and how bright it is. Maybe one day I can work with the local mayor to put it somewhere useful. For now that is only a plan, and I am still looking for the right chance to start.

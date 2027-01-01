@@ -17,7 +17,7 @@ const groups = years.map((year) => ({
 
 <BaseLayout
     title="Projects · Danke Hidayat"
-    description="Projects by Danke Hidayat: mostly software, sensors, and things I built for myself."
+    description="A collection of projects by Danke Hidayat, active or abandoned."
 >
     <article class="reading-page projects-page">
         <header class="inner-head">
@@ -29,21 +29,25 @@ const groups = years.map((year) => ({
             </a>
         </header>
 
-        <header class="reading-head">
-            <h1 class="reading-head__title">Projects</h1>
-            <span class="leaf__rule" aria-hidden="true"></span>
-            <p class="reading-head__intro">
-                These are my projects. Mostly software, sensors, and things I built for myself. More will be added
-                gradually.
-            </p>
-            <p class="page-link">
-                <a href="/certifications/">
-                    <span class="page-link__text">
-                        <span>Certifications</span>
-                        <Icon name="lucide:arrow-right" class="page-link__arrow" aria-hidden="true" />
-                    </span>
-                </a>
-            </p>
+        <header class="page-head">
+            <div class="page-head__main">
+                <span class="page-head__rule" aria-hidden="true"></span>
+                <h1 class="page-head__title">Projects</h1>
+            </div>
+            <div class="page-head__side">
+                <p class="page-head__intro">
+                    These are the collection of my projects. Active or abandoned, they are all proof of the creation
+                    that I made.
+                </p>
+                <p class="page-link">
+                    <a href="/certifications/">
+                        <span class="page-link__text">
+                            <span>Certifications</span>
+                            <Icon name="lucide:arrow-right" class="page-link__arrow" aria-hidden="true" />
+                        </span>
+                    </a>
+                </p>
+            </div>
         </header>
 
         <div class="catalogue">

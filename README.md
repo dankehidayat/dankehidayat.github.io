@@ -14,11 +14,11 @@ No work experience, résumé, project screenshots, images, video, analytics, coo
 
 ## Design
 
-**Margin Notes.** Everything sits on one white sheet. Instrument Serif sets the name, headings, and margin links; Lucida Grande / Lucida Sans Unicode / Verdana set body text. Ink is `#2a2a2a`, rules are `#ddd`, and a single `#900` red is the only accent. Small icons come from `astro-icon` using the Simple Icons and Lucide sets. No cards, badges, shadows, rounded corners, or colored panels.
+**Margin Notes.** Everything sits on one white sheet. Instrument Serif sets the name, page headings, reading titles, and every margin annotation; Lucida Grande / Lucida Sans Unicode / Verdana set body copy, list metadata, and social link labels. Ink is `#2a2a2a`, rules are `#ddd`, and a single `#900` red is the only accent. Small icons come from `astro-icon` using the Simple Icons and Lucide sets. No cards, badges, shadows, rounded corners, or colored panels.
 
-The reading column is `minmax(0, 36rem)` with a `14rem` margin column beside it. On hover or keyboard focus inside a row, a thin red hairline draws across the gutter and the annotation nudges four pixels. Below `860px` the margin notes fold beneath their paragraphs with a hanging red rule. On desktop the home leaf fits inside a 1440x900 viewport and centers vertically on taller screens.
+The reading column is `minmax(0, 36rem)` with a `14rem` margin column beside it. On hover or keyboard focus inside a row, its faint red vertical rule deepens and the annotation nudges four pixels. Each link and arrow handles its own underline and accent on hover, without highlighting sibling links. Below `860px` the margin notes fold beneath their paragraphs with a hanging red rule. On desktop the home leaf fits inside a 1440x900 viewport and centers vertically on taller screens.
 
-Motion is CSS only: a short entrance stagger, underline and icon transitions, the gutter-line draw, and a 160ms cross-document fade where `@view-transition` is supported. Under `prefers-reduced-motion: reduce`, animation, transitions, nudges, and transforms are removed; all content is visible immediately without JavaScript.
+Motion is CSS only: a short entrance stagger, underline, arrow, and icon transitions, a soft vertical-rule accent, and a 160ms cross-document fade where `@view-transition` is supported. Under `prefers-reduced-motion: reduce`, animation, transitions, nudges, and transforms are removed; all content is visible immediately without JavaScript.
 
 The full system is documented in [DESIGN.md](DESIGN.md).
 
@@ -42,7 +42,7 @@ pnpm test         # Playwright smoke, responsive, reduced-motion, a11y specs
 pnpm test:ui      # Playwright interactive UI
 ```
 
-The build emits 48 pages in roughly 450 KB total (54 files): one 18.4 KB stylesheet (~4.0 KB gzip), one font file, the favicon, and HTML. No JavaScript files are emitted.
+The build emits 48 pages in roughly 450 KB total (54 files): one 18.3 KB stylesheet (~4.0 KB gzip), one font file, the favicon, and HTML. No JavaScript files are emitted.
 
 ## Content
 
@@ -65,7 +65,7 @@ links:
 
 `src/lib/shelf.ts` sorts all 35 entries by category then title and groups them for `/reading/`. Reading detail pages show a placeholder review (`My review is still to be added.`) until a body is written in the MDX file; the original synopsis is not shown.
 
-Projects live in `src/content/projects/*.md` (7 files); tech stacks and links are in `src/data/projects.ts`. Certifications are in `src/data/certifications.ts` and are grouped by issuer on `/certifications/`. Outbound links and their two groups (`Danke Hidayat` and `Nishimiya`) are in `src/data/site-config.ts`. Add or edit content, then run `pnpm typecheck && pnpm build`.
+Projects live in `src/content/projects/*.md` (7 files). Their descriptions, body notes, and Details bullets are written in plain first-person language for a general audience; technical tool names stay in the Built with list. Tech stacks and links are in `src/data/projects.ts`. Certifications are in `src/data/certifications.ts` and are grouped by issuer on `/certifications/`. Outbound links and their two groups (`Danke Hidayat` and `Nishimiya`) are in `src/data/site-config.ts`. Add or edit content, then run `pnpm typecheck && pnpm build`.
 
 ## Environment
 

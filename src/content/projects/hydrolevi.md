@@ -1,18 +1,19 @@
 ---
 title: 'HydroleVI: Water Level Monitoring Control System'
-description: "Three-tier water level monitoring with siren alerts, offline LCD, and a Laravel team site."
+description: "A water level monitor with warning lights and an alarm for a waterfall area."
 publishDate: 'Aug 01 2023'
 isFeatured: false
 facts:
-    - 'Real-time mobile monitoring and an offline LCD for locations without a network.'
-    - 'Ultrasonic sensors and warning-indicator electronics.'
-    - 'Laravel collaboration site for project documentation and team coordination.'
+    - 'It measures the water level at three points: safe, warning, and danger.'
+    - 'Bright lights show the current level, and a loud alarm sounds when the water reaches the danger mark.'
+    - 'It can send readings to a phone, and it also has a small screen that works without an internet connection.'
+    - 'The team used a simple website to keep notes and coordinate the work.'
 ---
 
-This project is a collaboration with the Cikoneng waterfall owner in Leuwiliang, outside of Bogor city. It took more than an hour from the Bogor city and 2 hours from my own place. It was a very tiring project because I had to go there for surveying the sensor location placement. Quite unfortunate, the website that served the monitoring was taken down by one of my friends.
+HydroleVI was a collaboration with the owner of a waterfall area in Cikoneng, Leuwiliang, outside Bogor. I had to travel there to find good places for the sensors. It took a long time, and the distance was tiring, but the place was worth seeing.
 
-In a nutshell, there are 3 cables. Why 3 cables, you ask? We initially used the raindrop sensor for the detection, but then we experimented that an exposed wire is able to detect the height of the water surface level. So we just tied it down with a zip tie. There are 3 levels: safe, warning, danger.
+The idea came down to three exposed wires tied at different heights. I first tried a raindrop sensor, then we found that a bare wire could tell when water reached it. So we tied the wires to a pole with zip ties and used them as our three levels: safe, warning, and danger. It was simple, cheap, and easy to understand.
 
-The owner of that place told us that when the rain is heavy, the water level can be worrying and dangerous. Even we were terrified that the pole support might get carried away. It's been many years since we last checked them though, so we don't know our project condition there.
+The owner told us that heavy rain could make the water rise to a worrying height. We added bright lights and a loud siren for the danger level, with the siren turning off for a while so it would not be constant. I mostly worked on the website for the team, so I do not remember every detail of the alarm timing.
 
-Anyhow, resuming our last explanation for how the system works, we have 3 very bright LED to let the owner of the place see the severity of the water. Once it hit the dangerous level, the LED turns red and turns a siren alarm quite loud that the folks below the area can hear the sound. The sound is disabled for every 15 minutes. I forgot if we have the cooldown system when it passes 15 minutes, since my job task is building the web design for the team behind the project.
+Unfortunately, the website that showed the monitoring data was taken down by a friend some time ago. I have not checked the sensors in years, so I do not know how they are doing now. Still, it was one of the most memorable projects I have worked on.

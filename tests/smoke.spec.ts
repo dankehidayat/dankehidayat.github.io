@@ -24,7 +24,48 @@ test('home is a plain leaf for Danke Hidayat', async ({ page }) => {
     expect(text).toContain('under the pen name “Nishimiya.”');
     expect(text).toContain('and Sayo Hikawa x Hina Hikawa.');
     expect(text).toContain('Lots of random stuff will be added gradually on my website.');
+    expect(text).toContain(
+        'A collection of projects I’ve created during my college years and outside of college.'
+    );
+    expect(text).toContain('Collection of books that I’ve read across the year.');
     expect(text).not.toMatch(/tagline|subtitle|available for|open to work|freelance|colophon|Elsewhere/i);
+});
+
+test('margin link labels, sublinks, and descriptions share one serif typeface', async ({ page }) => {
+    await page.goto('/');
+    const families = await page
+        .locator(
+            '.margin-note__link, .margin-note__sublink, .margin-note__text, .margin-note__label--static, .link-group__label'
+        )
+        .evaluateAll((elements) => elements.map((element) => getComputedStyle(element).fontFamily));
+    expect(families.length).toBeGreaterThan(8);
+    expect(new Set(families).size).toBe(1);
+    expect(families[0]).toContain('Instrument Serif');
+});
+
+test('hovering a margin link only accents that link', async ({ page }) => {
+    await page.goto('/');
+    const projects = page.locator('.margin-note__link[href="/projects/"]');
+    const certifications = page.locator('.margin-note__sublink[href="/certifications/"]');
+    const accent = 'rgb(144, 0, 0)';
+
+    const projectRest = await projects.evaluate((element) => getComputedStyle(element).color);
+    const certificationRest = await certifications.evaluate((element) => getComputedStyle(element).color);
+
+    await certifications.hover();
+    await expect.poll(() => certifications.evaluate((element) => getComputedStyle(element).color)).toBe(accent);
+    expect(await projects.evaluate((element) => getComputedStyle(element).color)).toBe(projectRest);
+
+    await projects.hover();
+    await expect.poll(() => projects.evaluate((element) => getComputedStyle(element).color)).toBe(accent);
+    await expect
+        .poll(() => certifications.evaluate((element) => getComputedStyle(element).color))
+        .toBe(certificationRest);
+
+    const connector = await projects.evaluate(
+        (element) => getComputedStyle(element.closest('.margin-note')!, '::before').content
+    );
+    expect(connector).toBe('none');
 });
 
 test('home links to margin notes and split Other links', async ({ page }) => {
@@ -62,25 +103,28 @@ test('home links to margin notes and split Other links', async ({ page }) => {
     await expect(page.locator('a[href="/work/"], a[href="/colophon/"]')).toHaveCount(0);
 });
 
-test('social group labels share the link sans and keep their spacing', async ({ page }) => {
+test('social group labels use the margin serif with room to breathe', async ({ page }) => {
     await page.goto('/');
     const styles = await page.evaluate(() => {
         const label = document.querySelector('.link-group__label');
-        const link = document.querySelector('.margin-note__list a');
-        if (!label || !link) return null;
+        const marginLink = document.querySelector('.margin-note__link');
+        if (!label || !marginLink) return null;
         const labelStyle = getComputedStyle(label);
         return {
             labelFamily: labelStyle.fontFamily,
             labelStyle: labelStyle.fontStyle,
             labelWeight: Number.parseInt(labelStyle.fontWeight, 10),
+            labelSize: Number.parseFloat(labelStyle.fontSize),
             labelSpacing: Number.parseFloat(labelStyle.letterSpacing),
-            linkFamily: getComputedStyle(link).fontFamily
+            linkFamily: getComputedStyle(marginLink).fontFamily
         };
     });
     expect(styles).not.toBeNull();
     expect(styles!.labelFamily).toBe(styles!.linkFamily);
+    expect(styles!.labelFamily).toContain('Instrument Serif');
     expect(styles!.labelStyle).toBe('normal');
-    expect(styles!.labelWeight).toBeGreaterThanOrEqual(600);
+    expect(styles!.labelWeight).toBe(400);
+    expect(styles!.labelSize).toBeGreaterThanOrEqual(14);
     expect(styles!.labelSpacing).toBeGreaterThanOrEqual(0.1);
 });
 
@@ -124,7 +168,7 @@ test('reading index keeps all 35 entries and uses the new intro', async ({ page 
     expect(count).toBeGreaterThanOrEqual(35);
 
     const text = await page.locator('body').innerText();
-    expect(text).toMatch(/Yuri manga, novels, and anime/);
+    expect(text).toContain('Collection of books that I’ve read across the year.');
     expect(text).toMatch(/my own reviews as I go/);
     await expect(page.locator('a[href="/reading/watashi-no-yuri-mo-eigyou-da-to-omotta/"]')).toBeVisible();
 });
@@ -146,17 +190,22 @@ test('projects index and detail keep the project records', async ({ page }) => {
     await expect(page).toHaveTitle('Projects · Danke Hidayat');
     await expect(page.locator('h1')).toHaveText('Projects');
     await expect(page.locator('.projects-page .book__link')).toHaveCount(7);
-    await expect(page.locator('.projects-page')).toContainText('These are my projects.');
+    await expect(page.locator('.projects-page')).toContainText(
+        'These are the collection of my projects. Active or abandoned, they are all proof of the creation that I made.'
+    );
     await expect(page.locator('.projects-page .book__desc')).toHaveCount(7);
     await expect(page.locator('.projects-page')).toContainText(
-        'Real-time smart energy and climate monitoring for ESP32 sensor fleets'
+        'A dashboard that shows temperature, humidity, and electricity use as it changes.'
     );
     await expect(page.locator('.projects-page')).not.toContainText('React · TypeScript · Fastify');
 
     await page.goto('/projects/selene/');
     await expect(page).toHaveTitle('Selene · Projects · Danke Hidayat');
     await expect(page.locator('h1')).toHaveText('Selene');
-    await expect(page.locator('.note-body')).toContainText('Selene is the successor');
+    await expect(page.locator('.note-body')).toContainText('Selene is the next version');
+    await expect(page.locator('.note-body')).not.toContainText('MQTT');
+    await expect(page.locator('.margin-list')).toContainText('economical, normal, or wasteful');
+    await expect(page.locator('.margin-list')).not.toContainText('Mamdani');
     await expect(page.locator('.margin-heading')).toContainText(['Details', 'Built with', 'Links']);
     await expect(page.locator('a.back-link[href="/projects/"]')).toBeVisible();
     await expect(page.locator('a[href="/work/"]')).toHaveCount(0);
@@ -168,6 +217,9 @@ test('certifications are grouped by issuer', async ({ page }) => {
     await expect(page.locator('h1')).toHaveText('Certifications');
     await expect(page.locator('.catalogue__kind')).toHaveText(['IBM', 'EDUCBA', 'Cisco']);
     await expect(page.locator('.cert')).toHaveCount(11);
+    await expect(page.locator('.cert-page')).toContainText(
+        'These are certificates I’ve collected so far, slowly and gradually learning more experiences across the year.'
+    );
     await expect(page.locator('.cert-page')).toContainText('Introduction to DevOps');
     await expect(page.locator('.cert-page')).toContainText('IoT Enabled Farming');
     await expect(page.locator('.cert-page')).toContainText('Cisco Certified Network Associate Cyber Ops (CCNA)');
