@@ -5,83 +5,48 @@ import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { coverFor } from '../../lib/covers';
 import {
-    catalogueMeta,
-    formatLabelFor,
-    getCatalogue,
-    getShelf,
-    getStatusNotes,
-    shelfHref as shelfHrefFor,
-    statusLabelsFor,
-    type CatalogueEntry,
-    type ReadingStatus,
-    type ShelfEntry,
-    type ShelfMedium
-} from '../../lib/shelf';
+    getReviewPages,
+    reviewKindLabels,
+    reviewStatusLabels,
+    type ReviewEntry
+} from '../../lib/reviews';
 
 export async function getStaticPaths() {
-    const entries = await getShelf();
-    const catalogue = await getCatalogue();
-
-    return entries.map((entry) => {
-        const catalogueEntry = catalogue.find((item) => item.detailSlug === entry.id) ?? null;
-        const status = catalogueEntry?.status ?? entry.data.status;
-        const medium = catalogueEntry?.medium ?? entry.data.medium;
-        const notes = getStatusNotes(catalogue, status, medium);
-        const index = notes.findIndex((note) => note.detailSlug === entry.id);
-
-        return {
-            params: { slug: entry.id },
-            props: {
-                entry,
-                catalogueEntry,
-                status,
-                medium,
-                prev: index > 0 ? notes[index - 1] : null,
-                next: index >= 0 && index < notes.length - 1 ? notes[index + 1] : null
-            }
-        };
-    });
+    const entries = await getReviewPages();
+    return entries.map((entry) => ({
+        params: { slug: entry.id },
+        props: { entry }
+    }));
 }
 
 interface Props {
-    entry: ShelfEntry;
-    catalogueEntry: CatalogueEntry | null;
-    status: ReadingStatus;
-    medium: ShelfMedium;
-    prev: CatalogueEntry | null;
-    next: CatalogueEntry | null;
+    entry: ReviewEntry;
 }
 
-const { entry, catalogueEntry, status, medium, prev, next } = Astro.props;
+const { entry } = Astro.props;
 const data = entry.data;
-const hasBody = Boolean(entry.body?.trim());
-const { Content } = hasBody ? await render(entry) : { Content: null };
-const stats = catalogueEntry ? catalogueMeta(catalogueEntry) : '';
-const formatLabel = catalogueEntry ? formatLabelFor(catalogueEntry) : formatLabelFor({ medium, format: data.format });
-const shelfLabel = statusLabelsFor(medium, status);
-const metaLine = [formatLabel, shelfLabel, stats].filter(Boolean).join(' · ');
+const { Content } = await render(entry);
+const metaLine = [reviewKindLabels[data.kind], reviewStatusLabels[data.status]].join(' · ');
 const cover = coverFor(entry.id, data.cover);
-const shelfHref = shelfHrefFor(medium, status);
 ---
 
 <BaseLayout
-    title={`${data.title} · ${shelfLabel} · Danke Hidayat`}
-    description={`A reading note for ${data.title} by ${data.creator}, kept by Danke Hidayat.`}
+    title={`${data.title} · Reading · Danke Hidayat`}
+    description={`A review of ${data.title} by ${data.creator}, written by Danke Hidayat.`}
 >
     <article class="note-page">
         <header class="inner-head">
-            <a class="back-link" href={shelfHref}>
+            <a class="back-link" href="/reading/">
                 <span class="back-link__icon" aria-hidden="true">
                     <Icon name="lucide:arrow-left" class="inline-icon" />
                 </span>
-                <span class="back-link__label">{shelfLabel}</span>
+                <span class="back-link__label">Reading</span>
             </a>
         </header>
 
         <header class:list={['note-head', { 'note-head--with-cover': cover }]}>
             <div class="note-head__text">
                 <h1 class="note-head__title">{data.title}</h1>
-                {data.english && <p class="note-head__eng">{data.english}</p>}
                 <p class="note-head__byline">{data.creator}</p>
                 <p class="note-head__meta">{metaLine}</p>
             </div>
@@ -106,15 +71,9 @@ const shelfHref = shelfHrefFor(medium, status);
 
         <div class="note-grid">
             <div class="note-body">
-                {
-                    Content ? (
-                        <div class="prose">
-                            <Content />
-                        </div>
-                    ) : (
-                        <p class="note-body__desc note-body__desc--placeholder">My review is still to be added.</p>
-                    )
-                }
+                <div class="prose">
+                    <Content />
+                </div>
             </div>
 
             {
@@ -137,39 +96,5 @@ const shelfHref = shelfHrefFor(medium, status);
                 )
             }
         </div>
-
-        <nav class="note-pager" aria-label={`Adjacent ${shelfLabel} notes`}>
-            {
-                prev ? (
-                    <a class="note-pager__link" href={`/reading/${prev.detailSlug}/`}>
-                        <span class="note-pager__inner">
-                            <Icon name="lucide:arrow-left" class="inline-icon" aria-hidden="true" />
-                            <span>{prev.title}</span>
-                        </span>
-                    </a>
-                ) : (
-                    <span />
-                )
-            }
-            {
-                next ? (
-                    <a class="note-pager__link note-pager__link--next" href={`/reading/${next.detailSlug}/`}>
-                        <span class="note-pager__inner">
-                            <span>{next.title}</span>
-                            <Icon name="lucide:arrow-right" class="inline-icon" aria-hidden="true" />
-                        </span>
-                    </a>
-                ) : (
-                    <span />
-                )
-            }
-        </nav>
-
-        <p class="note-return">
-            <a class="note-return__link" href={shelfHref}>
-                <Icon name="lucide:arrow-left" class="inline-icon" aria-hidden="true" />
-                <span>Back to {shelfLabel}</span>
-            </a>
-        </p>
     </article>
 </BaseLayout>

@@ -3,13 +3,6 @@ import { test, expect } from '@playwright/test';
 const routes = [
     '/',
     '/reading/',
-    '/reading/rereading/',
-    '/reading/completed/',
-    '/reading/planning/',
-    '/reading/paused/',
-    '/reading/dropped/',
-    '/watching/',
-    '/reading/yagate-kimi-ni-naru/',
     '/projects/',
     '/projects/selene/',
     '/certifications/',
@@ -69,7 +62,7 @@ test('mobile folds annotations beneath their paragraphs', async ({ page }) => {
     expect(Math.abs(noteBox!.x - textBox!.x)).toBeLessThanOrEqual(28);
 });
 
-test('home type fits at 320px and reading notes keep a readable measure', async ({ page }) => {
+test('home type fits at 320px and the review shelf keeps a readable measure', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto('/');
     const heading = page.locator('h1');
@@ -79,28 +72,28 @@ test('home type fits at 320px and reading notes keep a readable measure', async 
     const fontSize = await heading.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize));
     expect(fontSize).toBeGreaterThan(24);
 
-    await page.goto('/reading/yagate-kimi-ni-naru/');
-    const descBox = await page.locator('.note-body__desc').boundingBox();
-    expect(descBox).not.toBeNull();
-    expect(descBox!.width).toBeLessThanOrEqual(320);
+    await page.goto('/reading/');
+    const lineBox = await page.locator('.review-entry__line').first().boundingBox();
+    expect(lineBox).not.toBeNull();
+    expect(lineBox!.width).toBeLessThanOrEqual(320);
 });
 
-test('reading detail keeps a book measure on desktop', async ({ page }) => {
+test('reading shelf keeps a book measure on desktop', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/reading/yagate-kimi-ni-naru/');
-    const descBox = await page.locator('.note-body__desc').boundingBox();
-    expect(descBox).not.toBeNull();
-    expect(descBox!.width).toBeLessThanOrEqual(900);
-    expect(descBox!.x).toBeGreaterThan(120);
+    await page.goto('/reading/');
+    const lineBox = await page.locator('.review-entry__line').first().boundingBox();
+    expect(lineBox).not.toBeNull();
+    expect(lineBox!.width).toBeLessThanOrEqual(760);
+    expect(lineBox!.x).toBeGreaterThan(300);
 });
 
-test('reading index titles wrap instead of pushing the page wide', async ({ page }) => {
+test('reading shelf titles wrap instead of pushing the page wide', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto('/reading/');
-    const widths = await page.locator('.shelf-row').evaluateAll((rows) =>
-        rows.map((row) => row.getBoundingClientRect().width)
+    const widths = await page.locator('.review-entry__line').evaluateAll((lines) =>
+        lines.map((line) => line.getBoundingClientRect().width)
     );
-    expect(widths.length).toBeGreaterThan(15);
+    expect(widths.length).toBeGreaterThanOrEqual(3);
     for (const width of widths) expect(width).toBeLessThanOrEqual(320);
 });
 

@@ -41,16 +41,14 @@ test('margin annotations do not nudge or animate under reduced motion', async ({
     expect(['none', 'matrix(1, 0, 0, 1, 0, 0)']).toContain(before.transform);
 });
 
-test('reading pages remain readable with reduced motion', async ({ page }) => {
+test('reading shelf remains readable with reduced motion', async ({ page }) => {
     await page.goto('/reading/');
     await expect(page.locator('h1')).toBeVisible();
-    const rowAnimation = await page.locator('.shelf-row--link').first().evaluate((element) => getComputedStyle(element).transitionDuration);
-    expect(rowAnimation).toContain('0s');
-
-    await page.goto('/reading/yagate-kimi-ni-naru/');
-    await expect(page.locator('.note-body__desc')).toBeVisible();
-    const opacity = await page.locator('.note-page').evaluate((element) => getComputedStyle(element).opacity);
-    expect(Number.parseFloat(opacity)).toBe(1);
+    const entryAnimation = await page
+        .locator('.review-entry__line')
+        .first()
+        .evaluate((element) => getComputedStyle(element).transitionDuration);
+    expect(entryAnimation).toContain('0s');
 });
 
 test('projects, certifications, and blog remain visible with reduced motion', async ({ page }) => {

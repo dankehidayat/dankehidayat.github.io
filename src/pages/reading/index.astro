@@ -1,5 +1,123 @@
 ---
-import ReadingCatalogue from '../../components/ReadingCatalogue.astro';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+    getReviews,
+    getStatusReviews,
+    groupReviewsByKind,
+    reviewHasBody,
+    reviewStatusLabels,
+    reviewStatusOrder
+} from '../../lib/reviews';
+
+const reviews = await getReviews();
+const sections = reviewStatusOrder
+    .map((status) => ({
+        status,
+        label: status === 'reading' ? 'Currently reading' : reviewStatusLabels[status],
+        groups: groupReviewsByKind(getStatusReviews(reviews, status))
+    }))
+    .filter((section) => section.groups.length > 0);
+
+const endPunctuation = /[.!?。！？]$/;
+const withPeriod = (text: string) => (endPunctuation.test(text) ? text : `${text}.`);
 ---
 
-<ReadingCatalogue status="reading" />
+<BaseLayout
+    title="Reading · Danke Hidayat"
+    description="Reviews of manga, light novels, and books that Danke Hidayat has loved."
+>
+    <article class="reading-page reviews-page">
+        <header class="inner-head">
+            <a class="back-link" href="/">
+                <span class="back-link__icon" aria-hidden="true">
+                    <Icon name="lucide:arrow-left" class="inline-icon" />
+                </span>
+                <span class="back-link__label">Danke Hidayat</span>
+            </a>
+        </header>
+
+        <header class="page-head">
+            <span class="page-head__rule" aria-hidden="true"></span>
+            <h1 class="page-head__title">Reading</h1>
+            <p class="page-head__desc">A short list of things I’ve loved enough to write about.</p>
+        </header>
+
+        {
+            sections.length > 0 ? (
+                <div class="reviews">
+                    {sections.map((section) => (
+                        <section class="reviews-status" aria-labelledby={`reviews-${section.status}`}>
+                            <h2 class="reviews-status__heading" id={`reviews-${section.status}`}>
+                                {section.label}
+                            </h2>
+                            <div class="reviews-status__groups">
+                                {section.groups.map((group) => {
+                                    const groupId = `reviews-${section.status}-${group.kind}`;
+                                    return (
+                                        <section class="reviews-group" aria-labelledby={groupId}>
+                                            <h3 class="reviews-group__label" id={groupId}>
+                                                {group.label}
+                                            </h3>
+                                            <ol class="reviews-list" role="list">
+                                                {group.entries.map((entry) => {
+                                                    const titleText = withPeriod(entry.data.title);
+                                                    const hasPage = reviewHasBody(entry);
+
+                                                    return (
+                                                        <li class="review-entry">
+                                                            <p class="review-entry__line">
+                                                                {section.status === 'reading' ? (
+                                                                    <>
+                                                                        {hasPage ? (
+                                                                            <a
+                                                                                class="review-entry__link"
+                                                                                href={`/reading/${entry.id}/`}
+                                                                            >
+                                                                                <span class="review-entry__title">
+                                                                                    {titleText}
+                                                                                </span>
+                                                                            </a>
+                                                                        ) : (
+                                                                            <span class="review-entry__title">
+                                                                                {titleText}
+                                                                            </span>
+                                                                        )}
+                                                                        {entry.data.summary && (
+                                                                            <span class="review-entry__summary">
+                                                                                {' '}
+                                                                                {withPeriod(entry.data.summary)}
+                                                                            </span>
+                                                                        )}
+                                                                    </>
+                                                                ) : (
+                                                                    <a
+                                                                        class="review-entry__link"
+                                                                        href={`/reading/${entry.id}/`}
+                                                                    >
+                                                                        <span class="review-entry__title">
+                                                                            {titleText}
+                                                                        </span>{' '}
+                                                                        <span class="review-entry__meta">
+                                                                            {withPeriod(entry.data.creator)}
+                                                                        </span>
+                                                                    </a>
+                                                                )}
+                                                            </p>
+                                                        </li>
+                                                    );
+                                                })}
+                                            </ol>
+                                        </section>
+                                    );
+                                })}
+                            </div>
+                        </section>
+                    ))}
+                </div>
+            ) : (
+                <p class="reviews-empty">No reviews yet. New notes will appear here once they are written.</p>
+            )
+        }
+    </article>
+</BaseLayout>

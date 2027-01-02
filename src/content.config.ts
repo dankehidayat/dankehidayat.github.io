@@ -42,24 +42,21 @@ const blog = defineCollection({
         })
 });
 
-const shelf = defineCollection({
-    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/shelf' }),
+const reviews = defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/reviews' }),
     schema: ({ image }) =>
         z.object({
             title: z.string(),
-            english: z.string().optional(),
             creator: z.string(),
-            medium: z.enum(['book', 'anime']),
-            format: z.enum(['manga', 'light-novel', 'fiction', 'non-fiction']).optional(),
-            status: z.enum(['reading', 'rereading', 'completed', 'planning', 'paused', 'dropped']).default('completed'),
-            rating: z.number().min(0).max(10).optional(),
-            description: z.string(),
-            note: z.string().optional(),
-            badge: z.enum(['favorite', 'all-time']).optional(),
+            kind: z.enum(['manga', 'light-novel', 'fiction', 'non-fiction']),
+            status: z.enum(['reading', 'completed']).default('completed'),
+            summary: z.string().optional(),
             cover: z.string().optional(),
+            tags: z.array(z.string()).default([]),
+            draft: z.boolean().default(false),
             links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
             seo: seoSchema(image).optional()
         })
 });
 
-export const collections = { blog, projects, shelf };
+export const collections = { blog, projects, reviews };
