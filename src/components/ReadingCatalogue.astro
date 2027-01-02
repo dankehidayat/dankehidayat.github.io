@@ -1,0 +1,115 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+    catalogueMeta,
+    getCatalogue,
+    getStatusCatalogue,
+    getStatusCounts,
+    groupCatalogue,
+    progressOrderNote,
+    statusDescriptions,
+    statusLabels,
+    statusOrder,
+    statusPath,
+    type ReadingStatus
+} from '../lib/shelf';
+
+interface Props {
+    status: ReadingStatus;
+}
+
+const { status } = Astro.props;
+const catalogue = await getCatalogue();
+const entries = getStatusCatalogue(catalogue, status);
+const groups = groupCatalogue(entries);
+const counts = getStatusCounts(catalogue);
+const statusLabel = statusLabels[status];
+const needsProgressOrder = status === 'reading' || status === 'rereading';
+const isReadingLanding = status === 'reading';
+const endPunctuation = /[.!?。！？]$/;
+const needsPeriod = (text: string) => !endPunctuation.test(text);
+const pageTitle = isReadingLanding ? 'Reading · Danke Hidayat' : `${statusLabel} · Reading · Danke Hidayat`;
+const pageDescription = statusDescriptions[status];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+    <article class="reading-page reading-index">
+        <header class="inner-head">
+            <a class="back-link" href={isReadingLanding ? '/' : '/reading/'}>
+                <span class="back-link__icon" aria-hidden="true">
+                    <Icon name="lucide:arrow-left" class="inline-icon" />
+                </span>
+                <span class="back-link__label">{isReadingLanding ? 'Danke Hidayat' : 'Reading'}</span>
+            </a>
+        </header>
+
+        <header class="page-head">
+            <span class="page-head__rule" aria-hidden="true"></span>
+            <h1 class="page-head__title">{statusLabel}</h1>
+            <p class="page-head__desc">{pageDescription}</p>
+        </header>
+
+        <nav class="shelf-nav" aria-label="Reading status">
+            <ul class="shelf-nav__list" role="list">
+                {
+                    statusOrder.map((item) => {
+                        const isCurrent = item === status;
+                        return (
+                            <li>
+                                <a
+                                    class:list={['shelf-nav__link', { 'shelf-nav__link--current': isCurrent }]}
+                                    href={statusPath(item)}
+                                    aria-current={isCurrent ? 'page' : undefined}
+                                    aria-label={`${statusLabels[item]}, ${counts[item]} entries`}
+                                >
+                                    <span class="shelf-nav__label">{statusLabels[item]}</span>
+                                    <span class="shelf-nav__count">{counts[item]}</span>
+                                </a>
+                            </li>
+                        );
+                    })
+                }
+            </ul>
+        </nav>
+
+        {needsProgressOrder && <p class="shelf-order">{progressOrderNote}</p>}
+
+        <div class="shelf">
+            {
+                groups.map((group) => {
+                    const groupId = `shelf-${status}-${group.format}`;
+                    return (
+                        <section class="shelf-group" aria-labelledby={groupId}>
+                            <h2 class="shelf-group__label" id={groupId}>
+                                {group.label}
+                            </h2>
+                            <ol class="shelf-items" role="list">
+                                {group.entries.map((entry) => {
+                                    const meta = catalogueMeta(entry);
+                                    const titleText = `${entry.title}${needsPeriod(entry.title) ? '.' : ''}`;
+
+                                    return (
+                                        <li class="shelf-item">
+                                            {entry.detailSlug ? (
+                                                <a class="shelf-row shelf-row--link" href={`/reading/${entry.detailSlug}/`}>
+                                                    <span class="shelf-row__title">{titleText}</span>
+                                                    {meta && <span class="shelf-row__meta">{meta}</span>}
+                                                </a>
+                                            ) : (
+                                                <div class="shelf-row">
+                                                    <span class="shelf-row__title">{titleText}</span>
+                                                    {meta && <span class="shelf-row__meta">{meta}</span>}
+                                                </div>
+                                            )}
+                                        </li>
+                                    );
+                                })}
+                            </ol>
+                        </section>
+                    );
+                })
+            }
+        </div>
+    </article>
+</BaseLayout>

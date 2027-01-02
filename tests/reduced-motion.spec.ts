@@ -44,8 +44,8 @@ test('margin annotations do not nudge or animate under reduced motion', async ({
 test('reading pages remain readable with reduced motion', async ({ page }) => {
     await page.goto('/reading/');
     await expect(page.locator('h1')).toBeVisible();
-    const bookAnimation = await page.locator('.book__link').first().evaluate((element) => getComputedStyle(element).transitionDuration);
-    expect(bookAnimation).toContain('0s');
+    const rowAnimation = await page.locator('.shelf-row--link').first().evaluate((element) => getComputedStyle(element).transitionDuration);
+    expect(rowAnimation).toContain('0s');
 
     await page.goto('/reading/yagate-kimi-ni-naru/');
     await expect(page.locator('.note-body__desc')).toBeVisible();

@@ -3,6 +3,11 @@ import { test, expect } from '@playwright/test';
 const routes = [
     '/',
     '/reading/',
+    '/reading/rereading/',
+    '/reading/completed/',
+    '/reading/planning/',
+    '/reading/paused/',
+    '/reading/dropped/',
     '/reading/yagate-kimi-ni-naru/',
     '/projects/',
     '/projects/selene/',
@@ -91,7 +96,7 @@ test('mobile touch targets meet the 44px floor', async ({ page }) => {
     for (const height of homeTargets) expect(height).toBeGreaterThanOrEqual(43.5);
 
     await page.goto('/reading/');
-    const readingTargets = await page.locator('.back-link, .book__link').evaluateAll((links) =>
+    const readingTargets = await page.locator('.back-link, .shelf-nav__link, .shelf-row--link').evaluateAll((links) =>
         links.map((link) => link.getBoundingClientRect().height)
     );
     expect(readingTargets.length).toBeGreaterThan(5);

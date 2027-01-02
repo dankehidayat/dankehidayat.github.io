@@ -567,6 +567,169 @@ a:focus-visible {
     color: #555;
 }
 
+.shelf-nav {
+    margin-top: calc(-1 * clamp(1.25rem, 2.8vw, 2.1rem));
+    margin-bottom: clamp(1.15rem, 2.4vw, 1.65rem);
+}
+
+.shelf-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.shelf-nav__link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid transparent;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.08rem;
+    line-height: 1.2;
+    color: var(--ink-strong);
+    text-decoration: none;
+    transition:
+        color 0.22s ease,
+        border-color 0.22s ease;
+}
+
+.shelf-nav__link:hover,
+.shelf-nav__link:focus-visible {
+    color: var(--accent);
+    border-bottom-color: currentColor;
+}
+
+.shelf-nav__link--current {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.shelf-nav__count {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+.shelf-nav__link--current .shelf-nav__count {
+    color: var(--accent);
+}
+
+.shelf-order {
+    margin: 0 0 clamp(1.35rem, 2.8vw, 1.9rem);
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.shelf {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.shelf-group {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+}
+
+.shelf-group__label {
+    position: relative;
+    margin: 0.05rem 0 0;
+    padding-top: 0.75rem;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.86rem;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: var(--ink-strong);
+}
+
+.shelf-group__label::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.6rem;
+    height: 2px;
+    background: var(--accent);
+}
+
+.shelf-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.shelf-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.15rem 1.5rem;
+    padding: 0.42rem 0;
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #555;
+    text-decoration: none;
+}
+
+.shelf-row__title {
+    min-width: 0;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: inherit;
+    letter-spacing: 0;
+    color: var(--ink-strong);
+    overflow-wrap: anywhere;
+}
+
+.shelf-row__meta {
+    flex: none;
+    font-family: var(--sans);
+    font-size: 0.76rem;
+    line-height: 1.95;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    white-space: nowrap;
+    text-align: right;
+}
+
+.shelf-row--link {
+    color: #555;
+}
+
+.shelf-row--link:hover,
+.shelf-row--link:focus-visible {
+    color: #555;
+}
+
+.shelf-row--link .shelf-row__title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: #c9c9c9;
+    text-underline-offset: 3px;
+    transition:
+        color 0.22s ease,
+        text-decoration-color 0.22s ease;
+}
+
+.shelf-row--link:hover .shelf-row__title,
+.shelf-row--link:focus-visible .shelf-row__title {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+}
+
 .setup-entry {
     margin: 0;
     padding: 0.4rem 0 0.4rem 1.65rem;
@@ -1377,12 +1540,14 @@ a:focus-visible {
         gap: 1.85rem;
     }
 
-    .catalogue__group {
+    .catalogue__group,
+    .shelf-group {
         grid-template-columns: minmax(0, 1fr);
         row-gap: 0.8rem;
     }
 
-    .catalogue__kind {
+    .catalogue__kind,
+    .shelf-group__label {
         margin-top: 0;
         padding-top: 0.7rem;
     }
@@ -1391,6 +1556,33 @@ a:focus-visible {
         min-height: 44px;
         padding: 0.45rem 0 0.45rem 1.25rem;
         text-indent: -1.25rem;
+    }
+
+    .shelf-nav {
+        margin-top: -1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .shelf-nav__link {
+        min-height: 44px;
+        align-items: center;
+    }
+
+    .shelf {
+        gap: 1.85rem;
+    }
+
+    .shelf-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.15rem;
+        min-height: 44px;
+        padding: 0.45rem 0;
+    }
+
+    .shelf-row__meta {
+        white-space: normal;
+        text-align: left;
     }
 
     .setup-entry,

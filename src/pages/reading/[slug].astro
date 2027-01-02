@@ -4,7 +4,7 @@ import { Picture } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { coverFor } from '../../lib/covers';
-import { getShelf, categoryLabels, type ShelfEntry } from '../../lib/shelf';
+import { catalogueMeta, getCatalogueEntry, getShelf, categoryLabels, statusLabels, type ShelfEntry } from '../../lib/shelf';
 
 export async function getStaticPaths() {
     const entries = await getShelf();
@@ -28,7 +28,10 @@ const { entry, prev, next } = Astro.props;
 const data = entry.data;
 const hasBody = Boolean(entry.body?.trim());
 const { Content } = hasBody ? await render(entry) : { Content: null };
-const metaLine = [categoryLabels[data.category], data.status === 'reading' ? 'Reading' : 'Finished'];
+const catalogueEntry = await getCatalogueEntry(entry.id);
+const effectiveStatus = catalogueEntry?.status ?? (data.status === 'reading' ? 'reading' : 'completed');
+const stats = catalogueEntry ? catalogueMeta(catalogueEntry) : '';
+const metaLine = [categoryLabels[data.category], statusLabels[effectiveStatus], stats].filter(Boolean).join(' · ');
 const cover = coverFor(entry.id, data.cover);
 ---
 
@@ -51,7 +54,7 @@ const cover = coverFor(entry.id, data.cover);
                 <h1 class="note-head__title">{data.title}</h1>
                 {data.english && <p class="note-head__eng">{data.english}</p>}
                 <p class="note-head__byline">{data.creator}</p>
-                <p class="note-head__meta">{metaLine.join(' · ')}</p>
+                <p class="note-head__meta">{metaLine}</p>
             </div>
             {
                 cover && (

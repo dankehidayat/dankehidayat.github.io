@@ -3,6 +3,11 @@ import { test, expect } from '@playwright/test';
 const routes = [
     '/',
     '/reading/',
+    '/reading/rereading/',
+    '/reading/completed/',
+    '/reading/planning/',
+    '/reading/paused/',
+    '/reading/dropped/',
     '/reading/yagate-kimi-ni-naru/',
     '/projects/',
     '/projects/selene/',
@@ -91,8 +96,8 @@ test('reading detail keeps a book measure on desktop', async ({ page }) => {
 test('reading index titles wrap instead of pushing the page wide', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto('/reading/');
-    const widths = await page.locator('.book__link').evaluateAll((links) =>
-        links.map((link) => link.getBoundingClientRect().width)
+    const widths = await page.locator('.shelf-row').evaluateAll((rows) =>
+        rows.map((row) => row.getBoundingClientRect().width)
     );
     expect(widths.length).toBeGreaterThan(15);
     for (const width of widths) expect(width).toBeLessThanOrEqual(320);

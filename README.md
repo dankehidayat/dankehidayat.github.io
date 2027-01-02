@@ -3,8 +3,8 @@
 Personal site of Danke Hidayat. One white book leaf with a short note, reading list, projects, certifications, and a blog ready for its first post.
 
 - **Home** (`/`) — name, four short paragraphs, and margin annotations: Projects (+ Certifications + My desk setup), Reading (+ Blog), and Other links.
-- **Reading** (`/reading/`) — a grouped typographic list of all 35 yuri manga, light novels, anime, and other books kept in the collection.
-- **Reading notes** (`/reading/[slug]/`) — title, creator, category and status, a cover plate from AniList, a links margin, and a placeholder until Danke's own review is written.
+- **Reading** (`/reading/`) — status-first catalogue of 958 tracked books and manga, with typographic routes for Reading, Rereading, Completed, Planning, Paused, and Dropped.
+- **Reading notes** (`/reading/[slug]/`) — 35 curated entries with title, creator, effective status/score/progress, a cover plate from AniList, a links margin, and a placeholder until Danke's own review is written.
 - **Projects** (`/projects/` and `/projects/[slug]/`) — eight project records grouped by year.
 - **Certifications** (`/certifications/`) — eleven certificates grouped by issuer (IBM, EDUCBA, Cisco).
 - **My desk setup** (`/setup/`) — keyboard notes, desk hardware, daily tools, release-version dotfiles, and old Linux desktop screenshots.
@@ -19,7 +19,9 @@ No work experience, résumé, project screenshots, stock photography, video, ana
 
 The reading column is `minmax(0, 36rem)` with a `14rem` margin column beside it. On hover or keyboard focus inside a row, its faint red vertical rule deepens and the annotation nudges four pixels. Each navigation link and arrow handles its own underline and accent on hover, without highlighting sibling links. Social links in Other links are plain (no underline and no hover change) and each icon keeps its own brand colour. Below `860px` the margin notes fold beneath their paragraphs with a hanging red rule. On desktop the home leaf fits inside a 1440x900 viewport and centers vertically on taller screens.
 
-Inner pages share a book-title masthead: a short red tick, a large serif title, and the page description set as a sans deck beneath it, closed by one hairline. The back button is a serif label beside a small outlined arrow panel that fills red and nudges the arrow left on hover or focus. Projects, Reading, Certifications, and Blog use an annotated-bibliography layout: a sans marginal group label with its own red tick, then hanging-indent paragraphs where a bold sans title runs inline into its sans description or metadata. No rows, columns, borders, or cards. The Projects page uses short plain descriptions, not tech stacks, and does not link to Certifications.
+Inner pages share a book-title masthead: a short red tick, a large serif title, and the page description set as a sans deck beneath it, closed by one hairline. The back button is a serif label beside a small outlined arrow panel that fills red and nudges the arrow left on hover or focus. Projects, Certifications, and Blog use an annotated-bibliography layout: a sans marginal group label with its own red tick, then hanging-indent paragraphs where a bold sans title runs inline into its sans description or metadata. No rows, columns, borders, or cards. The Projects page uses short plain descriptions, not tech stacks, and does not link to Certifications.
+
+**Reading** uses its own status-first shelf ledger: a typographic status line with counts, then format groups with red-tick labels and compact sans rows. Titles sit on the left and quiet tabular metadata (`8.5/10 · 17/45 ch. · 1/5 vol.`) on the right. The 35 curated notes have a light persistent underline on their titles; catalogue-only rows stay plain. No covers, cards, bars, stars, or badges appear on the index. Below `860px`, metadata wraps beneath each title, the status line wraps across two lines, and links keep 44px targets.
 
 **My desk setup** has its own typography-led layout: serif section headings in a left rail, a sans keyboard story with board names, a release-version ledger for dotfiles, two Neovim theme plates, and an asymmetric Old desktops grid of seven Linux screenshots without captions. Reading detail pages add a local cover plate beside the title, credited to AniList.
 
@@ -29,7 +31,7 @@ The full system is documented in [DESIGN.md](DESIGN.md).
 
 ## Stack
 
-- Astro 5 static output, TypeScript strict, MDX content collections for reading entries, projects, and blog posts, `@astrojs/sitemap`, `@astrojs/rss`.
+- Astro 5 static output, TypeScript strict, MDX content collections for reading notes, projects, and blog posts, one typed reading catalogue data file, `@astrojs/sitemap`, `@astrojs/rss`.
 - Astro `<Picture>` with Sharp for AVIF/WebP responsive image ladders on setup plates and reading covers.
 - `astro-icon` with `@iconify-json/simple-icons` and `@iconify-json/lucide`; icons are inlined at build time.
 - Shiki code highlighting in the `github-light` theme for blog code blocks.
@@ -49,11 +51,15 @@ pnpm test         # Playwright smoke, responsive, reduced-motion, a11y specs
 pnpm test:ui      # Playwright interactive UI
 ```
 
-The build emits 50 pages plus `/rss.xml` in roughly 8.5 MB total (~306 files): one 25.8 KB stylesheet (~5.2 KB gzip), optimized AVIF/WebP image ladders for 35 reading covers and 9 setup plates, one font file, the favicon, and HTML. No JavaScript files are emitted.
+The build emits 55 pages plus `/rss.xml` in roughly 8.7 MB total (311 files): one 28.7 KB stylesheet (~5.6 KB gzip), optimized AVIF/WebP image ladders for 35 reading covers and 9 setup plates, one font file, the favicon, and HTML. No JavaScript files are emitted.
 
 ## Content
 
-Reading entries live in `src/content/shelf/*.mdx` with frontmatter validated in `src/content.config.ts`:
+Reading has two layers. `src/data/reading-catalogue.ts` is the typed AniList catalogue: 941 imported rows (886 manga from the AniList export plus 55 light novels) with title, status, format, score, chapters, and volumes. `src/lib/shelf.ts` merges them with the 35 curated `src/content/shelf/*.mdx` entries by normalized title and format (plus aliases for the three renamed titles), keeping each curated title, creator, description, links, cover, and detail page while taking status, score, and progress from AniList. The merged catalogue is 958 rows: Reading 411, Rereading 7, Completed 301, Planning 224, Paused 9, Dropped 6. Unmatched curated entries (anime, fiction, non-fiction, and the extra *Ura Sekai Picnic* light novel) map `reading` to Reading and `done` to Completed.
+
+Single chapter and volume numbers are counts read, not totals; a slash is `read/total` (for example Amayo no Tsuki is Reading, `10/10`, `53 ch.`). Bare zero volumes and zero/blank scores are hidden; file-level duplicates from AniList are preserved. Reading and Rereading sort by chapters read descending, then volumes read, then title; Completed, Planning, Paused, and Dropped are alphabetical within each format. Status routes are `/reading/` (Reading), `/reading/rereading/`, `/reading/completed/`, `/reading/planning/`, `/reading/paused/`, and `/reading/dropped/`.
+
+Only the 35 curated entries have detail pages in `src/content/shelf/*.mdx`, with frontmatter validated in `src/content.config.ts`:
 
 ```yaml
 title: ...
@@ -61,7 +67,7 @@ english: ...        # optional
 creator: ...
 category: manga | light-novel | anime | fiction | non-fiction | romance
 status: reading | done
-rating: 0-10        # optional, not published
+rating: 0-10        # optional fallback for curated entries without an AniList score
 description: ...    # source synopsis, replaced on the site by Danke's own review
 note: ...           # optional, not published
 badge: favorite | all-time  # optional, not published
@@ -70,7 +76,7 @@ links:
     href: ...
 ```
 
-`src/lib/shelf.ts` sorts all 35 entries by category then title and groups them for `/reading/`. Reading detail pages show a placeholder review (`My review is still to be added.`) until a body is written in the MDX file; the original synopsis is not shown.
+Reading detail pages show the merged status plus score/progress when available, and a placeholder review (`My review is still to be added.`) until a body is written in the MDX file; the original synopsis is not shown. Catalogue-only rows do not generate placeholder pages or add covers.
 
 Projects live in `src/content/projects/*.md` (8 files). Their descriptions, body notes, and Details bullets are written in Danke's natural, outgoing first-person voice for a general audience; technical tool names stay in the Built with list. Project links use consistent labels: `Website`, `Repository`, and `Data`; these live with tech stacks in `src/data/projects.ts`. Certifications are in `src/data/certifications.ts` and are grouped by issuer on `/certifications/`; credential links place the arrow icon after the word. Outbound links and their two groups (`Danke Hidayat` and `Nishimiya`) are in `src/data/site-config.ts`. Add or edit content, then run `pnpm typecheck && pnpm build`.
 

@@ -1,9 +1,17 @@
 import { test, expect } from '@playwright/test';
 
 const readingDetail = '/reading/yagate-kimi-ni-naru/';
+const readingRoutes = [
+    '/reading/',
+    '/reading/rereading/',
+    '/reading/completed/',
+    '/reading/planning/',
+    '/reading/paused/',
+    '/reading/dropped/'
+];
 const publicRoutes = [
     '/',
-    '/reading/',
+    ...readingRoutes,
     readingDetail,
     '/projects/',
     '/projects/selene/',
@@ -182,7 +190,7 @@ test('copy stays roman and arrows are icon-library glyphs', async ({ page }) => 
     expect(homeText).not.toContain('←');
 
     await page.goto('/reading/');
-    for (const selector of ['.catalogue__kind', '.book__eng']) {
+    for (const selector of ['.shelf-group__label', '.shelf-row__title']) {
         await expect(page.locator(selector).first()).toHaveCSS('font-style', 'normal');
     }
 
@@ -226,18 +234,70 @@ test('media stays local and only setup and reading covers use images', async ({ 
     }
 });
 
-test('reading index keeps all 35 entries and uses the new intro', async ({ page }) => {
+test('reading catalogue groups every tracked book by status', async ({ page }) => {
     await page.goto('/reading/');
     await expect(page).toHaveTitle('Reading · Danke Hidayat');
     await expect(page.locator('h1')).toHaveText('Reading');
 
-    const count = await page.locator('.book__link').count();
-    expect(count).toBeGreaterThanOrEqual(35);
+    const statusLinks = page.locator('.shelf-nav__link');
+    await expect(statusLinks).toHaveCount(6);
+    await expect(page.locator('.shelf-nav__link--current')).toContainText('Reading');
+    await expect(page.locator('.shelf-nav__link[href="/reading/"] .shelf-nav__count')).toHaveText('411');
+    await expect(page.locator('.shelf-nav__link[href="/reading/completed/"] .shelf-nav__count')).toHaveText('301');
+    await expect(page.locator('.shelf-nav__link[href="/reading/planning/"] .shelf-nav__count')).toHaveText('224');
 
-    const text = await page.locator('body').innerText();
-    expect(text).toContain('Collection of books that I’ve read across the year.');
-    expect(text).toMatch(/my own reviews as I go/);
-    await expect(page.locator('a[href="/reading/watashi-no-yuri-mo-eigyou-da-to-omotta/"]')).toBeVisible();
+    const count = await page.locator('.shelf-row').count();
+    expect(count).toBe(411);
+
+    const text = await page.locator('.shelf').innerText();
+    expect(text).toContain('Amayo no Tsuki.');
+    expect(text).toContain('10/10');
+    expect(text).toContain('53 ch.');
+    await expect(page.locator('.shelf-order')).toContainText('Sorted by chapters read, most first');
+    await expect(page.locator('.shelf-row').first()).toContainText('Kusanagi-sensei wa Tamesareteiru.');
+    await expect(page.locator('.shelf-row').first()).toContainText('286/360 ch.');
+    await expect(page.locator('a.shelf-row--link[href="/reading/amayo-no-tsuki/"]')).toHaveCount(1);
+    await expect(page.locator('.shelf-row', { hasText: 'Amayo no Tsuki' }).locator('.shelf-row__meta')).toHaveText(
+        '10/10 · 53 ch.'
+    );
+    await expect(page.locator('a[href="/reading/watashi-no-yuri-mo-eigyou-da-to-omotta/"]')).toHaveCount(0);
+});
+
+test('reading status pages keep counts, order, and metadata tidy', async ({ page }) => {
+    const pages = [
+        { path: '/reading/rereading/', title: 'Rereading · Reading · Danke Hidayat', heading: 'Rereading', count: 7 },
+        { path: '/reading/completed/', title: 'Completed · Reading · Danke Hidayat', heading: 'Completed', count: 301 },
+        { path: '/reading/planning/', title: 'Planning · Reading · Danke Hidayat', heading: 'Planning', count: 224 },
+        { path: '/reading/paused/', title: 'Paused · Reading · Danke Hidayat', heading: 'Paused', count: 9 },
+        { path: '/reading/dropped/', title: 'Dropped · Reading · Danke Hidayat', heading: 'Dropped', count: 6 }
+    ];
+
+    for (const item of pages) {
+        await page.goto(item.path);
+        await expect(page).toHaveTitle(item.title);
+        await expect(page.locator('h1')).toHaveText(item.heading);
+        await expect(page.locator('.shelf-nav__link--current')).toContainText(item.heading);
+        expect(await page.locator('.shelf-row').count()).toBe(item.count);
+        await expect(page.locator('a.back-link[href="/reading/"]')).toBeVisible();
+    }
+
+    await expect(page.locator('.shelf-order')).toHaveCount(0);
+    await expect(page.locator('.shelf-row', { hasText: 'Bougo no Grey' }).locator('.shelf-row__meta')).toHaveText('6.5/10 · 4/11 ch. · 0/2 vol.');
+
+    await page.goto('/reading/completed/');
+    await expect(page.locator('.shelf-order')).toHaveCount(0);
+    await expect(page.locator('.shelf-row', { hasText: 'Yagate Kimi ni Naru.' })).toHaveCount(2);
+    await expect(page.locator('a.shelf-row--link[href="/reading/yagate-kimi-ni-naru/"]')).toHaveCount(1);
+
+    await page.goto('/reading/planning/');
+    await expect(page.locator('.shelf-row', { hasText: 'Hana Monogatari' })).toBeVisible();
+
+    await page.goto('/reading/paused/');
+    await expect(page.locator('.shelf-row', { hasText: 'Sankakkei no Kowashikata' })).toBeVisible();
+
+    await page.goto('/reading/rereading/');
+    await expect(page.locator('.shelf-order')).toContainText('Sorted by chapters read, most first');
+    await expect(page.locator('.shelf-row', { hasText: 'Maitsuki Niwa-tsuki Ooya-tsuki' })).toBeVisible();
 });
 
 test('reading detail shows the review placeholder instead of the synopsis', async ({ page }) => {
@@ -249,12 +309,15 @@ test('reading detail shows the review placeholder instead of the synopsis', asyn
     await expect(page.locator('dl')).toHaveCount(0);
     await expect(page.locator('a.back-link[href="/reading/"]')).toBeVisible();
     await expect(page.locator('.note-head__meta')).toContainText(/Manga|Light novels|Anime|Fiction|Letters & non-fiction|Romance/);
-    await expect(page.locator('.note-head__meta')).toContainText(/Reading|Finished/);
+    await expect(page.locator('.note-head__meta')).toContainText('Completed');
     await expect(page.locator('.note-cover img')).toBeVisible();
     await expect(page.locator('.note-cover img')).toHaveAttribute('alt', 'Cover of Yagate Kimi ni Naru');
     await expect(page.locator('.note-cover picture source[type="image/avif"]')).toHaveCount(1);
     await expect(page.locator('.note-cover picture source[type="image/webp"]')).toHaveCount(1);
     await expect(page.locator('.note-cover__credit')).toContainText('AniList');
+
+    await page.goto('/reading/amayo-no-tsuki/');
+    await expect(page.locator('.note-head__meta')).toHaveText('Manga · Reading · 10/10 · 53 ch.');
 
     await page.goto('/reading/');
     await expect(page.locator('img')).toHaveCount(0);
