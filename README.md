@@ -72,7 +72,7 @@ links:
     href: ...
 ```
 
-`src/lib/reviews.ts` filters drafts, sorts published entries alphabetically by title, enforces the review-only rule (a published Completed entry must have non-empty body prose or the build throws), and gates detail pages to published entries with body prose via `getReviewPages()`. `/reviews/` currently shows the three published Currently reading entries alphabetically — Koharu to Minato (`#manga`), Letters to a Young Poet (`#book`), and Max Havelaar (`#book`) — with titles only. Eighteen completed book entries remain `draft: true` until Danke writes their reviews, and three additional review drafts exist: Shuukura (with WIP body prose), Amayo no Tsuki, and Revue Starlight (no body yet). Completed is omitted on the shelf until a body is published. Detail pages at `/reviews/[slug]/` are generated only from published entries with prose; no placeholder review pages ship.
+`src/lib/reviews.ts` filters drafts, sorts published entries alphabetically by title, enforces the review-only rule (a published Completed entry must have non-empty body prose or the build throws), and gates detail pages to published entries with body prose via `getReviewPages()`. `/reviews/` currently shows the three published Currently reading entries alphabetically — Koharu to Minato (`#manga`), Letters to a Young Poet (`#book`), and Max Havelaar (`#book`) — with titles only. Nineteen completed entries remain `draft: true` until Danke writes their reviews (7 `#book`, 11 `#manga`, 1 `#anime`), including Shuukura (with WIP body prose), Amayo no Tsuki, and Revue Starlight (no body yet). Completed is omitted on the shelf until a body is published. Detail pages at `/reviews/[slug]/` are generated only from published entries with prose; no placeholder review pages ship.
 
 The old tracking layer was archived outside the build: `docs/archive/reading-catalogue.ts` holds the 941-row AniList export (886 manga and 55 light novels), and `docs/archive/watching/` holds 13 archived anime stubs; the Revue Starlight anime draft now lives in `src/content/reviews/`. The 35 restored cover images remain in `src/assets/covers/` and are mapped by `src/lib/covers.ts`, honouring the `cover` override for `ura-sekai-picnic-ln`; they appear on published review detail pages with a small “Cover via AniList” credit.
 
@@ -116,7 +116,7 @@ Vercel Git integration builds static files from this repository. Production is `
 | `feat/`, `design/`, `motion/`, `perf/`, `content/`, `fix/`, `chore/` | Short-lived branches off `devel`; squash-merge back. |
 | `hotfix/` | Branched from `main`; PR back to `main`, then back-merge. |
 
-Promotion PRs use merge commits (`devel` → `staging` → `main`). CI (`.github/workflows/ci.yml`) runs **Quality** (`pnpm lint`, `pnpm typecheck`, `pnpm build`) and **E2E** (`pnpm exec playwright install --with-deps chromium`, `pnpm test`) on every PR and push to `devel`, `staging`, and `main`.
+Promotion PRs use merge commits (`devel` → `staging` → `main`). CI (`.github/workflows/ci.yml`) runs **Quality** (`pnpm lint`, `pnpm typecheck`, `pnpm build`) and **E2E** (`pnpm exec playwright install --with-deps chromium`, `pnpm test`) on every PR (including draft PRs) and on pushes to `devel`, `staging`, and `main`; short-lived branches are checked through their PR.
 
 ## Credits
 
