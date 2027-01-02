@@ -72,7 +72,7 @@ No gradients, shadows, tinted panels, dark mode, or secondary accents. The red a
 A single white sheet (`<article class="leaf">`):
 
 1. **Book head:** `<h1>Danke Hidayat</h1>` in Instrument Serif, followed by a short red rule and a faint full-width hairline. No subtitle, role, eyebrow, portrait, or logo.
-2. **Row 1 — greeting:** “Hello, welcome to my tiny corner on the internet. I’m a software developer with a clinical research background and the occasional DevOps on the side.” Margin: **Projects** link (serif regular label plus Lucide `arrow-right`, no leading icon, no description) with a **Certifications** sublink stacked underneath.
+2. **Row 1 — greeting:** “Hello, welcome to my tiny corner on the internet. I’m a software developer with a clinical research background and the occasional DevOps on the side.” Margin: **Projects** link (serif regular label plus Lucide `arrow-right`, no leading icon, no description) with **Certifications** and **Setup** sublinks stacked underneath.
 3. **Row 2 — personal note:** yuri manga/novels/anime, AO3 writing under the pen name “Nishimiya” (AO3 inline link), favorite pairings (Saijou Claudine x Tendou Maya, Raika Suga x Miku Mahashi, Sayo Hikawa x Hina Hikawa), and multi-fandom line (Revue Starlight, BanG Dream!, Gakuen Idolmaster). Margin: **Reading** link with a **Blog** sublink snapped underneath. Neither has a description on the home page.
 4. **Row 3 — additions and links:** “Lots of random stuff will be added gradually on my website.” and “And here are my links if you want to find me somewhere else.” Margin `<nav aria-label="Other links">`: static label **Other links**, then two groups. These are the only items with social icons:
    - `Danke Hidayat` — GitHub, Bluesky, Email.
@@ -110,14 +110,20 @@ List pages use an **annotated-bibliography** layout. Groups are spaced as airy b
 ### Projects `/projects/` and `/projects/[slug]/`
 
 - Index: back button + `.page-head` with title `Projects` and sans description “These are the collection of my projects. Active or abandoned, they are all proof of the creation that I made.” No Certifications link appears on this page. Year groups (2026, 2025, 2024, 2023) use sans year labels with red ticks in the margin, followed by hanging-indent bibliography paragraphs: bold sans project title, period, then short description inline. The 2026 group holds Hatsuboshi Gakuen Tribute (Dec 2026) and Selene (Jul 2026). Tech stacks are not listed on the index; they live under `Built with` on detail pages.
-- Detail: back button + “Projects”, serif title, month/year, rendered project Markdown, right margin with serif `Details` (plain facts), `Built with` (tool list), `Links`; plain previous/next pager with Lucide arrows and underline. Hatsuboshi Gakuen Tribute links its live site and GitHub repository; Startpage search links `https://search.dankehidayat.my.id/` and its repository.
-- All project index descriptions, body paragraphs, and Details bullets are written in Danke's plain first-person voice so a general reader can follow them; heavy technical terms live only in the `Built with` tool list.
+- Detail: back button + “Projects”, serif title, month/year, rendered project Markdown, right margin with serif `Details` (plain facts), `Built with` (tool list), `Links`; plain previous/next pager with Lucide arrows and underline. All live site/dashboard links are labelled `Website`; repository links are `Repository`, and EcoOffice's spreadsheet is `Data`. Hatsuboshi Gakuen Tribute links its live fan site as `Website` and GitHub repository; Startpage search links `https://search.dankehidayat.my.id/` as `Website`.
+- All project index descriptions, body paragraphs, and Details bullets are written in Danke's natural, outgoing first-person voice so a general reader can follow them; heavy technical terms live only in the `Built with` tool list. Hatsuboshi is voiced as an enthusiastic fan project.
 - No screenshots, cards, counters, or work-experience timeline.
+
+### Setup `/setup/`
+
+- Back button + `.page-head` with title `Setup` and sans description: “The machine I work on, the things around it, the programs I keep open, and the old Linux dotfiles I still keep around.”
+- Three bibliography groups with sans red-tick labels: **Desk** (11 plain `.setup-entry` paragraphs for MacBook Pro, Weikav Alice Record, spare switches, mice, mousepad, earphones, watch, charger), **Tools** (5 linked entries: Brave, VS Code, Neovim, opencode, iTerm2), and **Dotfiles** (5 linked entries: Archrice, BSPWM dotfiles, Openbox dotfiles, Hyprland dotfiles, Hyprland bootstrap, all pointing at `github.com/nishimi-ya/...`).
+- Linked entries use the same `.book__link` hanging-indent bibliography style as other lists; plain hardware entries use `.setup-entry` with matching typography. Mobile reduces the hanging indent and keeps entry targets tappable.
 
 ### Certifications `/certifications/`
 
 - Back button + `.page-head`: title `Certifications` with sans description “These are certificates I’ve collected so far, slowly and gradually learning more experiences across the year.”
-- Groups IBM, EDUCBA, Cisco with the shared red-tick sans marginal label; certificates sorted newest first as hanging-indent bibliography paragraphs with bold sans title, sans date/credential ID, and an inline underlined `Credential` link with Lucide `arrow-up-right` for the nine entries with URLs. No resume, education, or work history.
+- Groups IBM, EDUCBA, Cisco with the shared red-tick sans marginal label; certificates sorted newest first as hanging-indent bibliography paragraphs with bold sans title, sans date/credential ID, and an inline underlined `Credential` link with the Lucide `arrow-up-right` icon placed after the word for the nine entries with URLs. No resume, education, or work history.
 
 ### Blog `/blog/` and `/blog/[slug]/`
 
@@ -168,7 +174,7 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - **Identity:** Danke Hidayat everywhere in title, headings, footer, and metadata. Nishimiya appears only as the stated AO3 pen name and as the persona link-group label, per the owner's request. AO3 profile link is allowed; AO3 works and NSFW content are not listed.
 - **Home copy:** owner-provided first-person cadence, grammar-fixed only. Includes the corrected pairing “Sayo Hikawa x Hina Hikawa”.
 - **Reading copy:** index intro in the same voice; reading notes say reviews are to be added instead of showing source synopses as reviews. 35 entries public. Ratings, badges, and notes are not rendered.
-- **Project / certification / blog / 404 copy:** plain first-person sentences, minimal punctuation, no marketing or clinical tone. Project bodies, index descriptions, and Details bullets are general-audience prose; blog description is “My article and opinion about everything”.
+- **Project / certification / blog / setup / 404 copy:** plain first-person sentences, minimal punctuation, no marketing or clinical tone. Project bodies, index descriptions, and Details bullets are written in Danke's natural, outgoing voice, close to the home page's friendliness; blog description is “My article and opinion about everything”.
 - **Punctuation:** curly apostrophes in HTML; em dashes not used in visible copy; no exclamation marks.
 - **Outbound links:** seven links plus a Discord handle, split into `Danke Hidayat` (GitHub, Bluesky, Email) and `Nishimiya` (AniList, AO3, GitHub `nishimi-ya`, teal.fm, Discord).
 
@@ -178,7 +184,8 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `src/components/BaseHead.astro`: title, meta description, canonical, robots (`noindex, nofollow` when `PUBLIC_INDEXABLE=false` or `noindex` prop), white theme-color, Open Graph/Twitter, favicon `/favicon.svg`, sitemap link, RSS alternate link `/rss.xml`, single Instrument Serif roman preload.
 - `src/components/SiteFooter.astro`: single `© year Danke Hidayat` line.
 - `src/data/site-config.ts`: name, website, home-first-line description, `ao3Url`, two `linkGroups` with labels, hrefs/handles, icon names, and brand colours (seven outbound links plus the Discord handle; Nishimiya includes GitHub `nishimi-ya`).
-- `src/data/projects.ts`: per-project tech arrays and links, including Hatsuboshi Gakuen Tribute's live site and GitHub repository.
+- `src/data/projects.ts`: per-project tech arrays and links, including Hatsuboshi Gakuen Tribute's live site and GitHub repository. Website links consistently use the label `Website`; repository links use `Repository`; EcoOffice's spreadsheet uses `Data`.
+- `src/data/setup.ts`: desk hardware, tools, and dotfile repository data rendered by `src/pages/setup.astro`.
 - `src/data/certifications.ts`: 11 certificates with issuer, dates, optional credential ID and URL; helpers sort newest first.
 - `src/content.config.ts`: Zod schemas for `blog`, `projects`, and `shelf` collections. 35 shelf MDX, 8 project MD files, and `src/content/blog/_template.md` as a hidden draft template.
 - `src/lib/shelf.ts`: sorting by category order/title, labels, grouping.
@@ -186,10 +193,10 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `src/pages/blog/[slug].astro`: renders published MDX posts with metadata, description, tags, updated date, and newer/older links.
 - `src/pages/rss.xml.ts`: `@astrojs/rss` feed for published posts, generated with `context.site`.
 - `astro.config.mjs`: static output, `PUBLIC_SITE_URL` fallback, trailing slash always, compressed HTML, inline stylesheets auto, `markdown.shikiConfig.theme = 'github-light'`, integrations `mdx()`, `sitemap()`, `icon()`. No redirects.
-- `src/styles/site.css`: only stylesheet (~20.5 KB raw, ~4.4 KB gzip, 20,543 / 4,395 bytes at last build); no `font-style: italic` rules remain.
+- `src/styles/site.css`: only stylesheet (~20.8 KB raw, ~4.4 KB gzip, 20,808 / 4,425 bytes at last build); no `font-style: italic` rules remain.
 - `public/fonts/`: Instrument Serif roman WOFF2 (15 KB) + OFL license. `public/favicon.svg`: generated from the Lucide `book-open` glyph with accent stroke (`#900000`). It is no longer the `notebook-pen` note icon.
 - No images, media manifest, video, or script directories remain.
-- Build output: 49 pages plus `/rss.xml`, 56 files, ~468 KB total; zero JS files.
+- Build output: 50 pages plus `/rss.xml`, 57 files, ~484 KB total; zero JS files.
 - Deployment: `vercel.json` sets framework astro, trailing slashes, security headers (nosniff, referrer policy, permissions policy, X-Frame-Options DENY, CSP frame-ancestors none, HSTS), immutable cache for `/_astro/(.*)`, and `ignoreCommand`; no redirects.
 - CI: Quality (`pnpm install --frozen-lockfile`, lint, typecheck, build) and E2E (Chromium install + `pnpm test`).
 
@@ -197,11 +204,11 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 
 - `pnpm lint` — pass.
 - `pnpm typecheck` — pass (0 errors, 0 warnings, 0 hints).
-- `CI=true pnpm build` — pass, 49 pages plus `/rss.xml`; no content warnings with the draft template present.
-- `pnpm test` — 39 Playwright tests pass across desktop and mobile (320/390/768/1440), reduced-motion project, keyboard/a11y, footer AA contrast, smoke, roman/no-unicode-arrow checks, social-label typography, brand-coloured flat Other links, margin-label serif consistency, isolated hover accents, project/certification/blog checks, RSS feed check, page-description/back-button check, 404 checks.
+- `CI=true pnpm build` — pass, 50 pages plus `/rss.xml`; no content warnings with the draft template present.
+- `pnpm test` — 41 Playwright tests pass across desktop and mobile (320/390/768/1440), reduced-motion project, keyboard/a11y, footer AA contrast, smoke, roman/no-unicode-arrow checks, social-label typography, brand-coloured flat Other links, margin-label serif consistency, isolated hover accents, project link-label consistency, setup page and dotfiles check, credential arrow-order check, project/certification/blog checks, RSS feed check, page-description/back-button check, 404 checks.
 - Blog post route, index listing, prose styles, mobile layout, and RSS item output were verified against a temporary unpublished fixture during development, then the fixture was removed; the shipped blog is intentionally empty.
 - Home measured 900px scrollHeight at 1440×900, footer bottom exactly 900.
-- Screenshots inspected at 1440×900 and 390×844 for home (default and hover), projects index and detail, certifications, reading index and note, blog index and post template, and 404: book-title mastheads with sans page descriptions, outlined-arrow back buttons, annotated-bibliography hanging-indent paragraphs with sans titles/years/groups, Lucide arrows inside shared underlines, serif margin notes with Blog nested under Reading, brand-coloured flat social icons with no underlines/hover, no italics, and the home leaf plus footer still fitting 900px.
+- Screenshots inspected at 1440×900 and 390×844 for home (default and hover), projects index and detail, certifications, reading index and note, setup, blog index and post template, and 404: book-title mastheads with sans page descriptions, outlined-arrow back buttons, annotated-bibliography hanging-indent paragraphs with sans titles/years/groups, Lucide arrows trailing credential links, serif margin notes with Certifications/Setup under Projects and Blog under Reading, brand-coloured flat social icons with no underlines/hover, no italics, and the home leaf plus footer still fitting 900px.
 - Impeccable detector (`detect.mjs --json`) run; see build verdict.
 - Browser edge: `@view-transition` is progressive enhancement; unsupported browsers get instant navigation with no loss of content.
 

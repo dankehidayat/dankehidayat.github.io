@@ -2,11 +2,12 @@
 
 Personal site of Danke Hidayat. One white book leaf with a short note, reading list, projects, certifications, and a blog ready for its first post.
 
-- **Home** (`/`) — name, four short paragraphs, and margin annotations: Projects (+ Certifications), Reading (+ Blog), and Other links.
+- **Home** (`/`) — name, four short paragraphs, and margin annotations: Projects (+ Certifications + Setup), Reading (+ Blog), and Other links.
 - **Reading** (`/reading/`) — a grouped typographic list of all 35 yuri manga, light novels, anime, and other books kept in the collection.
 - **Reading notes** (`/reading/[slug]/`) — title, creator, category and status, a links margin, and a placeholder until Danke's own review is written.
 - **Projects** (`/projects/` and `/projects/[slug]/`) — eight project records grouped by year.
 - **Certifications** (`/certifications/`) — eleven certificates grouped by issuer (IBM, EDUCBA, Cisco).
+- **Setup** (`/setup/`) — desk hardware, daily tools, and links to the dotfiles and old Linux builds.
 - **Blog** (`/blog/` and `/blog/[slug]/`) — year-grouped post index, MDX article pages, and `/rss.xml`; currently empty.
 - **404** — a plain missing-page leaf.
 
@@ -45,7 +46,7 @@ pnpm test         # Playwright smoke, responsive, reduced-motion, a11y specs
 pnpm test:ui      # Playwright interactive UI
 ```
 
-The build emits 49 pages plus `/rss.xml` in roughly 468 KB total (56 files): one 20.5 KB stylesheet (~4.4 KB gzip), one font file, the favicon, and HTML. No JavaScript files are emitted.
+The build emits 50 pages plus `/rss.xml` in roughly 484 KB total (57 files): one 20.8 KB stylesheet (~4.4 KB gzip), one font file, the favicon, and HTML. No JavaScript files are emitted.
 
 ## Content
 
@@ -68,7 +69,7 @@ links:
 
 `src/lib/shelf.ts` sorts all 35 entries by category then title and groups them for `/reading/`. Reading detail pages show a placeholder review (`My review is still to be added.`) until a body is written in the MDX file; the original synopsis is not shown.
 
-Projects live in `src/content/projects/*.md` (8 files). Their descriptions, body notes, and Details bullets are written in plain first-person language for a general audience; technical tool names stay in the Built with list. Tech stacks and links are in `src/data/projects.ts`. Certifications are in `src/data/certifications.ts` and are grouped by issuer on `/certifications/`. Outbound links and their two groups (`Danke Hidayat` and `Nishimiya`) are in `src/data/site-config.ts`. Add or edit content, then run `pnpm typecheck && pnpm build`.
+Projects live in `src/content/projects/*.md` (8 files). Their descriptions, body notes, and Details bullets are written in Danke's natural, outgoing first-person voice for a general audience; technical tool names stay in the Built with list. Project links use consistent labels — `Website`, `Repository`, and `Data` — and live with tech stacks in `src/data/projects.ts`. Setup hardware, tools, and dotfile repositories live in `src/data/setup.ts` and render at `/setup/`. Certifications are in `src/data/certifications.ts` and are grouped by issuer on `/certifications/`. Outbound links and their two groups (`Danke Hidayat` and `Nishimiya`) are in `src/data/site-config.ts`. Add or edit content, then run `pnpm typecheck && pnpm build`.
 
 Blog posts live in `src/content/blog/*.mdx`, validated by `src/content.config.ts`:
 

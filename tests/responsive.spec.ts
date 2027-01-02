@@ -7,6 +7,7 @@ const routes = [
     '/projects/',
     '/projects/selene/',
     '/certifications/',
+    '/setup/',
     '/blog/',
     '/not-a-real-page/'
 ];

@@ -4,14 +4,14 @@ description: "My first dashboard for watching electricity readings from my senso
 publishDate: 'Nov 01 2025'
 isFeatured: true
 facts:
-    - 'It shows how electricity use changes over time, so patterns are easier to see.'
+    - 'It shows how electricity use changes over time, so patterns are easier to spot.'
     - 'New sensor readings are saved automatically every few minutes.'
     - 'It works on both desktop and mobile screens.'
-    - 'It is the prototype for Selene, the next version of the project.'
+    - 'It is the prototype that led to Selene, the next version of the project.'
 ---
 
-FlowPoint is my first attempt at building an energy monitoring dashboard. It is a simple webpage that collects readings from my sensors and shows them as charts I can check any time. Before this, I had only worked with small prototypes, so getting a whole dashboard online felt like a big step.
+FlowPoint was my first real try at building an energy monitoring dashboard. The idea was simple: collect readings from my sensors and show them as charts I can check whenever I want. Before this, I had only played around with small prototypes, so getting a whole dashboard online felt like a pretty big deal.
 
-I was a college student at the time, so renting a server was not really an option for me. I was lucky to find [iot.serangkota.go.id](http://iot.serangkota.go.id/), a free service for hobbyists and students. Without it, I probably would have stopped at a local project running only on my own computer.
+Back then I was still in college, so renting a server was not really in the budget. Luckily I found [iot.serangkota.go.id](http://iot.serangkota.go.id/), a free service for students and hobbyists. Without it, I probably would have given up and kept everything running on my own laptop.
 
-FlowPoint became the prototype for Selene, which is the bigger version I am still working on. The idea is the same: collect readings, show them clearly, and make it easy for anyone to understand what the sensors are picking up.
+FlowPoint ended up becoming the prototype for Selene, the bigger version I am still working on. The idea stayed the same: gather the readings, show them clearly, and make it easy for anyone to see what the sensors are up to.

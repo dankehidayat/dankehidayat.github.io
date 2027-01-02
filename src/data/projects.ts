@@ -14,7 +14,7 @@ export const projectMeta: Record<string, ProjectMeta> = {
         id: 'hatsuboshi-gakuen-tribute',
         tech: ['Astro', 'TypeScript', 'Lucide'],
         links: [
-            { label: 'Live site', href: 'https://hatsuboshi-gakuen-tribute.vercel.app/' },
+            { label: 'Website', href: 'https://hatsuboshi-gakuen-tribute.vercel.app/' },
             { label: 'Repository', href: 'https://github.com/dankehidayat/hatsuboshi-gakuen-tribute' }
         ]
     },
@@ -22,31 +22,31 @@ export const projectMeta: Record<string, ProjectMeta> = {
         id: 'selene',
         tech: ['React', 'TypeScript', 'Fastify', 'Bun', 'PostgreSQL', 'TimescaleDB', 'MQTT', 'EMQX', 'Docker', 'Caddy'],
         links: [
-            { label: 'Repository', href: 'https://github.com/dankehidayat/Selene' },
-            { label: 'Live dashboard', href: 'https://selene.dankehidayat.my.id/' }
+            { label: 'Website', href: 'https://selene.dankehidayat.my.id/' },
+            { label: 'Repository', href: 'https://github.com/dankehidayat/Selene' }
         ]
     },
     'flowpoint-next': {
         id: 'flowpoint-next',
         tech: ['Next.js', 'React', 'Prisma', 'Vercel Postgres', 'Tailwind CSS', 'Recharts'],
         links: [
-            { label: 'Repository', href: 'https://github.com/dankehidayat/FlowPoint-Next' },
-            { label: 'Live dashboard', href: 'https://flowpoint.dankehidayat.my.id/' }
+            { label: 'Website', href: 'https://flowpoint.dankehidayat.my.id/' },
+            { label: 'Repository', href: 'https://github.com/dankehidayat/FlowPoint-Next' }
         ]
     },
     flora: {
         id: 'flora',
         tech: ['ESP32', 'Arduino', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Blynk IoT', 'RTC DS3231'],
         links: [
-            { label: 'Repository', href: 'https://github.com/dankehidayat/Flora' },
-            { label: 'Live dashboard', href: 'https://flora.dankehidayat.my.id/' }
+            { label: 'Website', href: 'https://flora.dankehidayat.my.id/' },
+            { label: 'Repository', href: 'https://github.com/dankehidayat/Flora' }
         ]
     },
     neon: {
         id: 'neon',
         tech: ['Next.js', 'TypeScript'],
         links: [
-            { label: 'Live site', href: 'https://search.dankehidayat.my.id/' },
+            { label: 'Website', href: 'https://search.dankehidayat.my.id/' },
             { label: 'Repository', href: 'https://github.com/dankehidayat/neon' }
         ]
     },
@@ -55,7 +55,7 @@ export const projectMeta: Record<string, ProjectMeta> = {
         tech: ['ESP32', 'Arduino', 'DHT11', 'PZEM-004T', 'MQTT', 'TimescaleDB', 'Google Sheets'],
         links: [
             { label: 'Repository', href: 'https://github.com/dankehidayat/Eco-Office' },
-            { label: 'Logged data', href: 'https://ipb.link/energy-temperature-monitoring-data' }
+            { label: 'Data', href: 'https://ipb.link/energy-temperature-monitoring-data' }
         ]
     },
     'ecobin-sorter': {

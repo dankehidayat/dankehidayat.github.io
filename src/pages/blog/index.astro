@@ -5,7 +5,7 @@ import { formatPostDate, getBlogPosts, groupPostsByYear, readingMinutes } from '
 
 const posts = await getBlogPosts();
 const groups = groupPostsByYear(posts);
-const endPunctuation = /[.!?。！？)）]$/;
+const endPunctuation = /[.!?。！？]$/;
 const needsPeriod = (text: string) => !endPunctuation.test(text);
 ---
 

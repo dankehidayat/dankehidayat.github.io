@@ -13,7 +13,7 @@ const groups = years.map((year) => ({
     year,
     entries: projects.filter((project) => project.data.publishDate.getFullYear() === year)
 }));
-const endPunctuation = /[.!?。！？)）]$/;
+const endPunctuation = /[.!?。！？]$/;
 const needsPeriod = (text: string) => !endPunctuation.test(text);
 ---
 

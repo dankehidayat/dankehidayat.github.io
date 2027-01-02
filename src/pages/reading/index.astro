@@ -5,7 +5,7 @@ import { getShelf, groupShelf } from '../../lib/shelf';
 
 const entries = await getShelf();
 const groups = groupShelf(entries);
-const endPunctuation = /[.!?。！？)）]$/;
+const endPunctuation = /[.!?。！？]$/;
 const needsPeriod = (text: string) => !endPunctuation.test(text);
 ---
 

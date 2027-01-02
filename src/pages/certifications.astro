@@ -19,7 +19,7 @@ const groups = [...grouped.entries()]
         items: [...items].sort((a, b) => (a.issuedSort < b.issuedSort ? 1 : a.issuedSort > b.issuedSort ? -1 : 0))
     }))
     .sort((a, b) => issuerOrder.indexOf(a.issuer) - issuerOrder.indexOf(b.issuer));
-const endPunctuation = /[.!?。！？)）]$/;
+const endPunctuation = /[.!?。！？]$/;
 const needsPeriod = (text: string) => !endPunctuation.test(text);
 ---
 
@@ -71,12 +71,12 @@ const needsPeriod = (text: string) => !endPunctuation.test(text);
                                                 rel="noopener noreferrer"
                                             >
                                                 <span class="cert__link-inner">
+                                                    <span>Credential</span>
                                                     <Icon
                                                         name="lucide:arrow-up-right"
                                                         class="cert__icon"
                                                         aria-hidden="true"
                                                     />
-                                                    <span>Credential</span>
                                                 </span>
                                                 <span class="sr-only"> (opens in a new tab)</span>
                                             </a>

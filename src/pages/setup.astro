@@ -1,0 +1,99 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { setupHardware, setupRepos, setupTools } from '../data/setup';
+
+const endPunctuation = /[.!?。！？]$/;
+const needsPeriod = (text: string) => !endPunctuation.test(text);
+---
+
+<BaseLayout
+    title="Setup · Danke Hidayat"
+    description="The machine I work on, the things around it, the programs I keep open, and the old Linux dotfiles I still keep around."
+>
+    <article class="reading-page setup-page">
+        <header class="inner-head">
+            <a class="back-link" href="/">
+                <span class="back-link__icon" aria-hidden="true">
+                    <Icon name="lucide:arrow-left" class="inline-icon" />
+                </span>
+                <span class="back-link__label">Danke Hidayat</span>
+            </a>
+        </header>
+
+        <header class="page-head">
+            <span class="page-head__rule" aria-hidden="true"></span>
+            <h1 class="page-head__title">Setup</h1>
+            <p class="page-head__desc">
+                The machine I work on, the things around it, the programs I keep open, and the old Linux dotfiles I
+                still keep around.
+            </p>
+        </header>
+
+        <div class="catalogue">
+            <section class="catalogue__group" aria-labelledby="setup-desk">
+                <h2 class="catalogue__kind" id="setup-desk">Desk</h2>
+                <ul class="catalogue__items" role="list">
+                    {
+                        setupHardware.map((item) => (
+                            <li>
+                                <p class="setup-entry">
+                                    <span class="setup-entry__title">{item.name}{needsPeriod(item.name) && '.'}</span>{' '}
+                                    {item.note}
+                                </p>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </section>
+
+            <section class="catalogue__group" aria-labelledby="setup-tools">
+                <h2 class="catalogue__kind" id="setup-tools">Tools</h2>
+                <ul class="catalogue__items" role="list">
+                    {
+                        setupTools.map((item) => (
+                            <li>
+                                <a
+                                    class="book__link"
+                                    href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <span class="book__title">{item.name}{needsPeriod(item.name) && '.'}</span>{' '}
+                                    <span class="book__sub">
+                                        <span class="book__desc">{item.note}</span>
+                                        <span class="sr-only"> (opens in a new tab)</span>
+                                    </span>
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </section>
+
+            <section class="catalogue__group" aria-labelledby="setup-dotfiles">
+                <h2 class="catalogue__kind" id="setup-dotfiles">Dotfiles</h2>
+                <ul class="catalogue__items" role="list">
+                    {
+                        setupRepos.map((item) => (
+                            <li>
+                                <a
+                                    class="book__link"
+                                    href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <span class="book__title">{item.name}{needsPeriod(item.name) && '.'}</span>{' '}
+                                    <span class="book__sub">
+                                        <span class="book__desc">{item.note}</span>
+                                        <span class="sr-only"> (opens in a new tab)</span>
+                                    </span>
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </section>
+        </div>
+    </article>
+</BaseLayout>

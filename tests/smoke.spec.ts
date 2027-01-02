@@ -8,6 +8,7 @@ const publicRoutes = [
     '/projects/',
     '/projects/selene/',
     '/certifications/',
+    '/setup/',
     '/blog/',
     '/not-a-real-page/'
 ];
@@ -71,12 +72,13 @@ test('home links to margin notes and split Other links', async ({ page }) => {
     await expect(readingNote.locator('a[href="/reading/"]')).toBeVisible();
     await expect(readingNote.locator('a[href="/blog/"]')).toBeVisible();
     await expect(page.locator('.margin-note--blog')).toHaveCount(0);
-    await expect(page.locator('.margin-note--projects a').first()).toHaveAttribute('href', '/projects/');
-    await expect(page.locator('.margin-note--projects a').last()).toHaveAttribute('href', '/certifications/');
+    await expect(page.locator('.margin-note--projects a[href="/projects/"]')).toBeVisible();
+    await expect(page.locator('.margin-note--projects a[href="/certifications/"]')).toBeVisible();
+    await expect(page.locator('.margin-note--projects a[href="/setup/"]')).toBeVisible();
     await expect(page.locator('a[href="https://archiveofourown.org/users/nishimiya"]')).not.toHaveCount(0);
 
     // Margin navigations use proper arrow icons rather than unicode arrows or extra leading icons.
-    await expect(page.locator('svg.margin-note__arrow')).toHaveCount(4);
+    await expect(page.locator('svg.margin-note__arrow')).toHaveCount(5);
     await expect(page.locator('.margin-note--projects .margin-note__icon')).toHaveCount(0);
     await expect(readingNote.locator('.margin-note__icon')).toHaveCount(0);
 
@@ -236,7 +238,7 @@ test('projects index and detail keep the project records', async ({ page }) => {
     );
     await expect(page.locator('.projects-page .book__desc')).toHaveCount(8);
     await expect(page.locator('.projects-page')).toContainText(
-        'A dashboard that shows temperature, humidity, and electricity use as it changes.'
+        'A dashboard that keeps an eye on temperature, humidity, and electricity use as it changes.'
     );
     await expect(page.locator('.projects-page')).toContainText('Hatsuboshi Gakuen Tribute');
     await expect(page.locator('.projects-page')).not.toContainText('React · TypeScript · Fastify');
@@ -245,8 +247,11 @@ test('projects index and detail keep the project records', async ({ page }) => {
     await page.goto('/projects/selene/');
     await expect(page).toHaveTitle('Selene · Projects · Danke Hidayat');
     await expect(page.locator('h1')).toHaveText('Selene');
-    await expect(page.locator('.note-body')).toContainText('Selene is the next version');
+    await expect(page.locator('.note-body')).toContainText('Selene is the next chapter');
     await expect(page.locator('.note-body')).not.toContainText('MQTT');
+    await expect(page.locator('.note-margin__links')).toContainText('Website');
+    await expect(page.locator('.note-margin__links')).toContainText('Repository');
+    await expect(page.locator('.note-margin__links')).not.toContainText('Live dashboard');
     await expect(page.locator('.margin-list')).toContainText('economical, normal, or wasteful');
     await expect(page.locator('.margin-list')).not.toContainText('Mamdani');
     await expect(page.locator('.margin-heading')).toContainText(['Details', 'Built with', 'Links']);
@@ -256,7 +261,8 @@ test('projects index and detail keep the project records', async ({ page }) => {
     await page.goto('/projects/hatsuboshi-gakuen-tribute/');
     await expect(page).toHaveTitle('Hatsuboshi Gakuen Tribute · Projects · Danke Hidayat');
     await expect(page.locator('h1')).toHaveText('Hatsuboshi Gakuen Tribute');
-    await expect(page.locator('.note-body')).toContainText('fan-made site');
+    await expect(page.locator('.note-body')).toContainText('fan-made tribute');
+    await expect(page.locator('.note-margin__links')).toContainText('Website');
     await expect(
         page.locator('a[href="https://hatsuboshi-gakuen-tribute.vercel.app/"]')
     ).toBeVisible();
@@ -268,6 +274,45 @@ test('projects index and detail keep the project records', async ({ page }) => {
     await expect(page).toHaveTitle('Startpage search · Projects · Danke Hidayat');
     await expect(page.locator('h1')).toHaveText('Startpage search');
     await expect(page.locator('a[href="https://search.dankehidayat.my.id/"]')).toBeVisible();
+});
+
+test('project detail links use consistent Website naming', async ({ page }) => {
+    const slugs = [
+        'hatsuboshi-gakuen-tribute',
+        'selene',
+        'flowpoint-next',
+        'flora',
+        'neon',
+        'eco-office',
+        'ecobin-sorter',
+        'hydrolevi'
+    ];
+    for (const slug of slugs) {
+        await page.goto(`/projects/${slug}/`);
+        const labels = await page.locator('.note-margin__links a').evaluateAll((links) =>
+            links.map((link) => (link.textContent ?? '').replace('(opens in a new tab)', '').trim())
+        );
+        for (const label of labels) {
+            expect(['Website', 'Repository', 'Data']).toContain(label);
+        }
+        expect(labels.join(' ')).not.toMatch(/live|link site/i);
+    }
+});
+
+test('setup page lists desk, tools, and dotfiles', async ({ page }) => {
+    await page.goto('/setup/');
+    await expect(page).toHaveTitle('Setup · Danke Hidayat');
+    await expect(page.locator('h1')).toHaveText('Setup');
+    await expect(page.locator('.setup-page')).toContainText('The machine I work on');
+    await expect(page.locator('.setup-page')).toContainText('Weikav Alice Record');
+    await expect(page.locator('.setup-page')).toContainText('Neovim');
+    await expect(page.locator('.setup-entry')).toHaveCount(11);
+    await expect(page.locator('.setup-page .book__link')).toHaveCount(10);
+    await expect(page.locator('a[href="https://github.com/nishimi-ya/Archrice"]')).toBeVisible();
+    await expect(page.locator('a[href="https://github.com/nishimi-ya/dotfiles"]')).toBeVisible();
+    await expect(page.locator('a[href="https://github.com/nishimi-ya/dotfiles/tree/openbox"]')).toBeVisible();
+    await expect(page.locator('a[href="https://github.com/nishimi-ya/hyprland-dotfiles"]')).toBeVisible();
+    await expect(page.locator('a[href="https://github.com/nishimi-ya/hyprland-bootstrap"]')).toBeVisible();
 });
 
 test('certifications are grouped by issuer', async ({ page }) => {
@@ -284,6 +329,11 @@ test('certifications are grouped by issuer', async ({ page }) => {
     await expect(page.locator('.cert-page')).toContainText('Cisco Certified Network Associate Cyber Ops (CCNA)');
     const credentialLinks = await page.locator('.cert__link').count();
     expect(credentialLinks).toBe(9);
+    const arrowIsLast = await page
+        .locator('.cert__link-inner')
+        .first()
+        .evaluate((element) => element.lastElementChild?.tagName.toLowerCase());
+    expect(arrowIsLast).toBe('svg');
 });
 
 test('blog is present and starts empty with the new description', async ({ page }) => {

@@ -19,12 +19,13 @@ A small personal site for Danke Hidayat. It opens with a plain first-person note
 
 ## Routes
 
-- `/` — name, four short paragraphs, margin annotations for Projects (+ Certifications), Reading (+ Blog), and Other links (grouped Danke Hidayat / Nishimiya).
+- `/` — name, four short paragraphs, margin annotations for Projects (+ Certifications + Setup), Reading (+ Blog), and Other links (grouped Danke Hidayat / Nishimiya).
 - `/reading/` — grouped typographic list of all 35 source entries.
 - `/reading/[slug]/` — title, optional English title, creator, category/status line, review placeholder (or MDX body when written), links margin, previous/next.
 - `/projects/` — eight projects grouped by year with short plain descriptions; no Certifications link on this page.
 - `/projects/[slug]/` — plain-language project note, plain Details bullets, Built with tools, and links.
-- `/certifications/` — eleven certificates grouped by issuer (IBM, EDUCBA, Cisco).
+- `/certifications/` — eleven certificates grouped by issuer (IBM, EDUCBA, Cisco); credential links place the arrow icon after the word.
+- `/setup/` — desk hardware, daily tools, and the public dotfile / old Linux repositories.
 - `/blog/` — page description “My article and opinion about everything”; posts grouped by year, currently empty.
 - `/blog/[slug]/` — post title, date, reading time, description, tags, MDX body, updated date, and newer/older links.
 - `/rss.xml` — RSS feed of published posts, linked from every page head.
@@ -36,7 +37,8 @@ No work-experience timeline, résumé, project screenshots, `/work/`, colophon, 
 
 - **Home copy** is Danke's text, lightly grammar-fixed: his greeting, background, reading taste, AO3 pen name and profile link, favorite pairings (Saijou Claudine x Tendou Maya, Raika Suga x Miku Mahashi, Sayo Hikawa x Hina Hikawa), fandoms (Revue Starlight, BanG Dream!, Gakuen Idolmaster), "Lots of random stuff will be added gradually", and a plain links sentence.
 - **Reading:** 35 MDX entries in `src/content/shelf/`, all public. Descriptions in frontmatter are source synopses and are not published; every reading page currently shows `My review is still to be added.` No ratings, badges, covers, or status counters are displayed.
-- **Projects:** eight records (`hatsuboshi-gakuen-tribute`, `selene`, `flowpoint-next`, `flora`, `neon`, `eco-office`, `ecobin-sorter`, `hydrolevi`), with tech stacks and outbound links. The Hatsuboshi Gakuen Tribute record links its live fan site and GitHub repository. Index descriptions, body notes, and right-margin Details bullets are written in plain first-person language for a general audience, keeping only the tool names under Built with.
+- **Projects:** eight records (`hatsuboshi-gakuen-tribute`, `selene`, `flowpoint-next`, `flora`, `neon`, `eco-office`, `ecobin-sorter`, `hydrolevi`), with tech stacks and outbound links. Every live site/dashboard link is labelled `Website`; repository links are `Repository` and the EcoOffice spreadsheet is `Data`. Index descriptions, body notes, and right-margin Details bullets are written in Danke's natural, outgoing first-person voice for a general audience, keeping only the tool names under Built with; Hatsuboshi Gakuen Tribute is written as an enthusiastic fan project rather than a dry summary.
+- **Setup:** desk hardware (MacBook Pro, Weikav Alice Record keyboard, switches, mice, earphones, watch, charger), daily tools (Brave, VS Code, Neovim, opencode, iTerm2), and dotfile repos (Archrice, BSPWM dotfiles, Openbox branch, Hyprland dotfiles, Hyprland bootstrap).
 - **Certifications:** eleven entries from `src/data/certifications.ts`, grouped IBM / EDUCBA / Cisco, newest first; nine have credential links. Intro: “These are certificates I’ve collected so far, slowly and gradually learning more experiences across the year.” Work experience is intentionally excluded.
 - **Blog:** starts empty; `/blog/` shows the description “My article and opinion about everything” and no posts. `src/content/blog/_template.md` is a hidden draft; drafts stay hidden unless `PUBLIC_PREVIEW_DRAFTS=true`. Published posts are sorted newest first, grouped by year, show date, reading time, description, tags, updated date, and newer/older links, and are included in `/rss.xml`.
 - **Other links:** `Danke Hidayat` — GitHub, Bluesky, Email; `Nishimiya` — AniList, AO3 profile, GitHub (`nishimi-ya`), teal.fm, Discord handle `nishimiya2438`. AO3 works and NSFW material are not listed. Each social icon uses its own brand colour; links have no underline and no hover change.
@@ -72,12 +74,12 @@ First person, neutral and plain, in Danke's own cadence: short declaratives brai
 
 ## Technical contract
 
-- Static Astro build; `trailingSlash: always`; one stylesheet in `src/styles/site.css` (~20.5 KB raw, ~4.4 KB gzip).
-- Zero runtime JS; 49 pages plus `/rss.xml`; `dist/` roughly 468 KB across 56 files; static build includes blog index, empty post collection, and draft template.
+- Static Astro build; `trailingSlash: always`; one stylesheet in `src/styles/site.css` (~20.8 KB raw, ~4.4 KB gzip).
+- Zero runtime JS; 50 pages plus `/rss.xml`; `dist/` roughly 484 KB across 57 files; static build includes blog index, empty post collection, and draft template.
 - Motion is CSS-only: `leaf-in` entrance stagger, underline/arrow transitions, back-arrow nudge, vertical-rule accent and 4px annotation nudge on hover/focus, 160ms `@view-transition` fade where supported, all removed under `prefers-reduced-motion: reduce`.
 - Home fits inside 1440x900 (footer bottom at 900); centered on taller desktops; annotations fold below `860px`; no horizontal overflow from 320px up; 44px minimum touch targets on mobile.
 - Semantics: one `h1` per page, skip link, visible focus outline, `lang="en"`, labelled landmarks, accessible link names, external links tagged in screen-reader text.
-- Verification: `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` (39 Playwright tests: smoke, responsive, reduced-motion, keyboard/a11y), Impeccable detector, desktop/mobile screenshots.
+- Verification: `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` (41 Playwright tests: smoke, responsive, reduced-motion, keyboard/a11y), Impeccable detector, desktop/mobile screenshots.
 
 ## Out of scope
 

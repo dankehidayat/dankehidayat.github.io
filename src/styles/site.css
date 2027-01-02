@@ -567,6 +567,22 @@ a:focus-visible {
     color: #555;
 }
 
+.setup-entry {
+    margin: 0;
+    padding: 0.4rem 0 0.4rem 1.65rem;
+    text-indent: -1.65rem;
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    line-height: 1.72;
+    color: #555;
+}
+
+.setup-entry__title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink-strong);
+}
+
 /* --------------------------------------------------------------------------
    Reading note page
    -------------------------------------------------------------------------- */
@@ -1062,6 +1078,11 @@ a:focus-visible {
         padding: 0.45rem 0 0.45rem 1.25rem;
         text-indent: -1.25rem;
     }
+
+    .setup-entry {
+        padding: 0.4rem 0 0.4rem 1.25rem;
+        text-indent: -1.25rem;
+    }
 }
 
 @media (max-width: 380px) {
@@ -1401,7 +1422,7 @@ a:focus-visible {
     display: inline-block;
     width: 0.85rem;
     height: 0.85rem;
-    margin-right: 0.2rem;
+    margin-left: 0.2rem;
     vertical-align: -0.12em;
 }
 
@@ -1454,7 +1475,7 @@ a:focus-visible {
     }
 
     .cert__icon {
-        margin-right: 0;
+        margin-left: 0;
     }
 }
 

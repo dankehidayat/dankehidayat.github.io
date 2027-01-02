@@ -1,17 +1,17 @@
 ---
 title: 'Flora'
-description: "A small plant monitor that checks temperature, humidity, air pressure, and soil moisture."
+description: "A little plant monitor that keeps track of temperature, humidity, air pressure, and soil moisture."
 publishDate: 'Nov 01 2025'
 isFeatured: true
 facts:
-    - 'It tracks temperature, humidity, air pressure, and moisture at three spots in the soil.'
-    - 'The dashboard shows the readings as simple numbers and gauges, with a clock on the page and a small screen on the device.'
-    - 'It refreshes every few seconds, so the page stays close to current.'
-    - 'The project is on hold, but the prototype still works.'
+    - 'It reads temperature, humidity, air pressure, and moisture at three different spots in the soil.'
+    - 'The dashboard shows everything as simple numbers and gauges, plus a clock and a small screen on the device.'
+    - 'It updates every few seconds, so the page stays close to what is happening right now.'
+    - 'The project is on hold for now, but the prototype still works.'
 ---
 
-Flora was a prototype for a possible project in East Luwuh, where pepper farming was part of the plan. I made it to see if a small set of sensors could keep track of growing conditions. The project it was meant for has not moved forward yet, so Flora is on hold for now.
+Flora started as a prototype for a possible project in East Luwuh, where the plan was all about pepper farming. I wanted to see if a small bunch of sensors could keep an eye on growing conditions. The bigger project has not moved forward yet, so Flora is resting on hold for now.
 
-It is a simple build. Three cheap soil moisture sensors check how wet the soil is, and a small sensor measures temperature, humidity, and air pressure. From the pressure reading, the dashboard can also estimate altitude. It is not perfectly accurate, but it is close enough to be useful.
+It is a pretty simple build. Three cheap soil moisture sensors check how wet the ground is, and a small sensor handles temperature, humidity, and air pressure. From the pressure reading, the dashboard can even estimate altitude. It is not super accurate, but it is close enough to be handy.
 
-Right now the electronics and sensors are not active. I still plan to give the dashboard a fresh look and a better layout, mostly for fun. It is a small project, but I like it.
+The electronics and sensors are not active right now. I still want to give the dashboard a fresh look and a cleaner layout someday, mostly just for fun. It is a small project, but I am fond of it.
