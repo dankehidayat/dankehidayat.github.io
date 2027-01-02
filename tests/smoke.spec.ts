@@ -75,6 +75,7 @@ test('home links to margin notes and split Other links', async ({ page }) => {
     await expect(page.locator('.margin-note--projects a[href="/projects/"]')).toBeVisible();
     await expect(page.locator('.margin-note--projects a[href="/certifications/"]')).toBeVisible();
     await expect(page.locator('.margin-note--projects a[href="/setup/"]')).toBeVisible();
+    await expect(page.locator('.margin-note--projects a[href="/setup/"]')).toContainText('My desk setup');
     await expect(page.locator('a[href="https://archiveofourown.org/users/nishimiya"]')).not.toHaveCount(0);
 
     // Margin navigations use proper arrow icons rather than unicode arrows or extra leading icons.
@@ -194,11 +195,34 @@ test('copy stays roman and arrows are icon-library glyphs', async ({ page }) => 
     }
 });
 
-test('no images, video, or embeds on any public page', async ({ page }) => {
+test('media stays local and only setup and reading covers use images', async ({ page }) => {
+    const imageRoutes = new Set(['/setup/', readingDetail]);
     for (const path of publicRoutes) {
         await page.goto(path);
-        await expect(page.locator('img, video, audio, iframe, object, embed')).toHaveCount(0);
+        await expect(page.locator('video, audio, iframe, object, embed')).toHaveCount(0);
         await expect(page.locator('a[href*="youtube"], a[href*="youtu.be"], a[href*="vimeo"], a[href*="unsplash"]')).toHaveCount(0);
+
+        const images = page.locator('img');
+        if (!imageRoutes.has(path)) {
+            await expect(images).toHaveCount(0);
+            continue;
+        }
+        const count = await images.count();
+        expect(count).toBeGreaterThan(0);
+        const issues = await images.evaluateAll((nodes) =>
+            nodes
+                .filter((img) => {
+                    const src = img.getAttribute('src') ?? '';
+                    return (
+                        !src.startsWith('/_astro/') ||
+                        !img.getAttribute('alt') ||
+                        !img.getAttribute('width') ||
+                        !img.getAttribute('height')
+                    );
+                })
+                .map((img) => img.outerHTML)
+        );
+        expect(issues).toEqual([]);
     }
 });
 
@@ -226,6 +250,14 @@ test('reading detail shows the review placeholder instead of the synopsis', asyn
     await expect(page.locator('a.back-link[href="/reading/"]')).toBeVisible();
     await expect(page.locator('.note-head__meta')).toContainText(/Manga|Light novels|Anime|Fiction|Letters & non-fiction|Romance/);
     await expect(page.locator('.note-head__meta')).toContainText(/Reading|Finished/);
+    await expect(page.locator('.note-cover img')).toBeVisible();
+    await expect(page.locator('.note-cover img')).toHaveAttribute('alt', 'Cover of Yagate Kimi ni Naru');
+    await expect(page.locator('.note-cover picture source[type="image/avif"]')).toHaveCount(1);
+    await expect(page.locator('.note-cover picture source[type="image/webp"]')).toHaveCount(1);
+    await expect(page.locator('.note-cover__credit')).toContainText('AniList');
+
+    await page.goto('/reading/');
+    await expect(page.locator('img')).toHaveCount(0);
 });
 
 test('projects index and detail keep the project records', async ({ page }) => {
@@ -299,20 +331,66 @@ test('project detail links use consistent Website naming', async ({ page }) => {
     }
 });
 
-test('setup page lists desk, tools, and dotfiles', async ({ page }) => {
+test('my desk setup tells the keyboard story and tracks dotfile releases', async ({ page }) => {
     await page.goto('/setup/');
-    await expect(page).toHaveTitle('Setup · Danke Hidayat');
-    await expect(page.locator('h1')).toHaveText('Setup');
-    await expect(page.locator('.setup-page')).toContainText('The machine I work on');
-    await expect(page.locator('.setup-page')).toContainText('Weikav Alice Record');
-    await expect(page.locator('.setup-page')).toContainText('Neovim');
-    await expect(page.locator('.setup-entry')).toHaveCount(11);
-    await expect(page.locator('.setup-page .book__link')).toHaveCount(10);
+    await expect(page).toHaveTitle('My desk setup · Danke Hidayat');
+    await expect(page.locator('h1')).toHaveText('My desk setup');
+
+    const bodyText = await page.locator('.setup-page').innerText();
+    expect(bodyText).toContain('No showroom here.');
+    expect(bodyText).toContain('I love lubing switches and modding my keyboards');
+    expect(bodyText).toContain('the aching back pain I get... trying out different switches... is rewarding');
+    expect(bodyText).not.toContain('—');
+    for (const removed of ['Logitech M170', 'CCA C10', 'Ugreen', 'G-SHOCK', 'Tecware']) {
+        expect(bodyText).not.toContain(removed);
+    }
+    for (const kept of [
+        'MacBook Pro (M1 Pro)',
+        'Fantech Sakura VX7',
+        'Fantech Sakura mousepad',
+        'Moondrop Space Travel 2',
+        'CIY Tester 68',
+        'CIY Novice 100',
+        'Weikav Alice Record',
+        'Akko Sakura Pink'
+    ]) {
+        expect(bodyText).toContain(kept);
+    }
+
+    await expect(page.locator('.keyboard-item')).toHaveCount(3);
+    await expect(page.locator('.setup-entry')).toHaveCount(10);
+    await expect(page.locator('.setup-release')).toHaveCount(4);
+    await expect(page.locator('.setup-release__version')).toHaveText([
+        'Version 1.0',
+        'Version 2.0',
+        'Version 3.0',
+        'Version 4.0'
+    ]);
+    await expect(page.locator('.setup-release__year')).toHaveText(['2019', '2022', '2023', '2024']);
+    await expect(page.locator('.setup-release__name')).toHaveText([
+        /Archrice/,
+        /BSPWM dotfiles/,
+        /Openbox dotfiles/,
+        /Hyprland dotfiles/
+    ]);
+    await expect(page.locator('.setup-release').nth(0)).toContainText('Older BSPWM dotfiles.');
+    await expect(page.locator('.setup-release').nth(1)).toContainText('Improved BSPWM setup.');
+    await expect(page.locator('.setup-release').nth(2)).not.toContainText('Hyprland bootstrap');
+    await expect(page.locator('.setup-releases a[href*="hyprland-bootstrap"]')).toHaveCount(0);
+
     await expect(page.locator('a[href="https://github.com/nishimi-ya/Archrice"]')).toBeVisible();
     await expect(page.locator('a[href="https://github.com/nishimi-ya/dotfiles"]')).toBeVisible();
     await expect(page.locator('a[href="https://github.com/nishimi-ya/dotfiles/tree/openbox"]')).toBeVisible();
     await expect(page.locator('a[href="https://github.com/nishimi-ya/hyprland-dotfiles"]')).toBeVisible();
     await expect(page.locator('a[href="https://github.com/nishimi-ya/hyprland-bootstrap"]')).toBeVisible();
+    await expect(page.locator('.setup-page')).toContainText('A small helper from 2024');
+
+    await expect(page.locator('.setup-shot')).toHaveCount(7);
+    await expect(page.locator('.setup-tool-plate')).toHaveCount(2);
+    await expect(page.locator('.setup-page img')).toHaveCount(9);
+    await expect(page.locator('.setup-page picture source[type="image/avif"]').first()).toHaveCount(1);
+    await expect(page.locator('.setup-page picture source[type="image/webp"]').first()).toHaveCount(1);
+    await expect(page.locator('.setup-page figcaption')).toHaveCount(0);
 });
 
 test('certifications are grouped by issuer', async ({ page }) => {

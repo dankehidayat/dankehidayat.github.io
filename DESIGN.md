@@ -3,13 +3,13 @@
 **World:** Margin Notes
 **Direction seed:** `7aaade9e`
 **Mode:** Experience / Read
-**Stack:** Astro 5 static, zero client JavaScript, Instrument Serif webfont, icon-library icons, no images
+**Stack:** Astro 5 static, zero client JavaScript, Instrument Serif webfont, icon-library icons, local Astro `<Picture>` image plates for setup and reading covers
 
 ## 1. Thesis
 
 This is a personal site typeset like one annotated book leaf. A white sheet, a serif name, plain sans-serif notes, and navigation kept in the right margin as if someone had penciled a reading pointer beside the sentences. Icons come from real icon libraries instead of hand-drawn paths. Nothing moves toward the reader except a thin red line when a margin note is called upon.
 
-The site replaced earlier portfolio, imagery-led, and wine-paper directions. There are no project screenshots, no photos, no video, no cards, no colored fields, no monogram, and no work-experience page. Danke Hidayat's own note, reading list, projects, certifications, a blog ready for posts, and split outbound links remain.
+The site replaced earlier portfolio, imagery-led, and wine-paper directions. There are no project screenshots, no stock photography, no video, no cards, no colored fields, no monogram, and no work-experience page. Danke Hidayat's own note, reading list with covers, projects, certifications, My desk setup page, a blog ready for posts, and split outbound links remain.
 
 ## 2. Visual tokens
 
@@ -72,7 +72,7 @@ No gradients, shadows, tinted panels, dark mode, or secondary accents. The red a
 A single white sheet (`<article class="leaf">`):
 
 1. **Book head:** `<h1>Danke Hidayat</h1>` in Instrument Serif, followed by a short red rule and a faint full-width hairline. No subtitle, role, eyebrow, portrait, or logo.
-2. **Row 1 — greeting:** “Hello, welcome to my tiny corner on the internet. I’m a software developer with a clinical research background and the occasional DevOps on the side.” Margin: **Projects** link (serif regular label plus Lucide `arrow-right`, no leading icon, no description) with **Certifications** and **Setup** sublinks stacked underneath.
+2. **Row 1 — greeting:** “Hello, welcome to my tiny corner on the internet. I’m a software developer with a clinical research background and the occasional DevOps on the side.” Margin: **Projects** link (serif regular label plus Lucide `arrow-right`, no leading icon, no description) with **Certifications** and **My desk setup** sublinks stacked underneath.
 3. **Row 2 — personal note:** yuri manga/novels/anime, AO3 writing under the pen name “Nishimiya” (AO3 inline link), favorite pairings (Saijou Claudine x Tendou Maya, Raika Suga x Miku Mahashi, Sayo Hikawa x Hina Hikawa), and multi-fandom line (Revue Starlight, BanG Dream!, Gakuen Idolmaster). Margin: **Reading** link with a **Blog** sublink snapped underneath. Neither has a description on the home page.
 4. **Row 3 — additions and links:** “Lots of random stuff will be added gradually on my website.” and “And here are my links if you want to find me somewhere else.” Margin `<nav aria-label="Other links">`: static label **Other links**, then two groups. These are the only items with social icons:
    - `Danke Hidayat` — GitHub, Bluesky, Email.
@@ -101,7 +101,7 @@ List pages use an **annotated-bibliography** layout. Groups are spaced as airy b
 ### Reading note `/reading/[slug]/`
 
 - Back button: arrow panel + “Reading”.
-- Head: Instrument Serif roman title, optional roman English title, creator, single meta line `Category · Reading|Finished` (ratings and badges not published).
+- Head: Instrument Serif roman title, optional roman English title, creator, single meta line `Category · Reading|Finished` (ratings and badges not published). On desktop `.note-head--with-cover` adds an 11rem portrait cover plate to the right; on mobile it drops below the meta line at 8.5rem wide. Covers are local AVIF/WebP `<Picture>` files from `src/assets/covers/`, matched by slug in `src/lib/covers.ts` (honouring the `ura-sekai-picnic-ln` override), with alt text “Cover of …” and a small “Cover via AniList” credit. The reading index itself shows no images.
 - Body: either the MDX body under `.prose`, or the roman placeholder “My review is still to be added.” Original synopsis/description and note fields are not displayed.
 - Links margin: `Links` as an aria-label only; user-provided link labels (e.g. `Details`, `Official site`) appear as underlined links, roman.
 - Pager: hairline then previous/next title links, each with a Lucide `arrow-left` / `arrow-right` icon and a shared underline under icon and title.
@@ -114,11 +114,16 @@ List pages use an **annotated-bibliography** layout. Groups are spaced as airy b
 - All project index descriptions, body paragraphs, and Details bullets are written in Danke's natural, outgoing first-person voice so a general reader can follow them; heavy technical terms live only in the `Built with` tool list. Hatsuboshi is voiced as an enthusiastic fan project.
 - No screenshots, cards, counters, or work-experience timeline.
 
-### Setup `/setup/`
+### My desk setup `/setup/`
 
-- Back button + `.page-head` with title `Setup` and sans description: “The machine I work on, the things around it, the programs I keep open, and the old Linux dotfiles I still keep around.”
-- Three bibliography groups with sans red-tick labels: **Desk** (11 plain `.setup-entry` paragraphs for MacBook Pro, Weikav Alice Record, spare switches, mice, mousepad, earphones, watch, charger), **Tools** (5 linked entries: Brave, VS Code, Neovim, opencode, iTerm2), and **Dotfiles** (5 linked entries: Archrice, BSPWM dotfiles, Openbox dotfiles, Hyprland dotfiles, Hyprland bootstrap, all pointing at `github.com/nishimi-ya/...`).
-- Linked entries use the same `.book__link` hanging-indent bibliography style as other lists; plain hardware entries use `.setup-entry` with matching typography. Mobile reduces the hanging indent and keeps entry targets tappable.
+- Back button + `.page-head` with title `My desk setup` and sans description: “This is where I sit to code, write, and read. No showroom here. Just a MacBook, a mouse, earphones, and a few keyboards I keep taking apart.”
+- Its own typographic layout distinct from the bibliography pages. `.setup-section` uses a `9.5rem minmax(0, 1fr)` grid with serif `.setup-heading` and red tick in the left rail. Body entries stay sans.
+- **Keyboards:** story-led sans lead using the owner's verbatim wording (lubing switches, modding, aching back pain, chasing a sound profile), then three sans hanging-indent board entries: CIY Tester 68, CIY Novice 100, Weikav Alice Record with MMD Holy Panda switches and stock stabilizers. A small uppercase “Spare switches” label lists Akko Matcha, Akko Lavender Purple, Aflion Holy Panda, WS Morandi, C3 Equalz Banana Split, and Akko Sakura Pink.
+- **Desk:** four entries only: MacBook Pro (M1 Pro), Fantech Sakura VX7, Fantech Sakura mousepad, Moondrop Space Travel 2. Removed: Logitech M170, CCA C10, Ugreen charger, Casio watch, Tecware mouse.
+- **Tools:** Brave, VS Code, Neovim, opencode, iTerm2, and Hyprland bootstrap (moved out of Dotfiles, noted as a 2024 helper). Two Neovim theme plates (Rosé Pine Dawn and Main) sit below in a two-column grid with no caption.
+- **Dotfiles release ledger:** Version 1.0 / 2019 / Archrice / Older BSPWM dotfiles; Version 2.0 / 2022 / BSPWM dotfiles / Improved BSPWM setup; Version 3.0 / 2023 / Openbox dotfiles; Version 4.0 / 2024 / Hyprland dotfiles. Each row is a hairline-divided grid with small uppercase version and year in a 6.2rem rail and a serif linked repo name plus optional sans note. No pills or badges.
+- **Old desktops:** asymmetric 12-column gallery of seven Linux desktop screenshots (archrice, openbox sddm, 2020, openbox desktop, 2021, 2022, pastel street) with varied spans and offsets, no captions, descriptive alt text only. Mobile collapses to a single column.
+- Setup copy contains no em dashes. The home margin label is `My desk setup`; URL remains `/setup/`.
 
 ### Certifications `/certifications/`
 
@@ -174,7 +179,7 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - **Identity:** Danke Hidayat everywhere in title, headings, footer, and metadata. Nishimiya appears only as the stated AO3 pen name and as the persona link-group label, per the owner's request. AO3 profile link is allowed; AO3 works and NSFW content are not listed.
 - **Home copy:** owner-provided first-person cadence, grammar-fixed only. Includes the corrected pairing “Sayo Hikawa x Hina Hikawa”.
 - **Reading copy:** index intro in the same voice; reading notes say reviews are to be added instead of showing source synopses as reviews. 35 entries public. Ratings, badges, and notes are not rendered.
-- **Project / certification / blog / setup / 404 copy:** plain first-person sentences, minimal punctuation, no marketing or clinical tone. Project bodies, index descriptions, and Details bullets are written in Danke's natural, outgoing voice, close to the home page's friendliness; blog description is “My article and opinion about everything”.
+- **Project / certification / blog / setup / 404 copy:** plain first-person sentences, minimal punctuation, no marketing or clinical tone. Project bodies, index descriptions, and Details bullets are written in Danke's natural, outgoing voice, close to the home page's friendliness; Hatsuboshi is voiced as an enthusiastic fan project. The setup page uses storytelling with the owner's persona voice and no em dashes; the keyboard paragraph is kept verbatim. Blog description is “My article and opinion about everything”.
 - **Punctuation:** curly apostrophes in HTML; em dashes not used in visible copy; no exclamation marks.
 - **Outbound links:** seven links plus a Discord handle, split into `Danke Hidayat` (GitHub, Bluesky, Email) and `Nishimiya` (AniList, AO3, GitHub `nishimi-ya`, teal.fm, Discord).
 
@@ -185,7 +190,8 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `src/components/SiteFooter.astro`: single `© year Danke Hidayat` line.
 - `src/data/site-config.ts`: name, website, home-first-line description, `ao3Url`, two `linkGroups` with labels, hrefs/handles, icon names, and brand colours (seven outbound links plus the Discord handle; Nishimiya includes GitHub `nishimi-ya`).
 - `src/data/projects.ts`: per-project tech arrays and links, including Hatsuboshi Gakuen Tribute's live site and GitHub repository. Website links consistently use the label `Website`; repository links use `Repository`; EcoOffice's spreadsheet uses `Data`.
-- `src/data/setup.ts`: desk hardware, tools, and dotfile repository data rendered by `src/pages/setup.astro`.
+- `src/data/setup.ts`: desk hardware, keyboards, spare switches, tools, and four versioned dotfile releases rendered by `src/pages/setup.astro`.
+- `src/assets/setup/`: ten restored local screenshots (seven Old desktops plates plus two Neovim theme plates and one unused macOS screenshot). `src/assets/covers/`: 35 local JPG covers mapped by `src/lib/covers.ts`. Both use Astro `<Picture>` with Sharp and AVIF/WebP ladders.
 - `src/data/certifications.ts`: 11 certificates with issuer, dates, optional credential ID and URL; helpers sort newest first.
 - `src/content.config.ts`: Zod schemas for `blog`, `projects`, and `shelf` collections. 35 shelf MDX, 8 project MD files, and `src/content/blog/_template.md` as a hidden draft template.
 - `src/lib/shelf.ts`: sorting by category order/title, labels, grouping.
@@ -193,10 +199,10 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `src/pages/blog/[slug].astro`: renders published MDX posts with metadata, description, tags, updated date, and newer/older links.
 - `src/pages/rss.xml.ts`: `@astrojs/rss` feed for published posts, generated with `context.site`.
 - `astro.config.mjs`: static output, `PUBLIC_SITE_URL` fallback, trailing slash always, compressed HTML, inline stylesheets auto, `markdown.shikiConfig.theme = 'github-light'`, integrations `mdx()`, `sitemap()`, `icon()`. No redirects.
-- `src/styles/site.css`: only stylesheet (~20.8 KB raw, ~4.4 KB gzip, 20,808 / 4,425 bytes at last build); no `font-style: italic` rules remain.
+- `src/styles/site.css`: only stylesheet (~25.8 KB raw, ~5.2 KB gzip, 25,839 / 5,221 bytes at last build); no `font-style: italic` rules remain.
 - `public/fonts/`: Instrument Serif roman WOFF2 (15 KB) + OFL license. `public/favicon.svg`: generated from the Lucide `book-open` glyph with accent stroke (`#900000`). It is no longer the `notebook-pen` note icon.
-- No images, media manifest, video, or script directories remain.
-- Build output: 50 pages plus `/rss.xml`, 57 files, ~484 KB total; zero JS files.
+- No video, media manifest, or script directories remain. Images are local only: 35 reading covers and 9 rendered setup plates.
+- Build output: 50 pages plus `/rss.xml`, 306 files, ~8.5 MB total including 250 image files in `_astro`; zero JS files.
 - Deployment: `vercel.json` sets framework astro, trailing slashes, security headers (nosniff, referrer policy, permissions policy, X-Frame-Options DENY, CSP frame-ancestors none, HSTS), immutable cache for `/_astro/(.*)`, and `ignoreCommand`; no redirects.
 - CI: Quality (`pnpm install --frozen-lockfile`, lint, typecheck, build) and E2E (Chromium install + `pnpm test`).
 
@@ -205,10 +211,10 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `pnpm lint` — pass.
 - `pnpm typecheck` — pass (0 errors, 0 warnings, 0 hints).
 - `CI=true pnpm build` — pass, 50 pages plus `/rss.xml`; no content warnings with the draft template present.
-- `pnpm test` — 41 Playwright tests pass across desktop and mobile (320/390/768/1440), reduced-motion project, keyboard/a11y, footer AA contrast, smoke, roman/no-unicode-arrow checks, social-label typography, brand-coloured flat Other links, margin-label serif consistency, isolated hover accents, project link-label consistency, setup page and dotfiles check, credential arrow-order check, project/certification/blog checks, RSS feed check, page-description/back-button check, 404 checks.
+- `pnpm test` — 41 Playwright tests pass across desktop and mobile (320/390/768/1440), reduced-motion project, keyboard/a11y, footer AA contrast, smoke, roman/no-unicode-arrow checks, social-label typography, brand-coloured flat Other links, margin-label serif consistency, isolated hover accents, project link-label consistency, setup page copy/keyboards/release ledger/uncaptioned gallery check, reading cover check, media local-only check, credential arrow-order check, project/certification/blog checks, RSS feed check, page-description/back-button check, 404 checks.
 - Blog post route, index listing, prose styles, mobile layout, and RSS item output were verified against a temporary unpublished fixture during development, then the fixture was removed; the shipped blog is intentionally empty.
 - Home measured 900px scrollHeight at 1440×900, footer bottom exactly 900.
-- Screenshots inspected at 1440×900 and 390×844 for home (default and hover), projects index and detail, certifications, reading index and note, setup, blog index and post template, and 404: book-title mastheads with sans page descriptions, outlined-arrow back buttons, annotated-bibliography hanging-indent paragraphs with sans titles/years/groups, Lucide arrows trailing credential links, serif margin notes with Certifications/Setup under Projects and Blog under Reading, brand-coloured flat social icons with no underlines/hover, no italics, and the home leaf plus footer still fitting 900px.
+- Screenshots inspected at 1440×900 and 390×844 for home (default and hover), projects index and detail, certifications, reading index and cover note, My desk setup (keyboards, release ledger, gallery), blog index and post template, and 404: book-title mastheads with sans page descriptions, outlined-arrow back buttons, annotated-bibliography hanging-indent paragraphs with sans titles/years/groups, Lucide arrows trailing credential links, serif margin notes with Certifications and My desk setup under Projects and Blog under Reading, brand-coloured flat social icons with no underlines/hover, no italics, and the home leaf plus footer still fitting 900px.
 - Impeccable detector (`detect.mjs --json`) run; see build verdict.
 - Browser edge: `@view-transition` is progressive enhancement; unsupported browsers get instant navigation with no loss of content.
 

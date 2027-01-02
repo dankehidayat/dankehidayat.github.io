@@ -26,7 +26,8 @@
     "@iconify-json/lucide": "^1.2.171",
     "@iconify-json/simple-icons": "^1.2.108",
     "astro": "^5.15.9",
-    "astro-icon": "^1.2.0"
+    "astro-icon": "^1.2.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

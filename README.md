@@ -2,16 +2,16 @@
 
 Personal site of Danke Hidayat. One white book leaf with a short note, reading list, projects, certifications, and a blog ready for its first post.
 
-- **Home** (`/`) — name, four short paragraphs, and margin annotations: Projects (+ Certifications + Setup), Reading (+ Blog), and Other links.
+- **Home** (`/`) — name, four short paragraphs, and margin annotations: Projects (+ Certifications + My desk setup), Reading (+ Blog), and Other links.
 - **Reading** (`/reading/`) — a grouped typographic list of all 35 yuri manga, light novels, anime, and other books kept in the collection.
-- **Reading notes** (`/reading/[slug]/`) — title, creator, category and status, a links margin, and a placeholder until Danke's own review is written.
+- **Reading notes** (`/reading/[slug]/`) — title, creator, category and status, a cover plate from AniList, a links margin, and a placeholder until Danke's own review is written.
 - **Projects** (`/projects/` and `/projects/[slug]/`) — eight project records grouped by year.
 - **Certifications** (`/certifications/`) — eleven certificates grouped by issuer (IBM, EDUCBA, Cisco).
-- **Setup** (`/setup/`) — desk hardware, daily tools, and links to the dotfiles and old Linux builds.
+- **My desk setup** (`/setup/`) — keyboard notes, desk hardware, daily tools, release-version dotfiles, and old Linux desktop screenshots.
 - **Blog** (`/blog/` and `/blog/[slug]/`) — year-grouped post index, MDX article pages, and `/rss.xml`; currently empty.
 - **404** — a plain missing-page leaf.
 
-No work experience, résumé, project screenshots, images, video, analytics, cookies, or client-side JavaScript ship.
+No work experience, résumé, project screenshots, stock photography, video, analytics, cookies, or client-side JavaScript ship. Local images are limited to the setup archive/editor plates and reading covers, optimized through Astro and Sharp.
 
 ## Design
 
@@ -21,6 +21,8 @@ The reading column is `minmax(0, 36rem)` with a `14rem` margin column beside it.
 
 Inner pages share a book-title masthead: a short red tick, a large serif title, and the page description set as a sans deck beneath it, closed by one hairline. The back button is a serif label beside a small outlined arrow panel that fills red and nudges the arrow left on hover or focus. Projects, Reading, Certifications, and Blog use an annotated-bibliography layout: a sans marginal group label with its own red tick, then hanging-indent paragraphs where a bold sans title runs inline into its sans description or metadata. No rows, columns, borders, or cards. The Projects page uses short plain descriptions, not tech stacks, and does not link to Certifications.
 
+**My desk setup** has its own typography-led layout: serif section headings in a left rail, a sans keyboard story with board names, a release-version ledger for dotfiles, two Neovim theme plates, and an asymmetric Old desktops grid of seven Linux screenshots without captions. Reading detail pages add a local cover plate beside the title, credited to AniList.
+
 Motion is CSS only: a short entrance stagger, underline, arrow, and icon transitions, a soft vertical-rule accent, and a 160ms cross-document fade where `@view-transition` is supported. Under `prefers-reduced-motion: reduce`, animation, transitions, nudges, and transforms are removed; all content is visible immediately without JavaScript.
 
 The full system is documented in [DESIGN.md](DESIGN.md).
@@ -28,6 +30,7 @@ The full system is documented in [DESIGN.md](DESIGN.md).
 ## Stack
 
 - Astro 5 static output, TypeScript strict, MDX content collections for reading entries, projects, and blog posts, `@astrojs/sitemap`, `@astrojs/rss`.
+- Astro `<Picture>` with Sharp for AVIF/WebP responsive image ladders on setup plates and reading covers.
 - `astro-icon` with `@iconify-json/simple-icons` and `@iconify-json/lucide`; icons are inlined at build time.
 - Shiki code highlighting in the `github-light` theme for blog code blocks.
 - Self-hosted Instrument Serif (roman WOFF2, OFL).
@@ -46,7 +49,7 @@ pnpm test         # Playwright smoke, responsive, reduced-motion, a11y specs
 pnpm test:ui      # Playwright interactive UI
 ```
 
-The build emits 50 pages plus `/rss.xml` in roughly 484 KB total (57 files): one 20.8 KB stylesheet (~4.4 KB gzip), one font file, the favicon, and HTML. No JavaScript files are emitted.
+The build emits 50 pages plus `/rss.xml` in roughly 8.5 MB total (~306 files): one 25.8 KB stylesheet (~5.2 KB gzip), optimized AVIF/WebP image ladders for 35 reading covers and 9 setup plates, one font file, the favicon, and HTML. No JavaScript files are emitted.
 
 ## Content
 
@@ -69,7 +72,11 @@ links:
 
 `src/lib/shelf.ts` sorts all 35 entries by category then title and groups them for `/reading/`. Reading detail pages show a placeholder review (`My review is still to be added.`) until a body is written in the MDX file; the original synopsis is not shown.
 
-Projects live in `src/content/projects/*.md` (8 files). Their descriptions, body notes, and Details bullets are written in Danke's natural, outgoing first-person voice for a general audience; technical tool names stay in the Built with list. Project links use consistent labels — `Website`, `Repository`, and `Data` — and live with tech stacks in `src/data/projects.ts`. Setup hardware, tools, and dotfile repositories live in `src/data/setup.ts` and render at `/setup/`. Certifications are in `src/data/certifications.ts` and are grouped by issuer on `/certifications/`. Outbound links and their two groups (`Danke Hidayat` and `Nishimiya`) are in `src/data/site-config.ts`. Add or edit content, then run `pnpm typecheck && pnpm build`.
+Projects live in `src/content/projects/*.md` (8 files). Their descriptions, body notes, and Details bullets are written in Danke's natural, outgoing first-person voice for a general audience; technical tool names stay in the Built with list. Project links use consistent labels: `Website`, `Repository`, and `Data`; these live with tech stacks in `src/data/projects.ts`. Certifications are in `src/data/certifications.ts` and are grouped by issuer on `/certifications/`; credential links place the arrow icon after the word. Outbound links and their two groups (`Danke Hidayat` and `Nishimiya`) are in `src/data/site-config.ts`. Add or edit content, then run `pnpm typecheck && pnpm build`.
+
+`src/data/setup.ts` holds the desk hardware, keyboards, spare switches, tools (including the 2024 Hyprland bootstrap helper), and four versioned dotfile releases (1.0 Archrice 2019, 2.0 BSPWM dotfiles 2022, 3.0 Openbox dotfiles 2023, 4.0 Hyprland dotfiles 2024). Local setup images live in `src/assets/setup/` and render through Astro `<Picture>` with AVIF/WebP sources; the Old desktops grid intentionally has no captions, with descriptive alt text instead.
+
+Reading covers live in `src/assets/covers/` (35 local JPGs restored from the previous site) and are mapped by `src/lib/covers.ts`, honouring the `cover` override for `ura-sekai-picnic-ln`. Covers appear only on reading detail pages and carry a small “Cover via AniList” credit.
 
 Blog posts live in `src/content/blog/*.mdx`, validated by `src/content.config.ts`:
 
@@ -111,4 +118,4 @@ Promotion PRs use merge commits (`devel` → `staging` → `main`). CI (`.github
 
 ## Credits
 
-Text and code by Danke Hidayat. Type uses self-hosted Instrument Serif roman (SIL Open Font License) with system Georgia/Iowan/Times and Lucida Grande/Verdana fallbacks, without italics. Icons come from Simple Icons and Lucide via `astro-icon`: social links in Other links and arrow icons for navigation. The favicon is a Lucide `book-open` glyph. No third-party artwork, photography, media, trackers, or cookies are used.
+Text and code by Danke Hidayat. Type uses self-hosted Instrument Serif roman (SIL Open Font License) with system Georgia/Iowan/Times and Lucida Grande/Verdana fallbacks, without italics. Icons come from Simple Icons and Lucide via `astro-icon`: social links in Other links and arrow icons for navigation. The favicon is a Lucide `book-open` glyph. Setup archive images are Danke's old desktop and editor screenshots; reading covers are local copies fetched from AniList and belong to their publishers and creators. No decorative stock photography, video, trackers, or cookies are used.

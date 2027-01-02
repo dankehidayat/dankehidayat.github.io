@@ -4,24 +4,26 @@ export type SetupItem = {
     href?: string;
 };
 
-export const setupHardware: SetupItem[] = [
+export const setupDesk: SetupItem[] = [
     { name: 'MacBook Pro (M1 Pro)', note: 'My main machine, running macOS.' },
-    {
-        name: 'Weikav Alice Record',
-        note: 'My keyboard, with MMD Holy Panda switches and stock stabilizers.'
-    },
-    {
-        name: 'Spare switches',
-        note: 'A small stash of Akko Matcha, Akko Lavender Purple, Aflion Holy Panda, WS Morandi, C3 Equalz Banana Split, and Akko Sakura Pink.'
-    },
-    { name: 'Fantech Sakura VX7', note: 'Mouse.' },
-    { name: 'Logitech M170', note: 'Mouse.' },
-    { name: 'Tecware Torque Plus', note: 'Mouse.' },
-    { name: 'Fantech Sakura mousepad', note: 'Mousepad.' },
-    { name: 'Moondrop Space Travel 2', note: 'Daily earphones.' },
-    { name: 'CCA C10', note: 'Wired earphones, desk only.' },
-    { name: 'Casio G-Shock GA-100-1A4', note: 'Watch.' },
-    { name: 'Ugreen 36 W Dual PD', note: 'Charger with two USB-C PD ports.' }
+    { name: 'Fantech Sakura VX7', note: 'The mouse currently on my desk.' },
+    { name: 'Fantech Sakura mousepad', note: 'The mousepad under it.' },
+    { name: 'Moondrop Space Travel 2', note: 'My daily earphones.' }
+];
+
+export const setupKeyboards: { name: string; note?: string }[] = [
+    { name: 'CIY Tester 68' },
+    { name: 'CIY Novice 100' },
+    { name: 'Weikav Alice Record', note: 'MMD Holy Panda switches, stock stabilizers.' }
+];
+
+export const setupSwitches: string[] = [
+    'Akko Matcha',
+    'Akko Lavender Purple',
+    'Aflion Holy Panda',
+    'WS Morandi',
+    'C3 Equalz Banana Split',
+    'Akko Sakura Pink'
 ];
 
 export const setupTools: SetupItem[] = [
@@ -33,33 +35,39 @@ export const setupTools: SetupItem[] = [
         note: 'My terminal editor, set up with Rosé Pine and Flutter tools.'
     },
     { name: 'opencode', href: 'https://opencode.ai', note: 'An AI coding agent that lives in the terminal.' },
-    { name: 'iTerm2', href: 'https://iterm2.com', note: 'My terminal.' }
-];
-
-export const setupRepos: SetupItem[] = [
-    {
-        name: 'Archrice',
-        href: 'https://github.com/nishimi-ya/Archrice',
-        note: 'My 2019 Arch Linux setup.'
-    },
-    {
-        name: 'BSPWM dotfiles',
-        href: 'https://github.com/nishimi-ya/dotfiles',
-        note: 'The bspwm dotfiles I keep around.'
-    },
-    {
-        name: 'Openbox dotfiles',
-        href: 'https://github.com/nishimi-ya/dotfiles/tree/openbox',
-        note: 'An older Openbox branch of the same dotfiles.'
-    },
-    {
-        name: 'Hyprland dotfiles',
-        href: 'https://github.com/nishimi-ya/hyprland-dotfiles',
-        note: 'Dotfiles for my Hyprland setup.'
-    },
+    { name: 'iTerm2', href: 'https://iterm2.com', note: 'My terminal.' },
     {
         name: 'Hyprland bootstrap',
         href: 'https://github.com/nishimi-ya/hyprland-bootstrap',
-        note: 'A small helper for starting a fresh Hyprland setup.'
+        note: 'A small helper from 2024 for starting a fresh Hyprland setup.'
+    }
+];
+
+export const setupReleases: { version: string; year: string; name: string; note?: string; href: string }[] = [
+    {
+        version: 'Version 1.0',
+        year: '2019',
+        name: 'Archrice',
+        note: 'Older BSPWM dotfiles.',
+        href: 'https://github.com/nishimi-ya/Archrice'
+    },
+    {
+        version: 'Version 2.0',
+        year: '2022',
+        name: 'BSPWM dotfiles',
+        note: 'Improved BSPWM setup.',
+        href: 'https://github.com/nishimi-ya/dotfiles'
+    },
+    {
+        version: 'Version 3.0',
+        year: '2023',
+        name: 'Openbox dotfiles',
+        href: 'https://github.com/nishimi-ya/dotfiles/tree/openbox'
+    },
+    {
+        version: 'Version 4.0',
+        year: '2024',
+        name: 'Hyprland dotfiles',
+        href: 'https://github.com/nishimi-ya/hyprland-dotfiles'
     }
 ];

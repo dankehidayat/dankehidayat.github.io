@@ -1,7 +1,9 @@
 ---
 import { render } from 'astro:content';
+import { Picture } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { coverFor } from '../../lib/covers';
 import { getShelf, categoryLabels, type ShelfEntry } from '../../lib/shelf';
 
 export async function getStaticPaths() {
@@ -27,6 +29,7 @@ const data = entry.data;
 const hasBody = Boolean(entry.body?.trim());
 const { Content } = hasBody ? await render(entry) : { Content: null };
 const metaLine = [categoryLabels[data.category], data.status === 'reading' ? 'Reading' : 'Finished'];
+const cover = coverFor(entry.id, data.cover);
 ---
 
 <BaseLayout
@@ -43,11 +46,30 @@ const metaLine = [categoryLabels[data.category], data.status === 'reading' ? 'Re
             </a>
         </header>
 
-        <header class="note-head">
-            <h1 class="note-head__title">{data.title}</h1>
-            {data.english && <p class="note-head__eng">{data.english}</p>}
-            <p class="note-head__byline">{data.creator}</p>
-            <p class="note-head__meta">{metaLine.join(' · ')}</p>
+        <header class:list={['note-head', { 'note-head--with-cover': cover }]}>
+            <div class="note-head__text">
+                <h1 class="note-head__title">{data.title}</h1>
+                {data.english && <p class="note-head__eng">{data.english}</p>}
+                <p class="note-head__byline">{data.creator}</p>
+                <p class="note-head__meta">{metaLine.join(' · ')}</p>
+            </div>
+            {
+                cover && (
+                    <figure class="note-cover">
+                        <Picture
+                            src={cover}
+                            formats={['avif', 'webp']}
+                            fallbackFormat="webp"
+                            widths={[180, 360]}
+                            sizes="(min-width: 861px) 11rem, 42vw"
+                            alt={`Cover of ${data.title}`}
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <figcaption class="note-cover__credit">Cover via AniList</figcaption>
+                    </figure>
+                )
+            }
         </header>
 
         <div class="note-grid">
