@@ -8,6 +8,7 @@ const routes = [
     '/reading/planning/',
     '/reading/paused/',
     '/reading/dropped/',
+    '/watching/',
     '/reading/yagate-kimi-ni-naru/',
     '/projects/',
     '/projects/selene/',

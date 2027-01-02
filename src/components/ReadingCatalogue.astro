@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import {
     catalogueMeta,
     catalogueSections,
+    formatLabelFor,
     getCatalogue,
     getStatusCatalogue,
     getStatusCounts,
@@ -79,6 +80,10 @@ const pageDescription = statusDescriptions[status];
             </ul>
         </nav>
 
+        <p class="shelf-crossref">
+            Anime is tracked separately under <a href="/watching/">Watching</a>.
+        </p>
+
         {needsProgressOrder && <p class="shelf-order">{progressOrderNote}</p>}
 
         {
@@ -90,7 +95,10 @@ const pageDescription = statusDescriptions[status];
                     <ul class="shelf-notes__list" role="list">
                         {notes.map((entry) => (
                             <li>
-                                <a class="shelf-note" href={`/reading/${entry.detailSlug}/`}>{`${entry.title}${needsPeriod(entry.title) ? '.' : ''}`}</a>
+                                <a class="shelf-note" href={`/reading/${entry.detailSlug}/`}>
+                                    <span>{`${entry.title}${needsPeriod(entry.title) ? '.' : ''}`}</span>
+                                    <span class="shelf-note__meta">{formatLabelFor(entry)}</span>
+                                </a>
                             </li>
                         ))}
                     </ul>

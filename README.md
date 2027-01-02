@@ -2,9 +2,10 @@
 
 Personal site of Danke Hidayat. One white book leaf with a short note, reading list, projects, certifications, and a blog ready for its first post.
 
-- **Home** (`/`) — name, four short paragraphs, and margin annotations: Projects (+ Certifications + My desk setup), Reading (+ Blog), and Other links.
-- **Reading** (`/reading/`) — status-first catalogue of 958 tracked books and manga, with typographic routes for Reading, Rereading, Completed, Planning, Paused, and Dropped. Each status opens with a compact Notes shelf for curated entries, then format groups with chapter-range or A–Z jump rails and compact ledger rows.
-- **Reading notes** (`/reading/[slug]/`) — 35 curated entries with title, creator, effective status/score/progress, a cover plate from AniList, a links margin, and a placeholder until Danke's own review is written.
+- **Home** (`/`) — name, four short paragraphs, and margin annotations: Projects (+ Certifications + My desk setup), Reading (+ Watching + Blog), and Other links.
+- **Reading** (`/reading/`) — status-first catalogue of 944 books (manga, light novels, fiction, and non-fiction), with typographic routes for Reading, Rereading, Completed, Planning, Paused, and Dropped. Each status opens with a compact Notes shelf for curated entries, then format groups with chapter-range or A–Z jump rails and compact ledger rows.
+- **Watching** (`/watching/`) — the anime shelf, kept separate from books: 14 watched anime with status-aware labels and links to their notes. Cross-reference lines link Reading and Watching.
+- **Reading notes** (`/reading/[slug]/`) — 35 curated book and anime entries with title, creator, medium-aware status/score/progress, a cover plate from AniList, a links margin, and a placeholder until Danke's own review is written. Anime notes keep their `/reading/[slug]/` URLs and return to Watching.
 - **Projects** (`/projects/` and `/projects/[slug]/`) — eight project records grouped by year.
 - **Certifications** (`/certifications/`) — eleven certificates grouped by issuer (IBM, EDUCBA, Cisco).
 - **My desk setup** (`/setup/`) — keyboard notes, desk hardware, daily tools, release-version dotfiles, and old Linux desktop screenshots.
@@ -21,7 +22,7 @@ The reading column is `minmax(0, 36rem)` with a `14rem` margin column beside it.
 
 Inner pages share a book-title masthead: a short red tick, a large serif title, and the page description set as a sans deck beneath it, closed by one hairline. The back button is a serif label beside a small outlined arrow panel that fills red and nudges the arrow left on hover or focus. Projects, Certifications, and Blog use an annotated-bibliography layout: a sans marginal group label with its own red tick, then hanging-indent paragraphs where a bold sans title runs inline into its sans description or metadata. No rows, columns, borders, or cards. The Projects page uses short plain descriptions, not tech stacks, and does not link to Certifications.
 
-**Reading** uses its own status-first shelf ledger: a typographic status line with counts, a compact Notes shelf for the 35 curated entries, and a collapsed `How to read the numbers` legend. Format groups use red-tick labels and compact sans rows; long groups get a pure-HTML jump rail (chapter ranges on Reading/Rereading, letters elsewhere). Titles sit on the left and quiet tabular metadata (`8.5/10 · 17/45 ch. · 1/5 vol.`) on the right. Curated note titles are red links in the ledger and in the Notes shelf; catalogue-only rows stay plain. No covers, cards, bars, stars, or badges appear on the index. Reading notes keep their status context through the back link, page title, adjacent-note pager, visible Links heading, and a bottom return-to-shelf line. Below `860px`, metadata and shelves wrap cleanly, the status line wraps across two lines, and links keep 44px targets.
+**Reading** uses its own status-first shelf ledger: a typographic status line with book counts, a compact Notes shelf for curated book entries (with a quiet format suffix), and a collapsed `How to read the numbers` legend. Format groups use red-tick labels and compact sans rows; long groups get a pure-HTML jump rail (chapter ranges on Reading/Rereading, letters elsewhere). Titles sit on the left and quiet tabular metadata (`8.5/10 · 17/45 ch. · 1/5 vol.`) on the right. Curated note titles are red links in the ledger; Notes shelf links are ink with accent underlines and a muted `Manga`, `Light novel`, `Fiction`, or `Non-fiction` suffix. Catalogue-only rows stay plain. No covers, cards, bars, stars, or badges appear on the index. Reading notes keep their medium and status context through the back link, page title, adjacent-note pager, visible Links heading, and a bottom return-to-shelf line. **Watching** reuses the shelf typography for anime only: a `Watched 14` group of linked anime titles, no duplicate Notes shelf, and no covers. Below `860px`, metadata and shelves wrap cleanly, the status line wraps across two lines, and links keep 44px targets.
 
 **My desk setup** has its own typography-led layout: serif section headings in a left rail, a sans keyboard story with board names, a release-version ledger for dotfiles, two Neovim theme plates, and an asymmetric Old desktops grid of seven Linux screenshots without captions. Reading detail pages add a local cover plate beside the title, credited to AniList.
 
@@ -51,13 +52,15 @@ pnpm test         # Playwright smoke, responsive, reduced-motion, a11y specs
 pnpm test:ui      # Playwright interactive UI
 ```
 
-The build emits 55 pages plus `/rss.xml` in roughly 8.7 MB total (311 files): one 31.6 KB stylesheet (~6.0 KB gzip), optimized AVIF/WebP image ladders for 35 reading covers and 9 setup plates, one font file, the favicon, and HTML. No JavaScript files are emitted.
+The build emits 56 pages plus `/rss.xml` in roughly 8.7 MB total (312 files): one 32.0 KB stylesheet (~6.0 KB gzip), optimized AVIF/WebP image ladders for 35 reading covers and 9 setup plates, one font file, the favicon, and HTML. No JavaScript files are emitted.
 
 ## Content
 
-Reading has two layers. `src/data/reading-catalogue.ts` is the typed AniList catalogue: 941 imported rows (886 manga from the AniList export plus 55 light novels) with title, status, format, score, chapters, and volumes. `src/lib/shelf.ts` merges them with the 35 curated `src/content/shelf/*.mdx` entries by normalized title and format (plus aliases for the three renamed titles), keeping each curated title, creator, description, links, cover, and detail page while taking status, score, and progress from AniList. The merged catalogue is 958 rows: Reading 411, Rereading 7, Completed 301, Planning 224, Paused 9, Dropped 6. Unmatched curated entries (anime, fiction, non-fiction, and the extra *Ura Sekai Picnic* light novel) map `reading` to Reading and `done` to Completed.
+Reading has two media tracks: books under `/reading/` and anime under `/watching/`. `src/data/reading-catalogue.ts` is the typed AniList catalogue: 941 imported book rows (886 manga from the AniList export plus 55 light novels) with title, status, format, score, chapters, and volumes. `src/lib/shelf.ts` merges them with the curated books in `src/content/shelf/*.mdx` using strict-first title and format matching plus aliases for the three renamed titles, keeping each curated title, creator, description, links, cover, and detail page while taking status, score, and progress from AniList. The merged books are 944 rows: Reading 411, Rereading 7, Completed 287, Planning 224, Paused 9, Dropped 6. The 14 curated anime entries stay out of the book counts and render on `/watching/` under `Watched 14`.
 
-Single chapter and volume numbers are counts read, not totals; a slash is `read/total` (for example Amayo no Tsuki is Reading, `10/10`, `53 ch.`). Bare zero volumes and zero/blank scores are hidden; file-level duplicates from AniList are preserved. Reading and Rereading sort by chapters read descending, then volumes read, then title; Completed, Planning, Paused, and Dropped are alphabetical within each format. Status routes are `/reading/` (Reading), `/reading/rereading/`, `/reading/completed/`, `/reading/planning/`, `/reading/paused/`, and `/reading/dropped/`. `catalogueSections` creates chapter-bucket or A–Z sections and `getStatusNotes` keeps note pagers within the same status order.
+Book formats are `manga`, `light-novel`, `fiction`, and `non-fiction`; anime is a separate `medium` (`book` or `anime`), not a book format. Anime uses the same canonical status keys with medium-aware labels (`Watched`, `Watching`, `Rewatching`, `Planning`, `Paused`, `Dropped`), and its detail pages keep their existing `/reading/[slug]/` URLs while linking back to `/watching/#watching-completed`. Titles that exist as both anime and manga (Yagate Kimi ni Naru, Adachi to Shimamura, Lycoris Recoil, and others) remain separate entries and never merge across media.
+
+Single chapter and volume numbers are counts read, not totals; a slash is `read/total` (for example Amayo no Tsuki is Reading, `10/10`, `53 ch.`). Bare zero volumes and zero/blank scores are hidden; file-level duplicates from AniList are preserved. Reading and Rereading sort by chapters read descending, then volumes read, then title; Completed, Planning, Paused, Dropped, and Watching sort alphabetically within each format. Book status routes are `/reading/` (Reading), `/reading/rereading/`, `/reading/completed/`, `/reading/planning/`, `/reading/paused/`, and `/reading/dropped/`. `catalogueSections` creates chapter-bucket or A–Z sections and `getStatusNotes` keeps note pagers within the same medium and status order.
 
 Only the 35 curated entries have detail pages in `src/content/shelf/*.mdx`, with frontmatter validated in `src/content.config.ts`:
 
@@ -65,8 +68,9 @@ Only the 35 curated entries have detail pages in `src/content/shelf/*.mdx`, with
 title: ...
 english: ...        # optional
 creator: ...
-category: manga | light-novel | anime | fiction | non-fiction | romance
-status: reading | done
+medium: book | anime
+format: manga | light-novel | fiction | non-fiction  # required for books, absent for anime
+status: reading | rereading | completed | planning | paused | dropped
 rating: 0-10        # optional fallback for curated entries without an AniList score
 description: ...    # source synopsis, replaced on the site by Danke's own review
 note: ...           # optional, not published
@@ -76,7 +80,7 @@ links:
     href: ...
 ```
 
-Reading detail pages show the merged status plus score/progress when available, keep the back link, title, pager, and return link within the effective status, and show a placeholder review (`My review is still to be added.`) until a body is written in the MDX file; the original synopsis is not shown. Catalogue-only rows do not generate placeholder pages or add covers.
+Reading detail pages show the merged medium-format and status plus score/progress when available, keep the back link, title, pager, and return link within the effective medium and status, and show a placeholder review (`My review is still to be added.`) until a body is written in the MDX file; the original synopsis is not shown. Catalogue-only rows do not generate placeholder pages or add covers.
 
 Projects live in `src/content/projects/*.md` (8 files). Their descriptions, body notes, and Details bullets are written in Danke's natural, outgoing first-person voice for a general audience; technical tool names stay in the Built with list. Project links use consistent labels: `Website`, `Repository`, and `Data`; these live with tech stacks in `src/data/projects.ts`. Certifications are in `src/data/certifications.ts` and are grouped by issuer on `/certifications/`; credential links place the arrow icon after the word. Outbound links and their two groups (`Danke Hidayat` and `Nishimiya`) are in `src/data/site-config.ts`. Add or edit content, then run `pnpm typecheck && pnpm build`.
 

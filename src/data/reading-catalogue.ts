@@ -1,5 +1,4 @@
 export type ReadingStatus = 'reading' | 'rereading' | 'completed' | 'planning' | 'paused' | 'dropped';
-export type ReadingFormat = 'manga' | 'light-novel' | 'anime' | 'fiction' | 'non-fiction' | 'romance';
 export type ReadingSourceRecord = {
     title: string;
     status: ReadingStatus;

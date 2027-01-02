@@ -6,15 +6,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { coverFor } from '../../lib/covers';
 import {
     catalogueMeta,
+    formatLabelFor,
     getCatalogue,
-    getStatusNotes,
     getShelf,
-    categoryLabels,
-    statusLabels,
-    statusPath,
+    getStatusNotes,
+    shelfHref as shelfHrefFor,
+    statusLabelsFor,
     type CatalogueEntry,
     type ReadingStatus,
-    type ShelfEntry
+    type ShelfEntry,
+    type ShelfMedium
 } from '../../lib/shelf';
 
 export async function getStaticPaths() {
@@ -23,9 +24,9 @@ export async function getStaticPaths() {
 
     return entries.map((entry) => {
         const catalogueEntry = catalogue.find((item) => item.detailSlug === entry.id) ?? null;
-        const status: ReadingStatus =
-            catalogueEntry?.status ?? (entry.data.status === 'reading' ? 'reading' : 'completed');
-        const notes = getStatusNotes(catalogue, status);
+        const status = catalogueEntry?.status ?? entry.data.status;
+        const medium = catalogueEntry?.medium ?? entry.data.medium;
+        const notes = getStatusNotes(catalogue, status, medium);
         const index = notes.findIndex((note) => note.detailSlug === entry.id);
 
         return {
@@ -34,6 +35,7 @@ export async function getStaticPaths() {
                 entry,
                 catalogueEntry,
                 status,
+                medium,
                 prev: index > 0 ? notes[index - 1] : null,
                 next: index >= 0 && index < notes.length - 1 ? notes[index + 1] : null
             }
@@ -45,19 +47,21 @@ interface Props {
     entry: ShelfEntry;
     catalogueEntry: CatalogueEntry | null;
     status: ReadingStatus;
+    medium: ShelfMedium;
     prev: CatalogueEntry | null;
     next: CatalogueEntry | null;
 }
 
-const { entry, catalogueEntry, status, prev, next } = Astro.props;
+const { entry, catalogueEntry, status, medium, prev, next } = Astro.props;
 const data = entry.data;
 const hasBody = Boolean(entry.body?.trim());
 const { Content } = hasBody ? await render(entry) : { Content: null };
 const stats = catalogueEntry ? catalogueMeta(catalogueEntry) : '';
-const metaLine = [categoryLabels[data.category], statusLabels[status], stats].filter(Boolean).join(' · ');
+const formatLabel = catalogueEntry ? formatLabelFor(catalogueEntry) : formatLabelFor({ medium, format: data.format });
+const shelfLabel = statusLabelsFor(medium, status);
+const metaLine = [formatLabel, shelfLabel, stats].filter(Boolean).join(' · ');
 const cover = coverFor(entry.id, data.cover);
-const shelfHref = statusPath(status);
-const shelfLabel = statusLabels[status];
+const shelfHref = shelfHrefFor(medium, status);
 ---
 
 <BaseLayout

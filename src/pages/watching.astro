@@ -1,0 +1,92 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+    animeStatusLabels,
+    catalogueMeta,
+    getCatalogue,
+    statusOrder,
+    watchingDescription
+} from '../lib/shelf';
+
+const catalogue = await getCatalogue();
+const anime = catalogue.filter((entry) => entry.medium === 'anime');
+const sections = statusOrder
+    .map((status) => ({
+        status,
+        label: animeStatusLabels[status],
+        entries: anime.filter((entry) => entry.status === status).sort((a, b) => a.title.localeCompare(b.title))
+    }))
+    .filter((section) => section.entries.length > 0);
+const endPunctuation = /[.!?。！？]$/;
+const needsPeriod = (text: string) => !endPunctuation.test(text);
+---
+
+<BaseLayout title="Watching · Danke Hidayat" description={watchingDescription}>
+    <article class="reading-page reading-index watching-page">
+        <header class="inner-head">
+            <a class="back-link" href="/">
+                <span class="back-link__icon" aria-hidden="true">
+                    <Icon name="lucide:arrow-left" class="inline-icon" />
+                </span>
+                <span class="back-link__label">Danke Hidayat</span>
+            </a>
+        </header>
+
+        <header class="page-head">
+            <span class="page-head__rule" aria-hidden="true"></span>
+            <h1 class="page-head__title">Watching</h1>
+            <p class="page-head__desc">{watchingDescription}</p>
+        </header>
+
+        <p class="shelf-crossref">
+            Books and manga are tracked under <a href="/reading/">Reading</a>.
+        </p>
+
+        {
+            sections.length > 0 ? (
+                <div class="shelf">
+                    {sections.map((section) => (
+                        <section
+                            class="shelf-group"
+                            id={`watching-${section.status}`}
+                            aria-labelledby={`watching-${section.status}-heading`}
+                        >
+                            <h2 class="shelf-group__label" id={`watching-${section.status}-heading`}>
+                                {section.label} <span class="shelf-group__count">{section.entries.length}</span>
+                            </h2>
+                            <div class="shelf-group__body">
+                                <ol class="shelf-items" role="list">
+                                    {section.entries.map((entry) => {
+                                        const titleText = `${entry.title}${needsPeriod(entry.title) ? '.' : ''}`;
+                                        const meta = catalogueMeta(entry);
+                                        return (
+                                            <li class="shelf-item">
+                                                {entry.detailSlug ? (
+                                                    <a
+                                                        class="shelf-row shelf-row--link"
+                                                        href={`/reading/${entry.detailSlug}/`}
+                                                    >
+                                                        <span class="shelf-row__title">{titleText}</span>
+                                                        {meta && <span class="shelf-row__meta">{meta}</span>}
+                                                    </a>
+                                                ) : (
+                                                    <div class="shelf-row">
+                                                        <span class="shelf-row__title">{titleText}</span>
+                                                        {meta && <span class="shelf-row__meta">{meta}</span>}
+                                                    </div>
+                                                )}
+                                            </li>
+                                        );
+                                    })}
+                                </ol>
+                            </div>
+                        </section>
+                    ))}
+                </div>
+            ) : (
+                <p class="blog-empty">No anime tracked yet.</p>
+            )
+        }
+    </article>
+</BaseLayout>

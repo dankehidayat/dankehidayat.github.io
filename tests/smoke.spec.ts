@@ -12,6 +12,7 @@ const readingRoutes = [
 const publicRoutes = [
     '/',
     ...readingRoutes,
+    '/watching/',
     readingDetail,
     '/projects/',
     '/projects/selene/',
@@ -78,6 +79,7 @@ test('home links to margin notes and split Other links', async ({ page }) => {
     await page.goto('/');
     const readingNote = page.locator('.margin-note--reading');
     await expect(readingNote.locator('a[href="/reading/"]')).toBeVisible();
+    await expect(readingNote.locator('a[href="/watching/"]')).toHaveText('Watching');
     await expect(readingNote.locator('a[href="/blog/"]')).toBeVisible();
     await expect(page.locator('.margin-note--blog')).toHaveCount(0);
     await expect(page.locator('.margin-note--projects a[href="/projects/"]')).toBeVisible();
@@ -87,7 +89,7 @@ test('home links to margin notes and split Other links', async ({ page }) => {
     await expect(page.locator('a[href="https://archiveofourown.org/users/nishimiya"]')).not.toHaveCount(0);
 
     // Margin navigations use proper arrow icons rather than unicode arrows or extra leading icons.
-    await expect(page.locator('svg.margin-note__arrow')).toHaveCount(5);
+    await expect(page.locator('svg.margin-note__arrow')).toHaveCount(6);
     await expect(page.locator('.margin-note--projects .margin-note__icon')).toHaveCount(0);
     await expect(readingNote.locator('.margin-note__icon')).toHaveCount(0);
 
@@ -243,8 +245,10 @@ test('reading catalogue groups every tracked book by status', async ({ page }) =
     await expect(statusLinks).toHaveCount(6);
     await expect(page.locator('.shelf-nav__link--current')).toContainText('Reading');
     await expect(page.locator('.shelf-nav__link[href="/reading/"] .shelf-nav__count')).toHaveText('411');
-    await expect(page.locator('.shelf-nav__link[href="/reading/completed/"] .shelf-nav__count')).toHaveText('301');
+    await expect(page.locator('.shelf-nav__link[href="/reading/completed/"] .shelf-nav__count')).toHaveText('287');
     await expect(page.locator('.shelf-nav__link[href="/reading/planning/"] .shelf-nav__count')).toHaveText('224');
+    await expect(page.locator('.shelf-crossref a[href="/watching/"]')).toHaveText('Watching');
+    await expect(page.locator('.shelf-group__label')).toHaveText(['Manga', 'Light novels', 'Fiction', 'Non-fiction']);
 
     const count = await page.locator('.shelf-row').count();
     expect(count).toBe(411);
@@ -264,6 +268,7 @@ test('reading catalogue groups every tracked book by status', async ({ page }) =
 
     await expect(page.locator('.shelf-notes__count')).toHaveText('17');
     await expect(page.locator('.shelf-note').first()).toHaveAttribute('href', '/reading/amayo-no-tsuki/');
+    await expect(page.locator('.shelf-note').first().locator('.shelf-note__meta')).toHaveText('Manga');
     await expect(page.locator('.shelf-notes__list a')).toHaveCount(17);
     await expect(page.locator('.shelf-legend summary')).toHaveText('How to read the numbers');
     await expect(page.locator('.shelf-jump').first()).toBeVisible();
@@ -285,7 +290,7 @@ test('reading catalogue groups every tracked book by status', async ({ page }) =
 test('reading status pages keep counts, order, and metadata tidy', async ({ page }) => {
     const pages = [
         { path: '/reading/rereading/', title: 'Rereading · Reading · Danke Hidayat', heading: 'Rereading', count: 7 },
-        { path: '/reading/completed/', title: 'Completed · Reading · Danke Hidayat', heading: 'Completed', count: 301 },
+        { path: '/reading/completed/', title: 'Completed · Reading · Danke Hidayat', heading: 'Completed', count: 287 },
         { path: '/reading/planning/', title: 'Planning · Reading · Danke Hidayat', heading: 'Planning', count: 224 },
         { path: '/reading/paused/', title: 'Paused · Reading · Danke Hidayat', heading: 'Paused', count: 9 },
         { path: '/reading/dropped/', title: 'Dropped · Reading · Danke Hidayat', heading: 'Dropped', count: 6 }
@@ -305,9 +310,10 @@ test('reading status pages keep counts, order, and metadata tidy', async ({ page
 
     await page.goto('/reading/completed/');
     await expect(page.locator('.shelf-order')).toHaveCount(0);
-    await expect(page.locator('.shelf-notes__count')).toHaveText('18');
-    await expect(page.locator('.shelf-row', { hasText: 'Yagate Kimi ni Naru.' })).toHaveCount(2);
-    await expect(page.locator('a.shelf-row--link[href="/reading/yagate-kimi-ni-naru/"]')).toHaveCount(1);
+    await expect(page.locator('.shelf-notes__count')).toHaveText('4');
+    await expect(page.locator('.shelf-note__meta')).toHaveText(['Manga', 'Manga', 'Light novel', 'Light novel']);
+    await expect(page.locator('.shelf-row', { hasText: 'Yagate Kimi ni Naru.' })).toHaveCount(1);
+    await expect(page.locator('a.shelf-row--link[href="/reading/yagate-kimi-ni-naru/"]')).toHaveCount(0);
 
     await page.goto('/reading/planning/');
     await expect(page.locator('.shelf-notes')).toHaveCount(0);
@@ -323,17 +329,17 @@ test('reading status pages keep counts, order, and metadata tidy', async ({ page
 
 test('reading detail shows the review placeholder instead of the synopsis', async ({ page }) => {
     await page.goto(readingDetail);
-    await expect(page).toHaveTitle('Yagate Kimi ni Naru · Completed · Danke Hidayat');
+    await expect(page).toHaveTitle('Yagate Kimi ni Naru · Watched · Danke Hidayat');
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('.note-body__desc')).toBeVisible();
     await expect(page.locator('.note-body__desc')).toHaveText('My review is still to be added.');
     await expect(page.locator('dl')).toHaveCount(0);
-    await expect(page.locator('a.back-link[href="/reading/completed/"]')).toContainText('Completed');
+    await expect(page.locator('a.back-link[href="/watching/#watching-completed"]')).toContainText('Watched');
     await expect(page.locator('h2.margin-heading')).toHaveText('Links');
-    await expect(page.locator('.note-return__link[href="/reading/completed/"]')).toContainText('Back to Completed');
-    await expect(page.locator('.note-pager')).toHaveAttribute('aria-label', 'Adjacent Completed notes');
-    await expect(page.locator('.note-head__meta')).toContainText(/Manga|Light novels|Anime|Fiction|Letters & non-fiction|Romance/);
-    await expect(page.locator('.note-head__meta')).toContainText('Completed');
+    await expect(page.locator('.note-return__link[href="/watching/#watching-completed"]')).toContainText('Back to Watched');
+    await expect(page.locator('.note-pager')).toHaveAttribute('aria-label', 'Adjacent Watched notes');
+    await expect(page.locator('.note-head__meta')).toContainText(/Manga|Light novel|Anime|Fiction|Non-fiction/);
+    await expect(page.locator('.note-head__meta')).toContainText('Watched');
     await expect(page.locator('.note-cover img')).toBeVisible();
     await expect(page.locator('.note-cover img')).toHaveAttribute('alt', 'Cover of Yagate Kimi ni Naru');
     await expect(page.locator('.note-cover picture source[type="image/avif"]')).toHaveCount(1);
@@ -347,6 +353,20 @@ test('reading detail shows the review placeholder instead of the synopsis', asyn
     await expect(page.locator('.note-return__link[href="/reading/"]')).toContainText('Back to Reading');
 
     await page.goto('/reading/');
+    await expect(page.locator('img')).toHaveCount(0);
+});
+
+test('watching separates anime from the reading catalogue', async ({ page }) => {
+    await page.goto('/watching/');
+    await expect(page).toHaveTitle('Watching · Danke Hidayat');
+    await expect(page.locator('h1')).toHaveText('Watching');
+    await expect(page.locator('.shelf-row')).toHaveCount(14);
+    await expect(page.locator('#watching-completed-heading')).toContainText('Watched');
+    await expect(page.locator('.shelf-group__count')).toHaveText('14');
+    await expect(page.locator('.shelf-row', { hasText: 'Yagate Kimi ni Naru.' })).toHaveCount(1);
+    await expect(page.locator('a.shelf-row--link[href="/reading/yagate-kimi-ni-naru/"]')).toHaveCount(1);
+    await expect(page.locator('.shelf-notes')).toHaveCount(0);
+    await expect(page.locator('.shelf-crossref a[href="/reading/"]')).toHaveText('Reading');
     await expect(page.locator('img')).toHaveCount(0);
 });
 

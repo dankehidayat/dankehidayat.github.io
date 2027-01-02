@@ -629,6 +629,18 @@ a:focus-visible {
     color: var(--muted);
 }
 
+.shelf-crossref {
+    margin: 0 0 clamp(1.1rem, 2.2vw, 1.5rem);
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.shelf-crossref a {
+    color: var(--ink-strong);
+}
+
 .shelf-legend {
     margin: 0 0 clamp(1.35rem, 2.8vw, 1.9rem);
     font-family: var(--sans);
@@ -712,6 +724,19 @@ a:focus-visible {
 .shelf-note:hover,
 .shelf-note:focus-visible {
     color: var(--accent);
+}
+
+.shelf-note__meta {
+    display: inline-block;
+    margin-left: 0.35rem;
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    letter-spacing: 0.015em;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 .shelf {
@@ -805,6 +830,14 @@ a:focus-visible {
     width: 1.6rem;
     height: 2px;
     background: var(--accent);
+}
+
+.shelf-group__count {
+    margin-left: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
 }
 
 .shelf-items {
