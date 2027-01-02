@@ -11,7 +11,7 @@ Personal site of Danke Hidayat. One white book leaf with a short note, a persona
 - **Blog** (`/blog/` and `/blog/[slug]/`) — year-grouped post index, MDX article pages, and `/rss.xml`; currently empty.
 - **404** — a plain missing-page leaf.
 
-No work experience, résumé, project screenshots, stock photography, video, analytics, cookies, or client-side JavaScript ship. Images rendered on public pages are limited to the setup archive/editor plates, optimized through Astro and Sharp; local reading covers stay ready for future review pages.
+No work experience, résumé, project screenshots, stock photography, video, analytics, cookies, or third-party scripts ship. The only JavaScript is one small inline head script for the light/dark theme preference and toggle. Images rendered on public pages are limited to the setup archive/editor plates, optimized through Astro and Sharp; local reading covers stay ready for future review pages.
 
 ## Design
 
@@ -25,7 +25,9 @@ Inner pages share a book-title masthead: a short red tick, a large serif title, 
 
 **Workspace** has its own typography-led layout: a prose masthead description, serif section headings in a left rail, a sans keyboard story with board names, a release-version ledger for dotfiles, two Neovim theme plates, and an asymmetric Old desktops grid of seven Linux screenshots without captions. Review detail pages add a local cover plate beside the title, credited to AniList.
 
-Motion is CSS only: a short entrance stagger, underline, arrow, and icon transitions, a soft vertical-rule accent, and a 160ms cross-document fade where `@view-transition` is supported. Under `prefers-reduced-motion: reduce`, animation, transitions, nudges, and transforms are removed; all content is visible immediately without JavaScript.
+Motion is CSS only: a short entrance stagger, underline, arrow, and icon transitions, a soft vertical-rule accent, the theme icon swap, and a 160ms cross-document fade where `@view-transition` is supported. Under `prefers-reduced-motion: reduce`, animation, transitions, nudges, and transforms are removed; all content is visible immediately even if the inline theme script is unavailable.
+
+**Theme and footer.** A compact top-right square button swaps the sun and moon Lucide icons with a short rotate/fade animation and switches the paper palette to a warm dark sheet (`#171614` paper, cream ink, coral accent). The first visit defaults to dark between 18:00 and 06:00 in the visitor’s local time and light otherwise; an explicit choice is saved in `localStorage`. A slim fixed footer stays in view with `© 2027 Danke Hidayat` on the left and `Back to top` on the right, separated by a hairline rule, with bottom space reserved so it never covers content.
 
 The full system is documented in [DESIGN.md](DESIGN.md).
 
@@ -34,9 +36,9 @@ The full system is documented in [DESIGN.md](DESIGN.md).
 - Astro 5 static output, TypeScript strict, MDX content collections for reviews, projects, and blog posts, `@astrojs/sitemap`, `@astrojs/rss`.
 - Astro `<Picture>` with Sharp for AVIF/WebP responsive image ladders on setup plates and, when reviews are published, reading covers.
 - `astro-icon` with `@iconify-json/simple-icons` and `@iconify-json/lucide`; icons are inlined at build time.
-- Shiki code highlighting in the `github-light` theme for blog code blocks.
+- Shiki code highlighting with dual `github-light` / `github-dark` themes for blog code blocks.
 - Self-hosted Instrument Serif (roman WOFF2, OFL).
-- No UI framework, CSS framework, or client-side runtime dependencies.
+- No UI framework, CSS framework, or external runtime dependencies; only one inline theme script in the document head.
 - ESLint (JS, TypeScript, Astro), `astro check`, Prettier, Playwright (system Chrome locally, bundled Chromium in CI).
 
 ## Scripts
@@ -51,7 +53,7 @@ pnpm test         # Playwright smoke, responsive, reduced-motion, a11y specs
 pnpm test:ui      # Playwright interactive UI
 ```
 
-The build emits 15 pages plus `/rss.xml` in roughly 6.5 MB total (110 files): one 27.9 KB stylesheet (~5.5 KB gzip), optimized AVIF/WebP image ladders for 9 workspace plates, one font file, the favicon, and HTML. No JavaScript files are emitted. Review pages and covers are only built when a published review has body prose.
+The build emits 15 pages plus `/rss.xml` in roughly 6.6 MB total (110 files): one 31.6 KB stylesheet (~6.2 KB gzip), optimized AVIF/WebP image ladders for 9 workspace plates, one font file, the favicon, and HTML. No standalone JavaScript files are emitted; one small inline head script handles the theme. Review pages and covers are only built when a published review has body prose.
 
 ## Content
 

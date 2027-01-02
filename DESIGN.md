@@ -3,7 +3,7 @@
 **World:** Margin Notes
 **Direction seed:** `7aaade9e`
 **Mode:** Experience / Read
-**Stack:** Astro 5 static, zero client JavaScript, Instrument Serif webfont, icon-library icons, local Astro `<Picture>` image plates for setup and reading covers
+**Stack:** Astro 5 static, one tiny inline head theme script (no standalone JS files), Instrument Serif webfont, icon-library icons, local Astro `<Picture>` image plates for workspace and published review covers
 
 ## 1. Thesis
 
@@ -27,8 +27,11 @@ Defined in `src/styles/site.css`.
 | `--rule` | `#dddddd` | Section rules |
 | `--hairline` | `#efefef` | Catalogue row dividers, margin hairline |
 | `--accent` | `#900000` | Rule under name, hover states, active margin line, focus ring |
+| `--accent-contrast` | `#ffffff` | Text/icons on accent fills |
 
-No gradients, shadows, tinted panels, dark mode, or secondary accents. The red accent is used only for hairlines, hover/focus states, and the margin rule.
+Semantic tokens also carry body/muted/desc text (`#333333`, `#222222`, `#3c3c3c`, `#444444`, `#555555`, `#4a4a4a`), underlines (`#a8a8a8`, `#bdbdbd`, `#c7c7c7`), code/quote surfaces (`#f6f2ef`, `#faf7f4`), and soft red rules (`#e6c7c7`, `#f0dddd`).
+
+Dark theme (`:root[data-theme='dark']`): paper `#171614`, ink `#d7d1c7`, strong `#f0ebe1`, muted `#a7a196`, faint `#9c968b`, rules `#3a3530` / `#2b2824`, accent `#ea9480`, accent contrast `#171614`, body/lead/soft/desc/muted/margin text `#cbc5bb` / `#ded8ce` / `#c1bbb1` / `#c5bfb5` / `#b4aea3` / `#bab4aa`, underlines `#6d665e` / `#57514a` / `#5e5750`, code `#201e1b`, quote `#1c1a18`, soft red rules `#4b2c29` / `#392422`; dark social icons use `--brand-color-dark`. No gradients, shadows, or secondary accents; the accent stays reserved for hairlines, hover/focus states, active markers, and the theme toggle fill.
 
 ### Typography
 
@@ -80,7 +83,9 @@ A single white sheet (`<article class="leaf">`):
    - `Nishimiya` — AniList, AO3, GitHub (`nishimi-ya`), teal.fm, Discord handle `nishimiya2438` (static, not a link).
    - Group labels use the margin serif (0.95rem, weight 400, line-height 1.35, letter-spacing 0.01em, muted ink), with 0.55rem between groups.
    - Social links have no underline and no hover colour/icon change; each icon takes its own brand colour via `--brand-color` (GitHub #24292f, Bluesky #0285ff, Email #900000, AniList #02a9ff, AO3 #990000, teal.fm #0d7d7d, Discord #5865f2).
-5. **Footer:** `© 2027 Danke Hidayat`.
+5. **Fixed footer:** a bottom bar (z-index 20, hairline top border, paper background) with left `© 2027 Danke Hidayat` and right underlined `Back to top` link to `#main`. A `--footer-height` token reserves body padding (`2.2rem` desktop, `3.5rem` mobile with a 44px link target).
+
+A fixed top-right 44px square `.theme-toggle` (z-index 30, hairline border matching the back-arrow panel) offers the light/dark switch. On first visit the inline head script chooses dark between 18:00 and 06:00 local time and light otherwise; `localStorage` `theme` overrides it, and the label/title swaps between “Switch to dark theme” and “Switch to light theme”. The button shows Lucide `sun` in light mode and `moon` in dark mode, swapping with a 0.45s rotate-and-scale plus 0.25s opacity transition; it stays hidden until the script adds `theme-ready` so there is no flash of an inactive control.
 
 Every margin navigation link wraps its label and Lucide arrow icon in `.margin-note__inner`; a single 1px bottom rule underlines the label and arrow together (`.margin-note__sublink` for Certifications and Blog). Home menu links carry labels only — no descriptions. All margin labels, sublinks, and group labels share the serif stack (Instrument Serif) with no italics, and Certifications/Blog use the same serif at 1rem so they sit with Projects and Reviews instead of standing apart. Hover accents are scoped to the hovered link only, so hovering Certifications never colours Projects (and vice versa). Icons never appear on Projects, Reviews, Blog, or Certifications rows; only social icons in Other links and arrow icons remain. Rows use `--delay` 80/160/240ms on a 0.58s `leaf-in` fade/4px rise. At 1440×900 the full leaf and footer fit exactly; taller viewports center the leaf.
 
@@ -154,7 +159,7 @@ Project, Certification, and Blog list pages use an **annotated-bibliography** la
 
 ## 4. Motion
 
-All motion is CSS; the build emits zero JavaScript files.
+All motion is CSS; the build emits no standalone JavaScript files (one tiny inline head script handles the theme preference and toggle).
 
 | Motion | Implementation | Timing / curve |
 | --- | --- | --- |
@@ -170,20 +175,20 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 
 ### Reduced motion
 
-`@media (prefers-reduced-motion: reduce)` sets animations and transitions to 0.01ms/none, disables the leaf entrance, removes the red-rule transform, removes hover nudges, icon shifts, back-arrow translations, and arrow translations, and disables the view-transition fade. All notes, annotations, and pages remain visible in place. Verified by Playwright under `reducedMotion: 'reduce'`.
+`@media (prefers-reduced-motion: reduce)` sets animations and transitions to 0.01ms/none, disables the leaf entrance, removes the red-rule transform, removes hover nudges, icon shifts, back-arrow translations, arrow translations, and theme-toggle icon transforms, and disables the view-transition fade. All notes, annotations, and pages remain visible in place. Verified by Playwright under `reducedMotion: 'reduce'`.
 
 ## 5. Accessibility
 
 - Skip link `.skip` is the first focusable element, visually hidden until focus, moves to `#main`.
 - Visible `:focus-visible` outline (2px solid accent, 4px offset) on all interactive elements.
-- Single `h1` per page; review statuses and certification groups use `h2`; landmarks `<main>`, `<header>`, `<nav aria-label="Other links">`, asides with aria-labelledby, footer content info.
+- Single `h1` per page; review statuses and certification groups use `h2`; landmarks `<main>`, `<header>`, `<nav aria-label="Other links">`, asides with aria-labelledby, footer content info. The theme toggle is a real button with an action label and 44px target.
 - External links include `target="_blank"` with `rel="noopener noreferrer"` and a screen-reader note “(opens in a new tab)”.
 - Link names are always text; icons are `aria-hidden`. No icon-only controls.
 - Language is `lang="en"`; all copy is English.
 - 44px touch target floor on mobile for margin, catalogue, certification, back, and nav links.
 - Review lists use list semantics; margin notes appear in DOM order after their associated paragraph.
 - No color-only meaning: links are underlined; margin lines are decorative.
-- Footer text `#6b6b6b` on white meets AA (verified by test).
+- Footer text meets AA contrast in the active light or dark theme (verified by test).
 
 ## 6. Content and voice
 
@@ -196,9 +201,9 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 
 ## 7. Technical architecture
 
-- `src/layouts/BaseLayout.astro` begins `<body>` with the HTML direction contract comment (THESIS/OWN-WORLD/STORY/FIRST VIEWPORT/FORM/SEED `7aaade9e`/FINISH). It renders skip link, `<main id="main">`, `<SiteFooter />`; no JS.
-- `src/components/BaseHead.astro`: title, meta description, canonical, robots (`noindex, nofollow` when `PUBLIC_INDEXABLE=false` or `noindex` prop), white theme-color, Open Graph/Twitter, favicon `/favicon.svg`, sitemap link, RSS alternate link `/rss.xml`, single Instrument Serif roman preload.
-- `src/components/SiteFooter.astro`: single `© year Danke Hidayat` line.
+- `src/layouts/BaseLayout.astro` begins `<body>` with the HTML direction contract comment (THESIS/OWN-WORLD/STORY/FIRST VIEWPORT/FORM/SEED `7aaade9e`/FINISH). It renders skip link, fixed top-right `.theme-toggle` button with Lucide sun/moon icons, `<main id="main">`, `<SiteFooter />`; no external JS.
+- `src/components/BaseHead.astro`: title, meta description, canonical, robots (`noindex, nofollow` when `PUBLIC_INDEXABLE=false` or `noindex` prop), `color-scheme` light dark, theme-color (`#ffffff` / `#171614`), inline no-flash theme script (localStorage `theme` override, local-time default 18:00–06:00 dark, `data-theme`/`theme-ready` on `<html>`, label/title sync, delegated click toggle), Open Graph/Twitter, favicon `/favicon.svg`, sitemap link, RSS alternate link `/rss.xml`, single Instrument Serif roman preload.
+- `src/components/SiteFooter.astro`: fixed footer with `© year Danke Hidayat` and `Back to top` link to `#main`.
 - `src/data/site-config.ts`: name, website, home-first-line description, `ao3Url`, two `linkGroups` with labels, hrefs/handles, icon names, and brand colours (seven outbound links plus the Discord handle; Nishimiya includes GitHub `nishimi-ya`).
 - `src/data/projects.ts`: per-project tech arrays and links, including Hatsuboshi Gakuen Tribute's live site and GitHub repository. Website links consistently use the label `Website`; repository links use `Repository`; EcoOffice's spreadsheet uses `Data`.
 - `src/data/setup.ts`: desk hardware, keyboards, spare switches, tools, and four versioned dotfile releases rendered by `src/pages/workspace.astro`.
@@ -212,11 +217,11 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `src/lib/blog.ts`: draft filtering (`PUBLIC_PREVIEW_DRAFTS`), newest-first sorting, year grouping, UTC date formatting, and reading-time estimation.
 - `src/pages/blog/[slug].astro`: renders published MDX posts with metadata, description, tags, updated date, and newer/older links.
 - `src/pages/rss.xml.ts`: `@astrojs/rss` feed for published posts, generated with `context.site`.
-- `astro.config.mjs`: static output, `PUBLIC_SITE_URL` fallback, trailing slash always, compressed HTML, inline stylesheets auto, `markdown.shikiConfig.theme = 'github-light'`, integrations `mdx()`, `sitemap()`, `icon()`. No redirects.
-- `src/styles/site.css`: only stylesheet (~27.9 KB raw, ~5.5 KB gzip, 27,858 / 5,494 bytes at last build); no `font-style: italic` rules remain.
+- `astro.config.mjs`: static output, `PUBLIC_SITE_URL` fallback, trailing slash always, compressed HTML, inline stylesheets auto, `markdown.shikiConfig.themes = { light: 'github-light', dark: 'github-dark' }`, integrations `mdx()`, `sitemap()`, `icon()`. No redirects.
+- `src/styles/site.css`: only stylesheet (~31.6 KB raw, ~6.2 KB gzip, 31,563 / 6,241 bytes at last build); no `font-style: italic` rules remain.
 - `public/fonts/`: Instrument Serif roman WOFF2 (15 KB) + OFL license. `public/favicon.svg`: generated from the Lucide `book-open` glyph with accent stroke (`#900000`). It is no longer the `notebook-pen` note icon.
 - No video, media manifest, or script directories remain. Local images: 35 reading covers retained for future reviews (none rendered yet because no review body exists) and 9 rendered setup plates (54 files in `_astro` at last build).
-- Build output: 15 pages plus `/rss.xml`, 110 files, ~6.5 MB total including 89 files in `_astro`; zero JS files.
+- Build output: 15 pages plus `/rss.xml`, 110 files, ~6.6 MB total including 89 files in `_astro`; no standalone JS files (one tiny inline theme script).
 - Deployment: `vercel.json` sets framework astro, trailing slashes, security headers (nosniff, referrer policy, permissions policy, X-Frame-Options DENY, CSP frame-ancestors none, HSTS), immutable cache for `/_astro/(.*)`, and `ignoreCommand`; no redirects.
 - CI: Quality (`pnpm install --frozen-lockfile`, lint, typecheck, build) and E2E (Chromium install + `pnpm test`).
 
@@ -225,10 +230,10 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 - `pnpm lint` — pass.
 - `pnpm typecheck` — pass (0 errors, 0 warnings, 0 hints).
 - `CI=true pnpm build` — pass, 15 pages plus `/rss.xml`; no content warnings with the draft template present. No review detail pages are generated until a review body exists.
-- `pnpm test` — 42 Playwright tests pass across desktop and mobile (320/390/768/1440), reduced-motion project, keyboard/a11y, footer AA contrast, smoke, roman/no-unicode-arrow checks, social-label typography, brand-coloured flat Other links, margin-label serif consistency, isolated hover accents, project link-label consistency, Workspace copy/keyboards/release ledger/uncaptioned gallery/mobile target check, review shelf publishing/draft-hiding/no-tracker test, removed tracker and watching routes returning 404, media local-only check, certification credential-link layout check, credential arrow-order check, blog empty-state check, RSS feed check, page-description/back-button check, 404 checks.
+- `pnpm test` — 48 Playwright tests pass across desktop and mobile (320/390/768/1440), reduced-motion project, keyboard/a11y, footer AA contrast in the active theme, smoke, roman/no-unicode-arrow checks, social-label typography, brand-coloured flat Other links, margin-label serif consistency, isolated hover accents, project link-label consistency, Workspace copy/keyboards/release ledger/uncaptioned gallery/mobile target check, review shelf publishing/draft-hiding/no-tracker test, removed tracker and watching routes returning 404, media local-only check, certification credential-link layout check, credential arrow-order check, blog empty-state check, RSS feed check, page-description/back-button check, 404 checks, theme toggle switch/persist/label and dark brand icons, timezone default tests (Asia/Tokyo dark, America/New_York light), fixed footer and Back to top behaviour, theme keyboard focus/Enter and mobile target checks.
 - Blog post route, index listing, prose styles, mobile layout, and RSS item output were verified against a temporary unpublished fixture during development, then the fixture was removed; the shipped blog is intentionally empty.
-- Home measured 900px scrollHeight at 1440×900, footer bottom exactly 900.
-- Screenshots inspected at 1440×900 and 390×844 for home (default and hover, Reviews + Blog only), projects index and detail, certifications (including mobile credential links), the single Reviews shelf (Currently reading + 3 alphabetical entries with #manga/#book tags, no images or tracker chrome), Workspace (verbatim prose, keyboards, release ledger, gallery, mobile labels/targets), blog index (empty-state paragraph), and 404: book-title mastheads with sans page descriptions, outlined-arrow back buttons, annotated-bibliography hanging-indent paragraphs with sans titles/years/groups, serif review status headings with red ticks, inline #manga/#book tags, Lucide arrows trailing credential links, serif margin notes with Certifications and Workspace under Projects and Blog under Reviews, brand-coloured flat social icons with no underlines/hover, no italics, and the home leaf plus footer still fitting 900px. No review detail page exists yet because no review body is written.
+- Home measured 900px scrollHeight at 1440×900 with the fixed footer spanning 863.8–900; mobile footer 56px tall, width 390 with no overflow.
+- Screenshots inspected at 1440×900 and 390×844 for home (light and dark, default and hover, Reviews + Blog only), projects index and detail, certifications (including mobile credential links), the single Reviews shelf (Currently reading + 3 alphabetical entries with #manga/#book tags, no images or tracker chrome), Workspace (verbatim prose, keyboards, release ledger, gallery, mobile labels/targets, light and dark), blog index (empty-state paragraph), and 404: book-title mastheads with sans page descriptions, outlined-arrow back buttons, annotated-bibliography hanging-indent paragraphs with sans titles/years/groups, serif review status headings with red ticks, inline #manga/#book tags, Lucide arrows trailing credential links, serif margin notes with Certifications and Workspace under Projects and Blog under Reviews, brand-coloured flat social icons with no underlines/hover (dark variants visible on dark paper), fixed footer bar with Back to top, top-right sun/moon toggle, no italics, and the home leaf plus fixed footer still fitting 900px. No review detail page exists yet because no review body is written.
 - Impeccable detector (`detect.mjs --json`) run; see build verdict.
 - Browser edge: `@view-transition` is progressive enhancement; unsupported browsers get instant navigation with no loss of content.
 
@@ -236,6 +241,7 @@ Transform, opacity, and paint transitions only. No JS, no scroll listeners, no r
 
 - Typography depends on the self-hosted Instrument Serif plus operating-system sans (Lucida Grande/Verdana); Linux without Lucida falls back to Verdana/Helvetica/Arial, slightly changing texture but not layout.
 - The 3 published Currently reading entries have no review wording yet and no detail pages; 19 Completed drafts (18 books + Shoujo☆Kageki Revue Starlight) are hidden until Danke writes review prose. The other 13 anime stubs and the 941-row AniList export live only under `docs/archive/` and are not built.
+- Theme default is local-clock based (dark 18:00–06:00, light otherwise) and does not follow OS appearance changes; an explicit toggle choice is stored in `localStorage`. The inline head script is the only JavaScript and is absent-safe: without it, the page stays light and the toggle stays hidden.
 - The blog currently has no published posts; `src/content/blog/_template.md` is a draft template. Drafts stay hidden unless `PUBLIC_PREVIEW_DRAFTS=true`.
 - AO3 works are not listed; only the profile link is included.
 - Vercel deployment configuration and branch topology are present in the repository; live Vercel project linking, branch alias creation, domain cutover, and live header checks require the Vercel dashboard/CLI and were not executed here.

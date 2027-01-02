@@ -89,6 +89,16 @@ test('mobile touch targets meet the 44px floor', async ({ page }) => {
     expect(homeTargets.length).toBeGreaterThan(5);
     for (const height of homeTargets) expect(height).toBeGreaterThanOrEqual(43.5);
 
+    const toggleHeight = await page
+        .locator('.theme-toggle')
+        .evaluate((button) => button.getBoundingClientRect().height);
+    expect(toggleHeight).toBeGreaterThanOrEqual(43.5);
+
+    const footerTopHeight = await page
+        .locator('.site-foot__top')
+        .evaluate((link) => link.getBoundingClientRect().height);
+    expect(footerTopHeight).toBeGreaterThanOrEqual(43.5);
+
     await page.goto('/reviews/');
     const readingBack = await page
         .locator('.back-link')
@@ -110,7 +120,7 @@ test('mobile touch targets meet the 44px floor', async ({ page }) => {
     for (const height of certTargets) expect(height).toBeGreaterThanOrEqual(43.5);
 });
 
-test('footer text meets AA contrast on white', async ({ page }) => {
+test('footer text meets AA contrast in the active theme', async ({ page }) => {
     await page.goto('/');
     const colors = await page.evaluate(() => {
         const footer = document.querySelector('.site-foot__inner');
@@ -150,4 +160,26 @@ test('back link has a visible focus ring on reading pages', async ({ page }) => 
     });
     expect(outline.style).not.toBe('none');
     expect(outline.width).not.toBe('0px');
+});
+
+test('theme toggle is keyboard reachable with a visible focus ring and label', async ({ page }) => {
+    await page.goto('/');
+    const html = page.locator('html');
+    const toggle = page.locator('[data-theme-toggle]');
+    const initial = await html.getAttribute('data-theme');
+    const next = initial === 'light' ? 'dark' : 'light';
+    const initialLabel = next === 'dark' ? 'Switch to dark theme' : 'Switch to light theme';
+    const nextLabel = next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    await expect(toggle).toHaveAttribute('aria-label', initialLabel);
+    await toggle.focus();
+    const outline = await toggle.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return { style: style.outlineStyle, width: style.outlineWidth };
+    });
+    expect(outline.style).not.toBe('none');
+    expect(outline.width).not.toBe('0px');
+
+    await page.keyboard.press('Enter');
+    await expect(html).toHaveAttribute('data-theme', next);
+    await expect(toggle).toHaveAttribute('aria-label', nextLabel);
 });

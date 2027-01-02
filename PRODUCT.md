@@ -3,7 +3,7 @@
 **Owner:** Danke Hidayat
 **Type:** Personal site, reviews shelf, project archive, certifications, workspace, blog
 **Design direction:** Margin Notes — one annotated book leaf
-**Platform:** Static website (Astro 5, no client JavaScript)
+**Platform:** Static website (Astro 5, one tiny inline theme script, no standalone JS files)
 
 ## What this is
 
@@ -55,10 +55,11 @@ No work-experience timeline, résumé, project screenshots, `/work/`, colophon, 
 - **Workspace page:** its own typographic layout, distinct from the bibliography pages. Prose masthead description in two paragraphs, then serif section headings in a left rail; the Keyboards section is a sans hanging-indent feature with the owner's story and board names; Dotfiles reads like a release ledger with small uppercase version labels and years beside serif repo names; Old desktops is an asymmetric 12-column gallery of seven uncaptioned Linux screenshots. Neovim theme images pair under Tools.
 - **Certifications and Blog:** each credential link sits on its own short line beneath the certificate title/meta so it never overlaps the credential ID on mobile; the link retains a 44px touch target at ≤640px. `/blog/` shows an honest empty-state paragraph with an RSS link while no posts exist.
 - **Back button:** a serif label (1.08rem, 44px minimum target) beside a small outlined arrow panel (2.15rem × 1.65rem) with a red Lucide arrow. Hover or focus fills the panel red, turns the arrow white, and nudges it left 2px.
-- **Blog post:** small sans meta line (date · reading time), large serif title, sans deck description, plain tag line, sans prose column with serif headings, lists, red-ruled quotes, light Shiki code blocks, updated date, and the shared pager.
+- **Blog post:** small sans meta line (date · reading time), large serif title, sans deck description, plain tag line, sans prose column with serif headings, lists, red-ruled quotes, Shiki code blocks (light `github-light`, dark `github-dark`), updated date, and the shared pager.
+- **Theme toggle and footer:** a fixed top-right 44px square button (`aria-label`/`title` “Switch to dark theme” or “Switch to light theme”) shows Lucide sun in light mode and moon in dark mode with a rotate/fade swap; on first visit the default theme follows the visitor’s local time (dark 18:00–06:00, light 06:00–18:00), a stored `theme` preference overrides it, and the inline head script applies it before paint. The footer is a fixed bottom bar visible without scrolling: hairline top border, left `© {year} Danke Hidayat`, right underlined `Back to top` link to `#main`; `--footer-height` reserves body padding (`2.2rem` desktop, `3.5rem` mobile with a 44px target).
 - **Interaction:** hovering or focusing a leaf row deepens its faint vertical red rule and nudges the annotation four pixels; individual links and arrows handle their own underline and accent so hovering Certifications never highlights Projects. There is no horizontal connector line, and hovering project or reading descriptions does not move or underline the margin. On small screens the annotations fold beneath their paragraphs with a hanging red rule.
 - **Icons:** `astro-icon` with Simple Icons (GitHub, Bluesky, AniList, AO3, Discord) and Lucide (mail, music, arrows) — social icons appear only in the Other links margin, and arrow icons are used for navigation links. Projects, Reviews, Blog, and Certifications have no leading icons; arrow links underline the label and arrow together. No hand-drawn interface icons. The favicon is the Lucide `book-open` glyph.
-- **Palette:** white `#ffffff`, ink `#2a2a2a` (`#333` body), strong `#1c1c1c`, muted `#666666`, faint `#6b6b6b`, rules `#dddddd` / `#efefef`, accent `#900000`.
+- **Palette:** light paper `#ffffff`, ink `#2a2a2a` (`#333` body), strong `#1c1c1c`, muted `#666666`, faint `#6b6b6b`, rules `#dddddd` / `#efefef`, accent `#900000`. Dark theme via `:root[data-theme='dark']`: paper `#171614`, ink `#d7d1c7`, strong `#f0ebe1`, muted `#a7a196`, faint `#9c968b`, rules `#3a3530` / `#2b2824`, accent `#ea9480`, contrast `#171614`, with semantic text/underline/code/quote/rule tokens and dark brand-icon colors (`--brand-color-dark`). Dark code blocks use Shiki `github-dark`; light uses `github-light`.
 - **Typography:** self-hosted Instrument Serif roman only (OFL, ~15 KB, preloaded, `font-display: optional`) with Georgia/Iowan/Times fallback; system sans for body and metadata. No italics in interface or site copy. Fluid name scale `clamp(2.7rem, 1.4rem + 4.2vw, 4.5rem)`; all serif headings use zero tracking.
 - **No decorative stock imagery or video.** Images are limited to the workspace archive/editor plates and covers on published review pages; no project screenshots, video, embeds, or third-party hotlinks.
 
@@ -71,7 +72,7 @@ No work-experience timeline, résumé, project screenshots, `/work/`, colophon, 
 - No corporate or clinical framing; no inventing personal memories, routines, or reviews not present in content.
 - Danke Hidayat is the site identity. Nishimiya is his stated AO3 pen name and the label for persona links; it is never used as the site title or as a substitute for his name.
 - No AO3 works list or NSFW content, no work experience or résumé, no project screenshots, no third-party art, wallpapers, stock photography, embeds, analytics, cookies, or hotlinks.
-- No client-side JavaScript, no framework, no CSS framework, no animation library.
+- No third-party scripts, framework, no CSS framework, no animation library. One tiny inline head script handles the theme preference/toggle; the site stays complete and legible without it.
 - Content must be complete and legible without JavaScript. Reduced motion settles all content immediately with no transforms or transitions.
 - Reviews list only what Danke has chosen to write about. No tracker imports, scores, chapter/volume counts, placeholder reviews, or anime watch lists.
 
@@ -81,13 +82,13 @@ First person, neutral and plain, in Danke's own cadence: short declaratives brai
 
 ## Technical contract
 
-- Static Astro build; `trailingSlash: always`; one stylesheet in `src/styles/site.css` (~27.9 KB raw, ~5.5 KB gzip).
-- Zero runtime JS; 15 pages plus `/rss.xml`; `dist/` roughly 6.5 MB across 110 files, including Sharp-generated AVIF/WebP workspace plates. Cover images stay in `src/assets/covers/` until a review is published. No published review has a body yet, so no `/reviews/[slug]/` pages are emitted yet.
-- Motion is CSS-only: `leaf-in` entrance stagger, underline/arrow transitions, back-arrow nudge, vertical-rule accent and 4px annotation nudge on hover/focus, 160ms `@view-transition` fade where supported, all removed under `prefers-reduced-motion: reduce`.
-- Home fits inside 1440x900 (footer bottom at 900); centered on taller desktops; annotations fold below `860px`; no horizontal overflow from 320px up; 44px minimum touch targets on mobile.
+- Static Astro build; `trailingSlash: always`; one stylesheet in `src/styles/site.css` (~31.6 KB raw, ~6.2 KB gzip).
+- No standalone/runtime JS files; one tiny inline head script handles the theme preference and toggle. 15 pages plus `/rss.xml`; `dist/` roughly 6.6 MB across 110 files, including Sharp-generated AVIF/WebP workspace plates. Cover images stay in `src/assets/covers/` until a review is published. No published review has a body yet, so no `/reviews/[slug]/` pages are emitted yet.
+- Motion is CSS-only except the tiny inline theme script: `leaf-in` entrance stagger, underline/arrow transitions, back-arrow nudge, vertical-rule accent and 4px annotation nudge on hover/focus, theme sun/moon rotate-and-fade swap, 160ms `@view-transition` fade where supported, all removed under `prefers-reduced-motion: reduce`.
+- Home fits inside 1440x900 with the fixed footer at 900; centered on taller desktops; annotations fold below `860px`; no horizontal overflow from 320px up; 44px minimum touch targets on mobile (including theme toggle and Back to top).
 - Semantics: one `h1` per page, skip link, visible focus outline, `lang="en"`, labelled landmarks, accessible link names, external links tagged in screen-reader text.
-- Verification: `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` (42 Playwright tests: smoke, responsive, reduced-motion, keyboard/a11y), desktop/mobile screenshots.
+- Verification: `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` (48 Playwright tests: smoke, responsive, reduced-motion, keyboard/a11y), desktop/mobile screenshots in light and dark.
 
 ## Out of scope
 
-Work experience timeline, résumé downloads, project screenshots, decorative stock photography, video, dark mode, theme toggle, search, CMS, comments, newsletter, analytics, social embeds, AO3 works listing, tag archive pages, old-route redirects, reading trackers, scores, progress counters, anime watch lists.
+Work experience timeline, résumé downloads, project screenshots, decorative stock photography, video, search, CMS, comments, newsletter, analytics, social embeds, AO3 works listing, tag archive pages, old-route redirects, reading trackers, scores, progress counters, anime watch lists.

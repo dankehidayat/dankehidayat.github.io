@@ -43,7 +43,14 @@ test('hovering a margin link only accents that link', async ({ page }) => {
     await page.goto('/');
     const projects = page.locator('.margin-note__link[href="/projects/"]');
     const certifications = page.locator('.margin-note__sublink[href="/certifications/"]');
-    const accent = 'rgb(144, 0, 0)';
+    const accent = await page.evaluate(() => {
+        const probe = document.createElement('span');
+        probe.style.color = 'var(--accent)';
+        document.body.appendChild(probe);
+        const color = getComputedStyle(probe).color;
+        probe.remove();
+        return color;
+    });
 
     const projectRest = await projects.evaluate((element) => getComputedStyle(element).color);
     const certificationRest = await certifications.evaluate((element) => getComputedStyle(element).color);
@@ -185,6 +192,98 @@ test('copy stays roman and arrows are icon-library glyphs', async ({ page }) => 
     for (const selector of ['.review-entry__title', '.review-tag']) {
         await expect(page.locator(selector).first()).toHaveCSS('font-style', 'normal');
     }
+});
+
+test('theme toggle switches, persists, and updates its accessible label', async ({ page }) => {
+    await page.goto('/');
+    const html = page.locator('html');
+    const toggle = page.locator('[data-theme-toggle]');
+    const initial = await html.getAttribute('data-theme');
+    expect(['light', 'dark']).toContain(initial);
+    const next = initial === 'light' ? 'dark' : 'light';
+    const initialLabel = next === 'dark' ? 'Switch to dark theme' : 'Switch to light theme';
+    const nextLabel = next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    const initialMeta = initial === 'light' ? '#ffffff' : '#171614';
+    const nextMeta = next === 'light' ? '#ffffff' : '#171614';
+    const nextBackground = next === 'light' ? 'rgb(255, 255, 255)' : 'rgb(23, 22, 20)';
+
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-label', initialLabel);
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', initialMeta);
+
+    await toggle.click();
+    await expect(html).toHaveAttribute('data-theme', next);
+    await expect(toggle).toHaveAttribute('aria-label', nextLabel);
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', nextMeta);
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(nextBackground);
+
+    await page.reload();
+    await expect(html).toHaveAttribute('data-theme', next);
+    await expect(toggle).toHaveAttribute('aria-label', nextLabel);
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', nextMeta);
+
+    await toggle.click();
+    await expect(html).toHaveAttribute('data-theme', initial);
+    await expect(toggle).toHaveAttribute('aria-label', initialLabel);
+
+    await page.goto('/reviews/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', initial);
+    await expect(page.locator('[data-theme-toggle]')).toBeVisible();
+});
+
+test.describe('theme default at night in Tokyo', () => {
+    test.use({ timezoneId: 'Asia/Tokyo' });
+
+    test('defaults to dark during local evening hours', async ({ page }) => {
+        await page.clock.setFixedTime(new Date('2027-01-02T14:00:00Z'));
+        await page.goto('/');
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+        await expect(page.locator('[data-theme-toggle]')).toHaveAttribute('aria-label', 'Switch to light theme');
+        await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#171614');
+    });
+});
+
+test.describe('theme default during the day in New York', () => {
+    test.use({ timezoneId: 'America/New_York' });
+
+    test('defaults to light during local daytime hours', async ({ page }) => {
+        await page.clock.setFixedTime(new Date('2027-01-02T14:00:00Z'));
+        await page.goto('/');
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+        await expect(page.locator('[data-theme-toggle]')).toHaveAttribute('aria-label', 'Switch to dark theme');
+        await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#ffffff');
+    });
+});
+
+test('dark theme keeps social brand icons readable', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    const github = page.locator('a[href="https://github.com/dankehidayat"] .margin-note__icon');
+    expect(await github.evaluate((element) => getComputedStyle(element).color)).toBe('rgb(201, 209, 217)');
+});
+
+test('footer is a fixed bottom bar with back to top', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/workspace/');
+    const footer = page.locator('.site-foot');
+    await expect(footer).toBeVisible();
+    expect(await footer.evaluate((element) => getComputedStyle(element).position)).toBe('fixed');
+    const before = await footer.boundingBox();
+    expect(before).not.toBeNull();
+    expect(Math.round(before!.y + before!.height)).toBe(900);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeGreaterThan(900);
+
+    await page.evaluate(() => window.scrollTo(0, 700));
+    const after = await footer.boundingBox();
+    expect(after).not.toBeNull();
+    expect(Math.round(after!.y + after!.height)).toBe(900);
+
+    const top = footer.locator('.site-foot__top');
+    await expect(top).toHaveText('Back to top');
+    await expect(top).toHaveAttribute('href', '#main');
+    await top.click();
+    await expect(page).toHaveURL(/#main$/);
 });
 
 test('media stays local and only setup plates use images on public pages', async ({ page }) => {

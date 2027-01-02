@@ -20,6 +20,12 @@ test('home content is settled immediately with reduced motion', async ({ page })
 
     const ruleTransform = await page.locator('.leaf__rule').evaluate((element) => getComputedStyle(element).transform);
     expect(['none', 'matrix(1, 0, 0, 1, 0, 0)']).toContain(ruleTransform);
+
+    const toggleTransition = await page
+        .locator('.theme-toggle__icon')
+        .first()
+        .evaluate((element) => getComputedStyle(element).transitionDuration);
+    expect(toggleTransition).toContain('0s');
 });
 
 test('margin annotations do not nudge or animate under reduced motion', async ({ page }) => {

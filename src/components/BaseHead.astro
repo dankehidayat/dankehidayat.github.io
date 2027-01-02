@@ -16,7 +16,55 @@ const indexable = import.meta.env.PUBLIC_INDEXABLE !== 'false' && !noindex;
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalUrl} />
 <meta name="robots" content={indexable ? 'index, follow' : 'noindex, nofollow'} />
+<meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#ffffff" />
+<script is:inline>
+    (() => {
+        const root = document.documentElement;
+        const key = 'theme';
+        const stored = () => {
+            try {
+                const value = localStorage.getItem(key);
+                return value === 'light' || value === 'dark' ? value : null;
+            } catch {
+                return null;
+            }
+        };
+        const preferred = () => {
+            const hour = new Date().getHours();
+            return hour >= 18 || hour < 6 ? 'dark' : 'light';
+        };
+        const sync = (theme) => {
+            root.dataset.theme = theme;
+            root.style.colorScheme = theme;
+            root.classList.add('theme-ready');
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', theme === 'dark' ? '#171614' : '#ffffff');
+            document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+                const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+                button.setAttribute('aria-label', label);
+                button.setAttribute('title', label);
+            });
+        };
+        const setTheme = (theme, persist) => {
+            sync(theme);
+            if (!persist) return;
+            try {
+                localStorage.setItem(key, theme);
+            } catch {
+                // Ignore storage failures and keep the in-page theme.
+            }
+        };
+        const resolve = () => stored() || preferred();
+        setTheme(resolve(), false);
+        document.addEventListener('DOMContentLoaded', () => sync(resolve()));
+        document.addEventListener('click', (event) => {
+            const target = event.target instanceof Element ? event.target.closest('[data-theme-toggle]') : null;
+            if (!target) return;
+            setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+        });
+    })();
+</script>
 <link rel="preload" href="/fonts/instrument-serif-roman.woff2" as="font" type="font/woff2" crossorigin />
 <meta property="og:type" content="website" />
 <meta property="og:title" content={title} />

@@ -99,7 +99,11 @@ import { siteConfig } from '../data/site-config';
                                                 href={link.href}
                                                 target={link.href.startsWith('http') ? '_blank' : undefined}
                                                 rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                                                style={link.brandColor ? `--brand-color: ${link.brandColor}` : undefined}
+                                                style={
+                                                    link.brandColor
+                                                        ? `--brand-color: ${link.brandColor}; --brand-color-dark: ${link.darkBrandColor ?? link.brandColor}`
+                                                        : undefined
+                                                }
                                             >
                                                 <Icon name={link.icon} class="margin-note__icon" aria-hidden="true" />
                                                 <span>{link.label}</span>
@@ -110,7 +114,11 @@ import { siteConfig } from '../data/site-config';
                                         ) : (
                                             <span
                                                 class="link-static"
-                                                style={link.brandColor ? `--brand-color: ${link.brandColor}` : undefined}
+                                                style={
+                                                    link.brandColor
+                                                        ? `--brand-color: ${link.brandColor}; --brand-color-dark: ${link.darkBrandColor ?? link.brandColor}`
+                                                        : undefined
+                                                }
                                             >
                                                 <Icon name={link.icon} class="margin-note__icon" aria-hidden="true" />
                                                 <span>{link.label}</span>
