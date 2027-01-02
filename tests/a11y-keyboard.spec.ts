@@ -2,11 +2,11 @@ import { test, expect } from '@playwright/test';
 
 const routes = [
     '/',
-    '/reading/',
+    '/reviews/',
     '/projects/',
     '/projects/selene/',
     '/certifications/',
-    '/setup/',
+    '/workspace/',
     '/blog/',
     '/not-a-real-page/'
 ];
@@ -39,7 +39,7 @@ test('skip link is the first tab stop and reaches main', async ({ page }) => {
 
 test('home links are reachable by keyboard with a visible focus ring', async ({ page }) => {
     await page.goto('/');
-    const reading = page.locator('.margin-note--reading a[href="/reading/"]');
+    const reading = page.locator('.margin-note--reading a[href="/reviews/"]');
     await reading.focus();
     const outline = await reading.evaluate((element) => {
         const style = getComputedStyle(element);
@@ -47,7 +47,7 @@ test('home links are reachable by keyboard with a visible focus ring', async ({ 
     });
     expect(outline.style).not.toBe('none');
     expect(outline.width).not.toBe('0px');
-    await expect(reading).toHaveAttribute('href', '/reading/');
+    await expect(reading).toHaveAttribute('href', '/reviews/');
 });
 
 test('every public page has one h1, a language, and accessible link names', async ({ page }) => {
@@ -89,13 +89,13 @@ test('mobile touch targets meet the 44px floor', async ({ page }) => {
     expect(homeTargets.length).toBeGreaterThan(5);
     for (const height of homeTargets) expect(height).toBeGreaterThanOrEqual(43.5);
 
-    await page.goto('/reading/');
+    await page.goto('/reviews/');
     const readingBack = await page
         .locator('.back-link')
         .evaluate((link) => link.getBoundingClientRect().height);
     expect(readingBack).toBeGreaterThanOrEqual(43.5);
 
-    await page.goto('/setup/');
+    await page.goto('/workspace/');
     const setupTargets = await page
         .locator('.back-link, .setup-entry__link, .setup-release__name a')
         .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().height));
@@ -141,7 +141,7 @@ test('footer text meets AA contrast on white', async ({ page }) => {
 });
 
 test('back link has a visible focus ring on reading pages', async ({ page }) => {
-    await page.goto('/reading/');
+    await page.goto('/reviews/');
     const back = page.locator('.back-link');
     await back.focus();
     const outline = await back.evaluate((element) => {

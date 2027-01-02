@@ -2,11 +2,11 @@ import { test, expect } from '@playwright/test';
 
 const publicRoutes = [
     '/',
-    '/reading/',
+    '/reviews/',
     '/projects/',
     '/projects/selene/',
     '/certifications/',
-    '/setup/',
+    '/workspace/',
     '/blog/',
     '/not-a-real-page/'
 ];
@@ -67,14 +67,15 @@ test('hovering a margin link only accents that link', async ({ page }) => {
 test('home links to margin notes and split Other links', async ({ page }) => {
     await page.goto('/');
     const readingNote = page.locator('.margin-note--reading');
-    await expect(readingNote.locator('a[href="/reading/"]')).toBeVisible();
-    await expect(readingNote.locator('a[href="/watching/"]')).toHaveCount(0);
+    await expect(readingNote.locator('a[href="/reviews/"]')).toContainText('Reviews');
+    await expect(page.locator('a[href="/reading/"], a[href="/watching/"]')).toHaveCount(0);
     await expect(readingNote.locator('a[href="/blog/"]')).toBeVisible();
     await expect(page.locator('.margin-note--blog')).toHaveCount(0);
     await expect(page.locator('.margin-note--projects a[href="/projects/"]')).toBeVisible();
     await expect(page.locator('.margin-note--projects a[href="/certifications/"]')).toBeVisible();
-    await expect(page.locator('.margin-note--projects a[href="/setup/"]')).toBeVisible();
-    await expect(page.locator('.margin-note--projects a[href="/setup/"]')).toContainText('My desk setup');
+    await expect(page.locator('.margin-note--projects a[href="/workspace/"]')).toBeVisible();
+    await expect(page.locator('.margin-note--projects a[href="/workspace/"]')).toContainText('Workspace');
+    await expect(page.locator('a[href="/setup/"]')).toHaveCount(0);
     await expect(page.locator('a[href="https://archiveofourown.org/users/nishimiya"]')).not.toHaveCount(0);
 
     // Margin navigations use proper arrow icons rather than unicode arrows or extra leading icons.
@@ -180,14 +181,14 @@ test('copy stays roman and arrows are icon-library glyphs', async ({ page }) => 
     expect(homeText).not.toContain('→');
     expect(homeText).not.toContain('←');
 
-    await page.goto('/reading/');
-    for (const selector of ['.reviews-group__label', '.review-entry__title']) {
+    await page.goto('/reviews/');
+    for (const selector of ['.review-entry__title', '.review-tag']) {
         await expect(page.locator(selector).first()).toHaveCSS('font-style', 'normal');
     }
 });
 
 test('media stays local and only setup plates use images on public pages', async ({ page }) => {
-    const imageRoutes = new Set(['/setup/']);
+    const imageRoutes = new Set(['/workspace/']);
     for (const path of publicRoutes) {
         await page.goto(path);
         await expect(page.locator('video, audio, iframe, object, embed')).toHaveCount(0);
@@ -218,18 +219,19 @@ test('media stays local and only setup plates use images on public pages', async
 });
 
 test('reading is a personal review shelf with only reading entries published', async ({ page }) => {
-    await page.goto('/reading/');
-    await expect(page).toHaveTitle('Reading · Danke Hidayat');
-    await expect(page.locator('h1')).toHaveText('Reading');
+    await page.goto('/reviews/');
+    await expect(page).toHaveTitle('Reviews · Danke Hidayat');
+    await expect(page.locator('h1')).toHaveText('Reviews');
     await expect(page.locator('.page-head__desc')).toHaveText('A short list of things I’ve loved enough to write about.');
 
     await expect(page.locator('.reviews-status__heading')).toHaveText(['Currently reading']);
-    await expect(page.locator('.reviews-group__label')).toHaveText(['Manga', 'Fiction', 'Non-fiction']);
+    await expect(page.locator('.reviews-group')).toHaveCount(0);
+    await expect(page.locator('.review-tag')).toHaveText(['#manga', '#book', '#book']);
     await expect(page.locator('.review-entry')).toHaveCount(3);
     await expect(page.locator('.review-entry__title')).toHaveText([
         'Koharu to Minato.',
-        'Max Havelaar.',
-        'Letters to a Young Poet.'
+        'Letters to a Young Poet.',
+        'Max Havelaar.'
     ]);
     await expect(page.locator('.review-entry__link')).toHaveCount(0);
 
@@ -246,14 +248,21 @@ test('reading is a personal review shelf with only reading entries published', a
 
 test('review-only routes replace tracker and anime lists', async ({ page }) => {
     for (const path of [
+        '/reading/',
+        '/setup/',
         '/reading/rereading/',
         '/reading/completed/',
         '/reading/planning/',
         '/reading/paused/',
         '/reading/dropped/',
         '/watching/',
-        '/reading/yagate-kimi-ni-naru/',
-        '/reading/amayo-no-tsuki/'
+        '/reviews/rereading/',
+        '/reviews/completed/',
+        '/reviews/planning/',
+        '/reviews/paused/',
+        '/reviews/dropped/',
+        '/reviews/amayo-no-tsuki/',
+        '/reviews/shuuniichido-classmate-wo-kau-hanashi-ln/'
     ]) {
         const response = await page.goto(path);
         expect(response?.status()).toBe(404);
@@ -333,15 +342,21 @@ test('project detail links use consistent Website naming', async ({ page }) => {
 });
 
 test('my desk setup tells the keyboard story and tracks dotfile releases', async ({ page }) => {
-    await page.goto('/setup/');
-    await expect(page).toHaveTitle('My desk setup · Danke Hidayat');
-    await expect(page.locator('h1')).toHaveText('My desk setup');
+    await page.goto('/workspace/');
+    await expect(page).toHaveTitle('Workspace · Danke Hidayat');
+    await expect(page.locator('h1')).toHaveText('Workspace');
 
     const bodyText = await page.locator('.setup-page').innerText();
-    expect(bodyText).toContain('No showroom here.');
+    expect(bodyText).toContain(
+        'This is where most of my time goes—coding, writing stories, learning random new stuff, soldering a PCB, or reading (though reading in bed is still way nicer).'
+    );
+    expect(bodyText).toContain(
+        'I run pretty much everything off my office MacBook. Nothing fancy going on here, just a mechanical keyboard and a dusty table.'
+    );
+    expect(bodyText).not.toContain('No showroom here.');
+    expect(bodyText).not.toContain('This is where I sit to code');
     expect(bodyText).toContain('I love lubing switches and modding my keyboards');
     expect(bodyText).toContain('the aching back pain I get... trying out different switches... is rewarding');
-    expect(bodyText).not.toContain('—');
     for (const removed of ['Logitech M170', 'CCA C10', 'Ugreen', 'G-SHOCK', 'Tecware']) {
         expect(bodyText).not.toContain(removed);
     }

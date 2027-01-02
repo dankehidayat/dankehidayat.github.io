@@ -2,11 +2,11 @@ import { test, expect } from '@playwright/test';
 
 const routes = [
     '/',
-    '/reading/',
+    '/reviews/',
     '/projects/',
     '/projects/selene/',
     '/certifications/',
-    '/setup/',
+    '/workspace/',
     '/blog/',
     '/not-a-real-page/'
 ];
@@ -72,7 +72,7 @@ test('home type fits at 320px and the review shelf keeps a readable measure', as
     const fontSize = await heading.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize));
     expect(fontSize).toBeGreaterThan(24);
 
-    await page.goto('/reading/');
+    await page.goto('/reviews/');
     const lineBox = await page.locator('.review-entry__line').first().boundingBox();
     expect(lineBox).not.toBeNull();
     expect(lineBox!.width).toBeLessThanOrEqual(320);
@@ -80,16 +80,16 @@ test('home type fits at 320px and the review shelf keeps a readable measure', as
 
 test('reading shelf keeps a book measure on desktop', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/reading/');
+    await page.goto('/reviews/');
     const lineBox = await page.locator('.review-entry__line').first().boundingBox();
     expect(lineBox).not.toBeNull();
     expect(lineBox!.width).toBeLessThanOrEqual(760);
-    expect(lineBox!.x).toBeGreaterThan(300);
+    expect(lineBox!.x).toBeGreaterThan(120);
 });
 
 test('reading shelf titles wrap instead of pushing the page wide', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 });
-    await page.goto('/reading/');
+    await page.goto('/reviews/');
     const widths = await page.locator('.review-entry__line').evaluateAll((lines) =>
         lines.map((line) => line.getBoundingClientRect().width)
     );

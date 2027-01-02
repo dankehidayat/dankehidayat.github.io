@@ -1,13 +1,13 @@
 # dankehidayat.my.id
 
-Personal site of Danke Hidayat. One white book leaf with a short note, a personal literature review shelf, projects, certifications, and a blog ready for its first post.
+Personal site of Danke Hidayat. One white book leaf with a short note, a personal reviews shelf, projects, certifications, a workspace page, and a blog ready for its first post.
 
-- **Home** (`/`) — name, four short paragraphs, and margin annotations: Projects (+ Certifications + My desk setup), Reading (+ Blog), and Other links.
-- **Reading** (`/reading/`) — a personal literature review shelf: Reading and Completed sections grouped by Manga, Light novels, Fiction, and Non-fiction. Reading entries show a title and optional one-line summary; Completed entries link to their review once one is written. No counts, scores, chapter tracking, jump rails, or placeholders.
-- **Review notes** (`/reading/[slug]/`) — generated only for published entries with review prose: title, creator, format and status, optional cover plate from AniList, the review, and a links margin. Pages are body-gated, so no placeholders ship; none are published yet because no review body has been written.
+- **Home** (`/`) — name, four short paragraphs, and margin annotations: Projects (+ Certifications + Workspace), Reviews (+ Blog), and Other links.
+- **Reviews** (`/reviews/`) — a personal reviews shelf for books, manga, and anime. Non-empty Currently reading and Completed sections list entries alphabetically with medium tags (`#book`, `#manga`, `#anime`); Reading entries show a title and optional one-line summary, Completed entries link to their review once written. No counts, scores, chapter tracking, format groups, jump rails, or placeholders.
+- **Review notes** (`/reviews/[slug]/`) — generated only for published entries with review prose: title, creator, tags and status, optional cover plate from AniList, the review, and a links margin. Pages are body-gated, so no placeholders ship; none are published yet because no published review has a body.
 - **Projects** (`/projects/` and `/projects/[slug]/`) — eight project records grouped by year.
 - **Certifications** (`/certifications/`) — eleven certificates grouped by issuer (IBM, EDUCBA, Cisco).
-- **My desk setup** (`/setup/`) — keyboard notes, desk hardware, daily tools, release-version dotfiles, and old Linux desktop screenshots.
+- **Workspace** (`/workspace/`) — keyboard notes, desk hardware, daily tools, release-version dotfiles, and old Linux desktop screenshots.
 - **Blog** (`/blog/` and `/blog/[slug]/`) — year-grouped post index, MDX article pages, and `/rss.xml`; currently empty.
 - **404** — a plain missing-page leaf.
 
@@ -21,9 +21,9 @@ The reading column is `minmax(0, 36rem)` with a `14rem` margin column beside it.
 
 Inner pages share a book-title masthead: a short red tick, a large serif title, and the page description set as a sans deck beneath it, closed by one hairline. The back button is a serif label beside a small outlined arrow panel that fills red and nudges the arrow left on hover or focus. Projects, Certifications, and Blog use an annotated-bibliography layout: a sans marginal group label with its own red tick, then hanging-indent paragraphs where a bold sans title runs inline into its sans description or metadata. No rows, columns, borders, or cards. The Projects page uses short plain descriptions, not tech stacks, and does not link to Certifications.
 
-**Reading** is a quiet review shelf rather than a tracker. Below the masthead and intro (“A short list of things I’ve loved enough to write about.”), serif section headings mark Currently reading and Completed when they have entries. Format groups (Manga, Light novels, Fiction, Non-fiction) use sans red-tick labels in an 8.5rem left rail. Entries are hanging-indent sans paragraphs: Reading shows a bold title plus an optional summary; Completed links the title and creator to the review. There are no counts, status tabs, scores, chapter metadata, jump rails, Notes shelf, legend, or placeholders. Review notes keep the shared book-leaf layout with a top back link to Reading, cover plate when available, creator, `Format · Status` meta line, review prose, and a visible Links heading; there is no bottom return link or pager.
+**Reviews** is a quiet personal shelf rather than a tracker. Below the masthead and intro (“A short list of things I’ve loved enough to write about.”), serif section headings mark Currently reading and Completed when they have entries. Entries are alphabetical hanging-indent sans paragraphs with inline muted medium tags (`#book`, `#manga`, `#anime`): Reading shows a bold title plus an optional summary; Completed links the title and creator to the review. There are no counts, status tabs, scores, chapter metadata, format groups, jump rails, Notes shelf, legend, or placeholders. Review notes keep the shared book-leaf layout with a top back link to Reviews, cover plate when available, creator, `#tag · Status` meta line, review prose, and a visible Links heading; there is no bottom return link or pager.
 
-**My desk setup** has its own typography-led layout: serif section headings in a left rail, a sans keyboard story with board names, a release-version ledger for dotfiles, two Neovim theme plates, and an asymmetric Old desktops grid of seven Linux screenshots without captions. Reading detail pages add a local cover plate beside the title, credited to AniList.
+**Workspace** has its own typography-led layout: a prose masthead description, serif section headings in a left rail, a sans keyboard story with board names, a release-version ledger for dotfiles, two Neovim theme plates, and an asymmetric Old desktops grid of seven Linux screenshots without captions. Review detail pages add a local cover plate beside the title, credited to AniList.
 
 Motion is CSS only: a short entrance stagger, underline, arrow, and icon transitions, a soft vertical-rule accent, and a 160ms cross-document fade where `@view-transition` is supported. Under `prefers-reduced-motion: reduce`, animation, transitions, nudges, and transforms are removed; all content is visible immediately without JavaScript.
 
@@ -51,7 +51,7 @@ pnpm test         # Playwright smoke, responsive, reduced-motion, a11y specs
 pnpm test:ui      # Playwright interactive UI
 ```
 
-The build emits 15 pages plus `/rss.xml` in roughly 6.5 MB total (110 files): one 28.3 KB stylesheet (~5.5 KB gzip), optimized AVIF/WebP image ladders for 9 setup plates, one font file, the favicon, and HTML. No JavaScript files are emitted. Review pages and reading covers are only built when a published review has body prose.
+The build emits 15 pages plus `/rss.xml` in roughly 6.5 MB total (110 files): one 27.9 KB stylesheet (~5.5 KB gzip), optimized AVIF/WebP image ladders for 9 workspace plates, one font file, the favicon, and HTML. No JavaScript files are emitted. Review pages and covers are only built when a published review has body prose.
 
 ## Content
 
@@ -60,24 +60,23 @@ Reviews live in `src/content/reviews/*.mdx` with frontmatter validated in `src/c
 ```yaml
 title: ...
 creator: ...
-kind: manga | light-novel | fiction | non-fiction
+tags: [book | manga | anime]  # required, one or more; shown as #book, #manga, #anime
 status: reading | completed
-summary: ...        # optional one-line note for a Reading entry
+summary: ...        # optional one-line note for a Currently reading entry
 cover: ...          # optional cover slug override
-tags: [...]         # optional
 draft: false        # drafts stay hidden
 links:
   - label: ...
     href: ...
 ```
 
-`src/lib/reviews.ts` filters drafts, sorts published entries by format order then title, groups by format, and enforces the review-only rule: a published Completed entry must have non-empty body prose or the build throws. `/reading/` currently shows the three published Reading entries — Koharu to Minato (manga), Max Havelaar (fiction), and Letters to a Young Poet (non-fiction) — with titles only. The other 18 book entries are kept as `draft: true` until Danke writes their reviews, so Completed is omitted on the shelf for now. Detail pages at `/reading/[slug]/` are generated only by `getReviewPages()` from published entries with body prose; no placeholder review pages ship.
+`src/lib/reviews.ts` filters drafts, sorts published entries alphabetically by title, enforces the review-only rule (a published Completed entry must have non-empty body prose or the build throws), and gates detail pages to published entries with body prose via `getReviewPages()`. `/reviews/` currently shows the three published Currently reading entries alphabetically — Koharu to Minato (`#manga`), Letters to a Young Poet (`#book`), and Max Havelaar (`#book`) — with titles only. Eighteen completed book entries remain `draft: true` until Danke writes their reviews, and three additional review drafts exist: Shuukura (with WIP body prose), Amayo no Tsuki, and Revue Starlight (no body yet). Completed is omitted on the shelf until a body is published. Detail pages at `/reviews/[slug]/` are generated only from published entries with prose; no placeholder review pages ship.
 
-The old tracking layer was archived outside the build: `docs/archive/reading-catalogue.ts` holds the 941-row AniList export (886 manga and 55 light novels), and `docs/archive/watching/` holds the 14 anime detail stubs. The 35 restored cover images remain in `src/assets/covers/` and are mapped by `src/lib/covers.ts`, honouring the `cover` override for `ura-sekai-picnic-ln`; they appear on published review detail pages with a small “Cover via AniList” credit.
+The old tracking layer was archived outside the build: `docs/archive/reading-catalogue.ts` holds the 941-row AniList export (886 manga and 55 light novels), and `docs/archive/watching/` holds 13 archived anime stubs; the Revue Starlight anime draft now lives in `src/content/reviews/`. The 35 restored cover images remain in `src/assets/covers/` and are mapped by `src/lib/covers.ts`, honouring the `cover` override for `ura-sekai-picnic-ln`; they appear on published review detail pages with a small “Cover via AniList” credit.
 
 Projects live in `src/content/projects/*.md` (8 files). Their descriptions, body notes, and Details bullets are written in Danke's natural, outgoing first-person voice for a general audience; technical tool names stay in the Built with list. Project links use consistent labels: `Website`, `Repository`, and `Data`; these live with tech stacks in `src/data/projects.ts`. Certifications are in `src/data/certifications.ts` and are grouped by issuer on `/certifications/`; credential links place the arrow icon after the word. Outbound links and their two groups (`Danke Hidayat` and `Nishimiya`) are in `src/data/site-config.ts`. Add or edit content, then run `pnpm typecheck && pnpm build`.
 
-`src/data/setup.ts` holds the desk hardware, keyboards, spare switches, tools (including the 2024 Hyprland bootstrap helper), and four versioned dotfile releases (1.0 Archrice 2019, 2.0 BSPWM dotfiles 2022, 3.0 Openbox dotfiles 2023, 4.0 Hyprland dotfiles 2024). Local setup images live in `src/assets/setup/` and render through Astro `<Picture>` with AVIF/WebP sources; the Old desktops grid intentionally has no captions, with descriptive alt text instead.
+`src/data/setup.ts` holds the workspace hardware, keyboards, spare switches, tools (including the 2024 Hyprland bootstrap helper), and four versioned dotfile releases (1.0 Archrice 2019, 2.0 BSPWM dotfiles 2022, 3.0 Openbox dotfiles 2023, 4.0 Hyprland dotfiles 2024). Local workspace images live in `src/assets/setup/` and render through Astro `<Picture>` with AVIF/WebP sources; the Old desktops grid intentionally has no captions, with descriptive alt text instead. The `/workspace/` masthead copy is Danke's two-paragraph prose description verbatim; section content is unchanged and the internal `setup-*` CSS/data names stay for stability.
 
 Blog posts live in `src/content/blog/*.mdx`, validated by `src/content.config.ts`:
 
@@ -119,4 +118,4 @@ Promotion PRs use merge commits (`devel` → `staging` → `main`). CI (`.github
 
 ## Credits
 
-Text and code by Danke Hidayat. Type uses self-hosted Instrument Serif roman (SIL Open Font License) with system Georgia/Iowan/Times and Lucida Grande/Verdana fallbacks, without italics. Icons come from Simple Icons and Lucide via `astro-icon`: social links in Other links and arrow icons for navigation. The favicon is a Lucide `book-open` glyph. Setup archive images are Danke's old desktop and editor screenshots; reading covers are local copies fetched from AniList and belong to their publishers and creators. No decorative stock photography, video, trackers, or cookies are used.
+Text and code by Danke Hidayat. Type uses self-hosted Instrument Serif roman (SIL Open Font License) with system Georgia/Iowan/Times and Lucida Grande/Verdana fallbacks, without italics. Icons come from Simple Icons and Lucide via `astro-icon`: social links in Other links and arrow icons for navigation. The favicon is a Lucide `book-open` glyph. Workspace archive images are Danke’s old desktop and editor screenshots; review covers are local copies fetched from AniList and belong to their publishers and creators. No decorative stock photography, video, trackers, or cookies are used.

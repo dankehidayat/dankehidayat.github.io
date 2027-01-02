@@ -48,11 +48,10 @@ const reviews = defineCollection({
         z.object({
             title: z.string(),
             creator: z.string(),
-            kind: z.enum(['manga', 'light-novel', 'fiction', 'non-fiction']),
             status: z.enum(['reading', 'completed']).default('completed'),
             summary: z.string().optional(),
             cover: z.string().optional(),
-            tags: z.array(z.string()).default([]),
+            tags: z.array(z.enum(['book', 'manga', 'anime'])).min(1),
             draft: z.boolean().default(false),
             links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
             seo: seoSchema(image).optional()

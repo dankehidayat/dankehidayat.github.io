@@ -42,7 +42,7 @@ test('margin annotations do not nudge or animate under reduced motion', async ({
 });
 
 test('reading shelf remains readable with reduced motion', async ({ page }) => {
-    await page.goto('/reading/');
+    await page.goto('/reviews/');
     await expect(page.locator('h1')).toBeVisible();
     const entryAnimation = await page
         .locator('.review-entry__line')
