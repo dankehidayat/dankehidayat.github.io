@@ -1,0 +1,227 @@
+---
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { setupDesk, setupKeyboards, setupReleases, setupSwitches, setupTools } from '../data/setup';
+import archrice from '../assets/setup/archrice.jpg';
+import neovimDawn from '../assets/setup/neovim_rose-pine-dawn.webp';
+import neovimMain from '../assets/setup/neovim_rose-pine-main.webp';
+import openboxDesktop from '../assets/setup/openbox-desktop.jpg';
+import openboxSddm from '../assets/setup/openbox-sddm.jpg';
+import rice2020 from '../assets/setup/rice-2020.jpg';
+import rice2021 from '../assets/setup/rice-2021.jpg';
+import rice2022 from '../assets/setup/rice-2022.jpg';
+import riceFlashbang from '../assets/setup/rice-flashbang.jpg';
+
+const archiveShots = [
+    {
+        image: archrice,
+        alt: 'Arch Linux desktop with bspwm, a system info terminal, and an anime wallpaper from 2019.'
+    },
+    {
+        image: openboxSddm,
+        alt: 'Openbox login screen with a dark panel on the left and a pink anime wallpaper on the right.'
+    },
+    {
+        image: rice2020,
+        alt: 'Arch Linux desktop with a beige background, a tall sunflower painting, and a terminal.'
+    },
+    {
+        image: openboxDesktop,
+        alt: 'Openbox desktop with a pink anime wallpaper, a terminal window, and a status bar.'
+    },
+    {
+        image: rice2021,
+        alt: 'Arch Linux desktop with a mint background, an anime wallpaper, a music player, and a terminal.'
+    },
+    {
+        image: rice2022,
+        alt: 'Arch Linux desktop with a dark anime wallpaper, a terminal fetch, and a small sidebar.'
+    },
+    {
+        image: riceFlashbang,
+        alt: 'Arch Linux desktop with a pastel street wallpaper, a music player, and a terminal window.'
+    }
+];
+
+const endPunctuation = /[.!?。！？]$/;
+const needsPeriod = (text: string) => !endPunctuation.test(text);
+---
+
+<BaseLayout
+    title="Workspace · Danke Hidayat"
+    description="The desk where I spend most of my time coding, writing, reading, and tinkering, with my keyboards, tools, old desktops, and dotfiles."
+>
+    <article class="reading-page setup-page">
+        <header class="inner-head">
+            <a class="back-link" href="/">
+                <span class="back-link__icon" aria-hidden="true">
+                    <Icon name="lucide:arrow-left" class="inline-icon" />
+                </span>
+                <span class="back-link__label">Danke Hidayat</span>
+            </a>
+        </header>
+
+        <header class="page-head">
+            <span class="page-head__rule" aria-hidden="true"></span>
+            <h1 class="page-head__title">Workspace</h1>
+            <p class="page-head__desc">
+                This is where most of my time goes—coding, writing stories, learning random new stuff, soldering a PCB,
+                or reading (though reading in bed is still way nicer).
+            </p>
+            <p class="page-head__desc">
+                I run pretty much everything off my office MacBook. Nothing fancy going on here, just a mechanical
+                keyboard and a dusty table.
+            </p>
+        </header>
+
+        <section class="setup-section" aria-labelledby="setup-keyboards">
+            <h2 class="setup-heading" id="setup-keyboards">Keyboards</h2>
+            <div class="setup-content">
+                <p class="setup-lead">
+                    I love lubing switches and modding my keyboards, the joy I get lubing each of every switches, the
+                    aching back pain I get... trying out different switches... is rewarding, just to get the sound
+                    profile that I really like.
+                </p>
+                <div class="keyboard-list">
+                    {
+                        setupKeyboards.map((keyboard) => (
+                            <div class="keyboard-item">
+                                <h3 class="keyboard-item__name">{keyboard.name}{needsPeriod(keyboard.name) && '.'}</h3>
+                                {keyboard.note && (
+                                    <>
+                                        {' '}
+                                        <p class="keyboard-item__note">{keyboard.note}</p>
+                                    </>
+                                )}
+                            </div>
+                        ))
+                    }
+                </div>
+                <p class="setup-note">
+                    <span class="setup-note__label">Spare switches</span>
+                    {setupSwitches.join(', ')}.
+                </p>
+            </div>
+        </section>
+
+        <section class="setup-section" aria-labelledby="setup-desk">
+            <h2 class="setup-heading" id="setup-desk">Desk</h2>
+            <div class="setup-content">
+                <div class="setup-entries">
+                    {
+                        setupDesk.map((item) => (
+                            <p class="setup-entry">
+                                <span class="setup-entry__title">{item.name}{needsPeriod(item.name) && '.'}</span>{' '}
+                                {item.note}
+                            </p>
+                        ))
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section class="setup-section" aria-labelledby="setup-tools">
+            <h2 class="setup-heading" id="setup-tools">Tools</h2>
+            <div class="setup-content">
+                <div class="setup-entries">
+                    {
+                        setupTools.map((item) => (
+                            <p class="setup-entry">
+                                <a
+                                    class="setup-entry__link"
+                                    href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >{item.name}{needsPeriod(item.name) && '.'}<span class="sr-only"> (opens in a new tab)</span></a>{' '}
+                                {item.note}
+                            </p>
+                        ))
+                    }
+                </div>
+                <div class="setup-tool-plates">
+                    <figure class="setup-tool-plate">
+                        <Picture
+                            src={neovimDawn}
+                            formats={['avif', 'webp']}
+                            fallbackFormat="webp"
+                            widths={[480, 800]}
+                            sizes="(min-width: 861px) 19rem, 90vw"
+                            alt="Neovim in the Rosé Pine Dawn theme showing a TypeScript file."
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    </figure>
+                    <figure class="setup-tool-plate">
+                        <Picture
+                            src={neovimMain}
+                            formats={['avif', 'webp']}
+                            fallbackFormat="webp"
+                            widths={[480, 800]}
+                            sizes="(min-width: 861px) 19rem, 90vw"
+                            alt="Neovim in the Rosé Pine Main theme showing the same TypeScript file."
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="setup-section" aria-labelledby="setup-dotfiles">
+            <h2 class="setup-heading" id="setup-dotfiles">Dotfiles</h2>
+            <div class="setup-content">
+                <div class="setup-releases">
+                    {
+                        setupReleases.map((release) => (
+                            <article class="setup-release">
+                                <div class="setup-release__meta">
+                                    <span class="setup-release__version">{release.version}</span>
+                                    <span class="setup-release__year">{release.year}</span>
+                                </div>
+                                <div class="setup-release__body">
+                                    <h3 class="setup-release__name">
+                                        <a
+                                            href={release.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            {release.name}
+                                            <span class="sr-only"> (opens in a new tab)</span>
+                                        </a>
+                                    </h3>
+                                    {release.note && <p class="setup-release__note">{release.note}</p>}
+                                </div>
+                            </article>
+                        ))
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section class="setup-section" aria-labelledby="setup-archive">
+            <h2 class="setup-heading" id="setup-archive">Old desktops</h2>
+            <div class="setup-content setup-content--wide">
+                <p class="setup-archive-intro">Linux setups from the years before this one.</p>
+                <div class="setup-gallery">
+                    {
+                        archiveShots.map((shot) => (
+                            <figure class="setup-shot">
+                                <Picture
+                                    src={shot.image}
+                                    formats={['avif', 'webp']}
+                                    fallbackFormat="webp"
+                                    widths={[600, 1200]}
+                                    sizes="(min-width: 861px) 50vw, 100vw"
+                                    alt={shot.alt}
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </figure>
+                        ))
+                    }
+                </div>
+            </div>
+        </section>
+    </article>
+</BaseLayout>

@@ -1,17 +1,17 @@
 ---
 title: 'Flora'
-description: "ESP32 environmental monitoring: temperature, humidity, pressure, and three soil-moisture probes with a live web dashboard."
+description: "A little plant monitor that keeps track of temperature, humidity, air pressure, and soil moisture."
 publishDate: 'Nov 01 2025'
 isFeatured: true
 facts:
-    - 'Three soil-moisture probes with percentage gauges, read alongside temperature, humidity, pressure and altitude.'
-    - 'RTC time synchronisation with an on-page clock and a 20×4 LCD status display.'
-    - 'Responsive dashboard refreshing every five seconds through the Blynk IoT platform.'
-    - 'WiFiManager network configuration; the hardware bill of materials is documented in the repo.'
+    - 'It reads temperature, humidity, air pressure, and moisture at three different spots in the soil.'
+    - 'The dashboard shows everything as simple numbers and gauges, plus a clock and a small screen on the device.'
+    - 'It updates every few seconds, so the page stays close to what is happening right now.'
+    - 'The project is on hold for now, but the prototype still works.'
 ---
 
-This project was another prototype design for my upcoming project in East Luwuh that involves pepper agriculture. However, there has been no latest update regarding the proposed project, so it's on hold for now.
+Flora started as a prototype for a possible project in East Luwuh, where the plan was all about pepper farming. I wanted to see if a small bunch of sensors could keep an eye on growing conditions. The bigger project has not moved forward yet, so Flora is resting on hold for now.
 
-This project is very simple and straightforward. It uses 3 cheap soil moisture sensors and a BMP280 sensor that can measure the humidity and even pressure. We can calculate the altitude based on the pressure, and it's quite decent, not so accurate, but it works.
+It is a pretty simple build. Three cheap soil moisture sensors check how wet the ground is, and a small sensor handles temperature, humidity, and air pressure. From the pressure reading, the dashboard can even estimate altitude. It is not super accurate, but it is close enough to be handy.
 
-As of when I'm writing this, at 26/09/26, the electronic and the sensors are inactive. But just for fun, I'm planning to revamp the UI/UX for better looks, unlike the discontinued but still live project, Flowpoint.
+The electronics and sensors are not active right now. I still want to give the dashboard a fresh look and a cleaner layout someday, mostly just for fun. It is a small project, but I am fond of it.

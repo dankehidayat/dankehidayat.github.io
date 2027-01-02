@@ -1,0 +1,103 @@
+---
+import { render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { coverFor } from '../../lib/covers';
+import {
+    getReviewPages,
+    orderedReviewTags,
+    reviewStatusLabels,
+    type ReviewEntry
+} from '../../lib/reviews';
+
+export async function getStaticPaths() {
+    const entries = await getReviewPages();
+    return entries.map((entry) => ({
+        params: { slug: entry.id },
+        props: { entry }
+    }));
+}
+
+interface Props {
+    entry: ReviewEntry;
+}
+
+const { entry } = Astro.props;
+const data = entry.data;
+const { Content } = await render(entry);
+const tagLine = orderedReviewTags(data.tags)
+    .map((tag) => `#${tag}`)
+    .join(' ');
+const metaLine = [tagLine, reviewStatusLabels[data.status]].join(' · ');
+const cover = coverFor(entry.id, data.cover);
+---
+
+<BaseLayout
+    title={`${data.title} · Reviews · Danke Hidayat`}
+    description={`A review of ${data.title} by ${data.creator}, written by Danke Hidayat.`}
+>
+    <article class="note-page">
+        <header class="inner-head">
+            <a class="back-link" href="/reviews/">
+                <span class="back-link__icon" aria-hidden="true">
+                    <Icon name="lucide:arrow-left" class="inline-icon" />
+                </span>
+                <span class="back-link__label">Reviews</span>
+            </a>
+        </header>
+
+        <header class:list={['note-head', { 'note-head--with-cover': cover }]}>
+            <div class="note-head__text">
+                <h1 class="note-head__title">{data.title}</h1>
+                <p class="note-head__byline">{data.creator}</p>
+                <p class="note-head__meta">{metaLine}</p>
+            </div>
+            {
+                cover && (
+                    <figure class="note-cover">
+                        <Picture
+                            src={cover}
+                            formats={['avif', 'webp']}
+                            fallbackFormat="webp"
+                            widths={[180, 360]}
+                            sizes="(min-width: 861px) 11rem, 42vw"
+                            alt={`Cover of ${data.title}`}
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <figcaption class="note-cover__credit">Cover via AniList</figcaption>
+                    </figure>
+                )
+            }
+        </header>
+
+        <div class="note-grid">
+            <div class="note-body">
+                <div class="prose">
+                    <Content />
+                </div>
+            </div>
+
+            {
+                data.links.length > 0 && (
+                    <aside class="note-margin" aria-labelledby="note-links-heading">
+                        <h2 class="margin-heading" id="note-links-heading">
+                            Links
+                        </h2>
+                        <ul class="note-margin__links" role="list">
+                            {data.links.map((link) => (
+                                <li>
+                                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                                        {link.label}
+                                        <span class="sr-only"> (opens in a new tab)</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </aside>
+                )
+            }
+        </div>
+    </article>
+</BaseLayout>

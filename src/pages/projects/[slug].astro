@@ -1,0 +1,134 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projectMeta } from '../../data/projects';
+
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export async function getStaticPaths() {
+    const projects = (await getCollection('projects')).sort(
+        (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+    );
+    return projects.map((entry, index) => ({
+        params: { slug: entry.id },
+        props: {
+            entry,
+            prev: projects[index - 1] ?? null,
+            next: projects[index + 1] ?? null
+        }
+    }));
+}
+
+interface Props {
+    entry: Awaited<ReturnType<typeof getCollection<'projects'>>>[number];
+    prev: Awaited<ReturnType<typeof getCollection<'projects'>>>[number] | null;
+    next: Awaited<ReturnType<typeof getCollection<'projects'>>>[number] | null;
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const meta = projectMeta[entry.id];
+const month = months[entry.data.publishDate.getMonth()];
+const year = entry.data.publishDate.getFullYear();
+---
+
+<BaseLayout
+    title={`${entry.data.title} · Projects · Danke Hidayat`}
+    description={entry.data.description ?? `${entry.data.title}, a project by Danke Hidayat.`}
+>
+    <article class="reading-page note-page project-page">
+        <header class="inner-head">
+            <a class="back-link" href="/projects/">
+                <span class="back-link__icon" aria-hidden="true">
+                    <Icon name="lucide:arrow-left" class="inline-icon" />
+                </span>
+                <span class="back-link__label">Projects</span>
+            </a>
+        </header>
+
+        <header class="note-head">
+            <h1 class="note-head__title">{entry.data.title}</h1>
+            <p class="note-head__meta">{month} {year}</p>
+        </header>
+
+        <div class="note-grid">
+            <div class="note-body">
+                {entry.body?.trim() ? (
+                    <div class="prose">
+                        <Content />
+                    </div>
+                ) : (
+                    <p class="note-body__desc note-body__desc--placeholder">
+                        I haven&rsquo;t written much about this one yet.
+                    </p>
+                )}
+            </div>
+
+            {
+                (entry.data.facts.length > 0 || meta) && (
+                    <aside class="note-margin" aria-label="Project details">
+                        {entry.data.facts.length > 0 && (
+                            <section class="margin-section">
+                                <h2 class="margin-heading">Details</h2>
+                                <ul class="margin-list" role="list">
+                                    {entry.data.facts.map((fact) => (
+                                        <li>{fact}</li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+                        {meta && meta.tech.length > 0 && (
+                            <section class="margin-section">
+                                <h2 class="margin-heading">Built with</h2>
+                                <p class="margin-text">{meta.tech.join(', ')}</p>
+                            </section>
+                        )}
+                        {meta && meta.links.length > 0 && (
+                            <section class="margin-section">
+                                <h2 class="margin-heading">Links</h2>
+                                <ul class="note-margin__links" role="list">
+                                    {meta.links.map((link) => (
+                                        <li>
+                                            <a href={link.href} target="_blank" rel="noopener noreferrer">
+                                                {link.label}
+                                                <span class="sr-only"> (opens in a new tab)</span>
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+                    </aside>
+                )
+            }
+        </div>
+
+        <nav class="note-pager" aria-label="Adjacent projects">
+            {
+                prev ? (
+                    <a class="note-pager__link" href={`/projects/${prev.id}/`}>
+                        <span class="note-pager__inner">
+                            <Icon name="lucide:arrow-left" class="inline-icon" aria-hidden="true" />
+                            <span>{prev.data.title}</span>
+                        </span>
+                    </a>
+                ) : (
+                    <span />
+                )
+            }
+            {
+                next ? (
+                    <a class="note-pager__link note-pager__link--next" href={`/projects/${next.id}/`}>
+                        <span class="note-pager__inner">
+                            <span>{next.data.title}</span>
+                            <Icon name="lucide:arrow-right" class="inline-icon" aria-hidden="true" />
+                        </span>
+                    </a>
+                ) : (
+                    <span />
+                )
+            }
+        </nav>
+    </article>
+</BaseLayout>

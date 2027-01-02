@@ -1,0 +1,92 @@
+---
+import { render } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatPostDate, getBlogPosts, readingMinutes, type BlogPost } from '../../lib/blog';
+
+export async function getStaticPaths() {
+    const posts = await getBlogPosts();
+    return posts.map((post, index) => ({
+        params: { slug: post.id },
+        props: {
+            post,
+            newer: posts[index - 1] ?? null,
+            older: posts[index + 1] ?? null
+        }
+    }));
+}
+
+interface Props {
+    post: BlogPost;
+    newer: BlogPost | null;
+    older: BlogPost | null;
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const minutes = readingMinutes(post.body);
+---
+
+<BaseLayout title={`${post.data.title} · Blog · Danke Hidayat`} description={post.data.description}>
+    <article class="reading-page post-page">
+        <header class="inner-head">
+            <a class="back-link" href="/blog/">
+                <span class="back-link__icon" aria-hidden="true">
+                    <Icon name="lucide:arrow-left" class="inline-icon" />
+                </span>
+                <span class="back-link__label">Blog</span>
+            </a>
+        </header>
+
+        <header class="post-head">
+            <p class="post-head__meta">
+                <time datetime={post.data.publishDate.toISOString()}>{formatPostDate(post.data.publishDate)}</time>
+                <span aria-hidden="true"> · </span>
+                <span>{minutes} min read</span>
+            </p>
+            <h1 class="post-head__title">{post.data.title}</h1>
+            <p class="page-head__desc post-head__desc">{post.data.description}</p>
+            {post.data.tags.length > 0 && <p class="post-tags">{post.data.tags.join(' · ')}</p>}
+        </header>
+
+        <div class="post-body prose">
+            <Content />
+        </div>
+
+        {
+            post.data.updatedDate && (
+                <p class="post-updated">
+                    Updated{' '}
+                    <time datetime={post.data.updatedDate.toISOString()}>{formatPostDate(post.data.updatedDate)}</time>
+                </p>
+            )
+        }
+
+        {
+            (newer || older) && (
+                <nav class="note-pager" aria-label="More posts">
+                    {newer ? (
+                        <a class="note-pager__link" href={`/blog/${newer.id}/`}>
+                            <span class="note-pager__inner">
+                                <Icon name="lucide:arrow-left" class="inline-icon" aria-hidden="true" />
+                                <span>{newer.data.title}</span>
+                            </span>
+                        </a>
+                    ) : (
+                        <span />
+                    )}
+                    {older ? (
+                        <a class="note-pager__link note-pager__link--next" href={`/blog/${older.id}/`}>
+                            <span class="note-pager__inner">
+                                <span>{older.data.title}</span>
+                                <Icon name="lucide:arrow-right" class="inline-icon" aria-hidden="true" />
+                            </span>
+                        </a>
+                    ) : (
+                        <span />
+                    )}
+                </nav>
+            )
+        }
+    </article>
+</BaseLayout>

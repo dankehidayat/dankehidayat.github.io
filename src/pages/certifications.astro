@@ -1,0 +1,92 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { certifications, type Certification } from '../data/certifications';
+
+const issuerOrder = ['IBM', 'EDUCBA', 'Cisco'];
+const grouped = new Map<string, Certification[]>();
+
+for (const cert of certifications) {
+    const issuer = cert.issuer.startsWith('Cisco') ? 'Cisco' : cert.issuer;
+    const list = grouped.get(issuer) ?? [];
+    list.push(cert);
+    grouped.set(issuer, list);
+}
+
+const groups = [...grouped.entries()]
+    .map(([issuer, items]) => ({
+        issuer,
+        items: [...items].sort((a, b) => (a.issuedSort < b.issuedSort ? 1 : a.issuedSort > b.issuedSort ? -1 : 0))
+    }))
+    .sort((a, b) => issuerOrder.indexOf(a.issuer) - issuerOrder.indexOf(b.issuer));
+const endPunctuation = /[.!?。！？]$/;
+const needsPeriod = (text: string) => !endPunctuation.test(text);
+---
+
+<BaseLayout
+    title="Certifications · Danke Hidayat"
+    description="Certificates collected by Danke Hidayat over the year."
+>
+    <article class="reading-page cert-page">
+        <header class="inner-head">
+            <a class="back-link" href="/">
+                <span class="back-link__icon" aria-hidden="true">
+                    <Icon name="lucide:arrow-left" class="inline-icon" />
+                </span>
+                <span class="back-link__label">Danke Hidayat</span>
+            </a>
+        </header>
+
+        <header class="page-head">
+            <span class="page-head__rule" aria-hidden="true"></span>
+            <h1 class="page-head__title">Certifications</h1>
+            <p class="page-head__desc">
+                These are certificates I&rsquo;ve collected so far, slowly and gradually learning more experiences
+                across the year.
+            </p>
+        </header>
+
+        <div class="catalogue">
+            {
+                groups.map((group) => (
+                    <section class="catalogue__group" aria-labelledby={`issuer-${group.issuer.toLowerCase()}`}>
+                        <h2 class="catalogue__kind" id={`issuer-${group.issuer.toLowerCase()}`}>
+                            {group.issuer}
+                        </h2>
+                        <ul class="catalogue__items cert-list" role="list">
+                            {group.items.map((cert) => (
+                                <li class="cert">
+                                    <div class="cert__line">
+                                        <h3 class="cert__title">{cert.title}{needsPeriod(cert.title) && '.'}</h3>{' '}
+                                        <span class="cert__meta">
+                                            {cert.issued}
+                                            {cert.credentialId && ` · Credential ID ${cert.credentialId}`}
+                                        </span>
+                                    </div>
+                                    {cert.url && (
+                                        <a
+                                            class="cert__link"
+                                            href={cert.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            <span class="cert__link-inner">
+                                                <span>Credential</span>
+                                                <Icon
+                                                    name="lucide:arrow-up-right"
+                                                    class="cert__icon"
+                                                    aria-hidden="true"
+                                                />
+                                            </span>
+                                            <span class="sr-only"> (opens in a new tab)</span>
+                                        </a>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                ))
+            }
+        </div>
+    </article>
+</BaseLayout>

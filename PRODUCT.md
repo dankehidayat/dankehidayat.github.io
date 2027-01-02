@@ -1,114 +1,94 @@
-# Product
+# PRODUCT — dankehidayat.my.id
 
-<!-- impeccable:product-schema 1 -->
+**Owner:** Danke Hidayat
+**Type:** Personal site, reviews shelf, project archive, certifications, workspace, blog
+**Design direction:** Margin Notes — one annotated book leaf
+**Platform:** Static website (Astro 5, one tiny inline theme script, no standalone JS files)
 
-## Platform
+## What this is
 
-web
+A small personal site for Danke Hidayat. It opens with a plain first-person note in his own register: software development with a clinical research background and occasional DevOps; reading yuri manga, novels, and anime; writing on AO3 under the pen name Nishimiya; favorite pairings and fandoms; and random things to be added gradually. Around it sit a personal reviews shelf, project records, certifications, a workspace page, a blog ready for its first post, and split outbound links. It is deliberately not an anime shrine, a reading tracker, or a corporate portfolio; the site itself is the artifact and typography carries it.
 
-## Users
+## Audience and jobs
 
-**Primary:** Hiring managers, recruiters, and technical collaborators evaluating Danke Hidayat for junior software, DevOps, IoT, embedded, or full-stack work. They need a clear, trustworthy picture of skills, shipped projects, work history, and how to reach him.
+- A visitor wants to know who Danke is, what he enjoys, and where to find him, in a few plain sentences.
+- A reader wants to see the books and manga he has loved enough to write about, and read his own notes on them.
+- Someone wants to see his projects or certificates, or send a note.
+- A reader wants to read posts about whatever Danke has an opinion on, with dates, tags, reading time, and an RSS feed.
+- A visitor exploring the links needs the two identities kept apart: personal links under `Danke Hidayat`, fandom/community links under `Nishimiya`.
 
-**Secondary:** Readers who discover the site through GitHub or social links (Bluesky, LinkedIn). They land on projects, experience, and proof of work.
+## Routes
 
-## Product Purpose
+- `/` — name, four short paragraphs, margin annotations for Projects (+ Certifications + Workspace), Reviews (+ Blog), and Other links (grouped Danke Hidayat / Nishimiya).
+- `/reviews/` — the personal reviews shelf for books, manga, and anime. Intro: “A short list of things I’ve loved enough to write about.” Non-empty `Currently reading` and `Completed` sections list entries alphabetically with inline tags `#book`, `#manga`, `#anime`. Reading entries show a title and an optional one-line summary; Completed entries link to written review pages. No counts, scores, chapter/volume progress, format groups, jump rails, Notes shelf, legend, covers, cards, or badges.
+- `/reviews/[slug]/` — body-gated review pages for published entries with real review prose. Top back link to `/reviews/`, title, creator byline, meta line `#tag · Status`, optional local cover plate credited to AniList, MDX review prose, and optional links margin with a visible `Links` heading. No placeholder, pager, or bottom return link. Currently zero pages exist because no published review has a body.
+- `/projects/` — eight projects grouped by year with short plain descriptions; no Certifications link on this page.
+- `/projects/[slug]/` — plain-language project note, plain Details bullets, Built with tools, and links.
+- `/certifications/` — eleven certificates grouped by issuer (IBM, EDUCBA, Cisco); credential links sit on their own line and use the arrow icon after the word.
+- `/workspace/` — **Workspace**: Danke’s verbatim two-paragraph prose description, then keyboard story and boards, four-item desk list, tools with the 2024 Hyprland bootstrap helper, release-version dotfiles ledger, Neovim theme plates, and an uncaptioned Old desktops gallery of seven Linux screenshots.
+- `/blog/` — page description “My article and opinion about everything”; posts grouped by year, currently empty with an honest empty-state paragraph and RSS link.
+- `/blog/[slug]/` — post title, date, reading time, description, tags, MDX body, updated date, and newer/older links.
+- `/rss.xml` — RSS feed of published posts, linked from every page head.
+- 404 — plain missing-page leaf with a redesigned back button.
 
-Personal portfolio and professional presence for **Danke Hidayat** at [dankehidayat.my.id](https://dankehidayat.my.id).
+No work-experience timeline, résumé, project screenshots, `/work/`, colophon, tag archive pages, or redirects. Removed routes (`/reading/`, `/setup/`, `/watching/`, old reading status routes) and unpublished draft detail pages fall through to the 404 page.
 
-The site makes it possible to:
+## Content truth
 
-- Present who Danke is, what he builds, and where he works — on a single page, scannable in one pass
-- Show real project work (IoT, embedded, monitoring systems, DevOps) and career history
-- Offer a low-friction path to contact (email, socials, resume PDF)
+- **Home copy** is Danke's text, lightly grammar-fixed: his greeting, background, reading taste, AO3 pen name and profile link, favorite pairings (Saijou Claudine x Tendou Maya, Raika Suga x Miku Mahashi, Sayo Hikawa x Hina Hikawa), fandoms (Revue Starlight, BanG Dream!, Gakuen Idolmaster), "Lots of random stuff will be added gradually", and a plain links sentence.
+- **Reviews:** Reviews live in `src/content/reviews/*.mdx` with required medium tags `book`, `manga`, or `anime`. Only three entries are published today, all `status: reading` with no body or summary yet: Koharu to Minato (`#manga`), Letters to a Young Poet (`#book`), and Max Havelaar (`#book`), listed alphabetically. Eighteen completed book entries remain `draft: true` stubs until real review prose is written; additional drafts exist for Shuukura (with supplied WIP body prose preserved verbatim), Amayo no Tsuki (`#manga`, no body), and Revue Starlight (`#anime`, no body). Published `completed` entries must have non-empty bodies (`getReviews` throws otherwise); only published entries with prose get `/reviews/[slug]/` pages via `getReviewPages()`. Scores, chapter/volume tracking, status counts, and source synopses are intentionally not published.
+- **Archives:** The 941-row AniList export is preserved outside the build at `docs/archive/reading-catalogue.ts`; 13 anime stubs are archived at `docs/archive/watching/` (Revue Starlight now lives as a Reviews draft). 35 local cover images remain in `src/assets/covers/` for future published reviews; only the `ura-sekai-picnic-ln` entry carries an explicit `cover` override.
+- **Projects:** eight records (`hatsuboshi-gakuen-tribute`, `selene`, `flowpoint-next`, `flora`, `neon`, `eco-office`, `ecobin-sorter`, `hydrolevi`), with tech stacks and outbound links. Every live site/dashboard link is labelled `Website`; repository links are `Repository` and the EcoOffice spreadsheet is `Data`. Index descriptions, body notes, and right-margin Details bullets are written in Danke's natural, outgoing first-person voice for a general audience, keeping only the tool names under Built with; Hatsuboshi Gakuen Tribute is written as an enthusiastic fan project rather than a dry summary.
+- **Workspace:** the page-head description is Danke’s verbatim two-paragraph prose: “This is where most of my time goes—coding, writing stories, learning random new stuff, soldering a PCB, or reading (though reading in bed is still way nicer).” and “I run pretty much everything off my office MacBook. Nothing fancy going on here, just a mechanical keyboard and a dusty table.” Below it, story-led copy covers the keyboard story and desk list: MacBook Pro (M1 Pro), Fantech Sakura VX7, Fantech Sakura mousepad, and Moondrop Space Travel 2. Keyboards section uses the owner's verbatim wording about lubing switches, modding, back pain, and chasing a sound profile, with CIY Tester 68, CIY Novice 100, Weikav Alice Record (MMD Holy Panda switches, stock stabilizers), and a six-switch spare stash. Tools add Hyprland bootstrap as a 2024 helper, outside Dotfiles. Dotfiles use a release ledger: Version 1.0 (2019) Archrice, older BSPWM dotfiles; Version 2.0 (2022) BSPWM dotfiles, improved BSPWM setup; Version 3.0 (2023) Openbox dotfiles; Version 4.0 (2024) Hyprland dotfiles. The Old desktops gallery shows seven restored Linux screenshots with alt text and no captions; two Neovim theme plates sit under Tools. Reading measure is capped at 37rem, micro labels sit at 0.72rem, keyboard items have extra separation, and Tools/Dotfiles links keep 44px touch targets on mobile.
+- **Review covers:** 35 local cover images restored from the previous repository (originally from AniList), mapped in `src/lib/covers.ts` with the `ura-sekai-picnic-ln` override; they render on published review pages through Astro `<Picture>` with AVIF/WebP sources and a “Cover via AniList” credit.
+- **Certifications:** eleven entries from `src/data/certifications.ts`, grouped IBM / EDUCBA / Cisco, newest first; nine have credential links. Intro: “These are certificates I’ve collected so far, slowly and gradually learning more experiences across the year.” Work experience is intentionally excluded.
+- **Blog:** starts empty; `/blog/` shows the description “My article and opinion about everything” and an honest empty-state paragraph (“No posts yet. New notes will appear here once they are written.”) with an RSS feed link. `src/content/blog/_template.md` is a hidden draft; drafts stay hidden unless `PUBLIC_PREVIEW_DRAFTS=true`. Published posts are sorted newest first, grouped by year, show date, reading time, description, tags, updated date, and newer/older links, and are included in `/rss.xml`.
+- **Other links:** `Danke Hidayat` — GitHub, Bluesky, Email; `Nishimiya` — AniList, AO3 profile, GitHub (`nishimi-ya`), teal.fm, Discord handle `nishimiya2438`. AO3 works and NSFW material are not listed. Each social icon uses its own brand colour; links have no underline and no hover change.
+- No fabricated metrics, clients, testimonials, publications, work history, or personal routines.
 
-**Success (next year):** both inbound opportunities from the right people *and* a living, credible technical presence — portfolio first.
+## Design world
 
-## Positioning
+- **Margin Notes, refined:** one white sheet. Instrument Serif sets the name, page headings, section headings, and all margin annotations — main links, the Certifications, Workspace, and Blog sublinks, Other links, and the Danke Hidayat / Nishimiya group labels. The home menu links have no descriptions under them. Lucida Grande / Lucida Sans Unicode / Verdana set body text, page descriptions, review entries, years, group labels, metadata, and social link labels. A small red rule sits under the name. Annotations live in a right margin column aligned to the paragraphs they annotate: Projects (+ Certifications + Workspace), Reviews (+ Blog), and Other links.
+- **Inner pages and descriptions:** Projects, Reviews, Certifications, and Blog share a book-title masthead — short red tick, large serif title, and the page description set as a sans deck beneath the title (max 40rem, 1.02–1.12rem, line-height 1.65), closed by one hairline. Projects, Certifications, and Blog lists use an annotated-bibliography layout: sans marginal group labels with red ticks, then hanging-indent paragraphs with bold sans titles inline before sans descriptions or metadata. No row rules, columns, or cards; mobile reduces the hanging indent and keeps 44px entry targets.
+- **Reviews shelf:** a quiet typographic list rather than a tracker. The page shows `Currently reading` first (today only), then `Completed` when written reviews exist, both as serif headings with a small red tick. Entries are flat, alphabetical hanging-indent sans paragraphs within each status; inline muted `#book` / `#manga` / `#anime` tags sit after the title. Reading rows show a bold title plus optional summary; completed rows link the title and creator. There are no counts, scores, progress, format groups, jump rails, Notes shelf, legend, cross-reference line, covers, cards, or images.
+- **Review detail:** top back link to `/reviews/` is the only return navigation. Head has serif title, creator byline, and a small meta line of ordered `#tags` plus status; optional cover sits at right on desktop and below on mobile, credited to AniList. Review prose uses the shared `.prose` column; optional links live in a margin with a visible `Links` heading. No placeholder, pager, or bottom return link.
+- **Workspace page:** its own typographic layout, distinct from the bibliography pages. Prose masthead description in two paragraphs, then serif section headings in a left rail; the Keyboards section is a sans hanging-indent feature with the owner's story and board names; Dotfiles reads like a release ledger with small uppercase version labels and years beside serif repo names; Old desktops is an asymmetric 12-column gallery of seven uncaptioned Linux screenshots. Neovim theme images pair under Tools.
+- **Certifications and Blog:** each credential link sits on its own short line beneath the certificate title/meta so it never overlaps the credential ID on mobile; the link retains a 44px touch target at ≤640px. `/blog/` shows an honest empty-state paragraph with an RSS link while no posts exist.
+- **Back button:** a serif label (1.08rem, 44px minimum target) beside a small outlined arrow panel (2.15rem × 1.65rem) with a red Lucide arrow. Hover or focus fills the panel red, turns the arrow white, and nudges it left 2px.
+- **Blog post:** small sans meta line (date · reading time), large serif title, sans deck description, plain tag line, sans prose column with serif headings, lists, red-ruled quotes, Shiki code blocks (light `github-light`, dark `github-dark`), updated date, and the shared pager.
+- **Theme toggle and footer:** a fixed top-right 44px square button (`aria-label`/`title` “Switch to dark theme” or “Switch to light theme”) shows Lucide sun in light mode and moon in dark mode with a rotate/fade swap; on first visit the default theme follows the visitor’s local time (dark 18:00–06:00, light 06:00–18:00), a stored `theme` preference overrides it, and the inline head script applies it before paint. The footer is a fixed bottom bar visible without scrolling: hairline top border, left `© {year} Danke Hidayat`, right underlined `Back to top` link to `#main`; `--footer-height` reserves body padding (`2.2rem` desktop, `3.5rem` mobile with a 44px target).
+- **Interaction:** hovering or focusing a leaf row deepens its faint vertical red rule and nudges the annotation four pixels; individual links and arrows handle their own underline and accent so hovering Certifications never highlights Projects. There is no horizontal connector line, and hovering project or reading descriptions does not move or underline the margin. On small screens the annotations fold beneath their paragraphs with a hanging red rule.
+- **Icons:** `astro-icon` with Simple Icons (GitHub, Bluesky, AniList, AO3, Discord) and Lucide (mail, music, arrows) — social icons appear only in the Other links margin, and arrow icons are used for navigation links. Projects, Reviews, Blog, and Certifications have no leading icons; arrow links underline the label and arrow together. No hand-drawn interface icons. The favicon is the Lucide `book-open` glyph.
+- **Palette:** light paper `#ffffff`, ink `#2a2a2a` (`#333` body), strong `#1c1c1c`, muted `#666666`, faint `#6b6b6b`, rules `#dddddd` / `#efefef`, accent `#900000`. Dark theme via `:root[data-theme='dark']`: paper `#171614`, ink `#d7d1c7`, strong `#f0ebe1`, muted `#a7a196`, faint `#9c968b`, rules `#3a3530` / `#2b2824`, accent `#ea9480`, contrast `#171614`, with semantic text/underline/code/quote/rule tokens and dark brand-icon colors (`--brand-color-dark`). Dark code blocks use Shiki `github-dark`; light uses `github-light`.
+- **Typography:** self-hosted Instrument Serif roman only (OFL, ~15 KB, preloaded, `font-display: optional`) with Georgia/Iowan/Times fallback; system sans for body and metadata. No italics in interface or site copy. Fluid name scale `clamp(2.7rem, 1.4rem + 4.2vw, 4.5rem)`; all serif headings use zero tracking.
+- **No decorative stock imagery or video.** Images are limited to the workspace archive/editor plates and covers on published review pages; no project screenshots, video, embeds, or third-party hotlinks.
 
-Junior Software Developer & DevOps Engineer who bridges **hardware and software into systems that work in the real world** — sensors, firmware, edge-to-cloud data, containers and deployments — prioritizing stability, simplicity, and clarity over flash.
+## Non-negotiable constraints
 
-Not a generic "full-stack portfolio": the durable claim is hands-on connected-device and integration work (ESP32/Arduino, calibration/monitoring, React/TypeScript dashboards, Docker/Ansible/Caddy), grounded in Computer Engineering training and current employment at PT. Labdha Teknika Nusantara.
+- No taglines, subtitles, role lists, eyebrow labels, or hero slogans under the name.
+- No live/status dots, pulsing indicators, badges, or pills.
+- No neon, glow, aurora gradients, glassmorphism, particles, rainbow cards, shadows, or rounded-card grids.
+- No uniform repeating card grids, symmetrical Bento stacks, or SaaS-style alternation. Asymmetry comes from the book column and margin notes.
+- No corporate or clinical framing; no inventing personal memories, routines, or reviews not present in content.
+- Danke Hidayat is the site identity. Nishimiya is his stated AO3 pen name and the label for persona links; it is never used as the site title or as a substitute for his name.
+- No AO3 works list or NSFW content, no work experience or résumé, no project screenshots, no third-party art, wallpapers, stock photography, embeds, analytics, cookies, or hotlinks.
+- No third-party scripts, framework, no CSS framework, no animation library. One tiny inline head script handles the theme preference/toggle; the site stays complete and legible without it.
+- Content must be complete and legible without JavaScript. Reduced motion settles all content immediately with no transforms or transitions.
+- Reviews list only what Danke has chosen to write about. No tracker imports, scores, chapter/volume counts, placeholder reviews, or anime watch lists.
 
-## Operating Context
+## Voice
 
-- **Static personal site** built with Astro 5, content collections for projects and shelf
-- **Routes:** `/` (single-page: Hero, About, Experience, Projects, Certifications, Contact), `/folio` + `/folio/[slug]` (the plate folio, renamed 2026-09 from `/works`), `/florilegium` + `/florilegium/[slug]` (the reading florilegium, renamed 2026-09 from `/shelf`), `/atelier` (hardware/tools atelier, renamed 2026-09 from `/setup`), sitemap, `/404`; old routes (`/projects`, `/experience`, `/about`, `/contact`, plus their `/en/*` variants, and exact-path `/id`) redirect to their single-page anchors; `/works` (+ the six plate slugs) redirect to `/folio`; retired `/fun` → `/florilegium`, `/stats` → `/`; no redirects exist for `/shelf` or `/setup` — those routes are fully retired
-- **Blog/notes removed (2026-09):** the `/notes` index and post pages, the blog content collection, the home notes preview, nav/footer notes links, and the `/rss.xml` feed were removed as a product decision; the florilegium's field-notes reviews are unrelated and remain
-- **Florilegium:** `/florilegium` (formerly "Shelf") is a catalog drawer of Danke's manga, anime, light novels, fiction, and non-fiction — a "Freshly cut" panel for in-progress reading, category filter chips with live counts and an empty state, a cover grid with favorite hearts and monogram fallbacks, and a staggered cover wall. Each entry has its own page (`/florilegium/[slug]`) with cover, record meta, note, links, optional rating, and an optional field-notes review body plus previous/next card navigation. Entries are a content collection (`src/content/shelf/*.mdx`); covers live in `public/florilegium/covers/`; sorting and cover lookup come from `src/lib/shelf.ts`
-- **Atelier:** `/atelier` (formerly "Setup") is the hardware-and-tools ledger — a hardware ledger (MacBook Pro M1, Weikav Alice Record keyboard, switch stash, mice, mousepad, audio, watch, charger), a tools ledger (Brave, VS Code, opencode, iTerm2), and a "Previously" archive with the old Arch + Hyprland dotfiles/bootstrap repo links plus dated archive media (the 2020 desk photo and 2019–2022 desktop-ricing screenshots opened in an in-page gallery dialog with source-repo links). Data lives in `src/data/setup.ts`
-- **Language:** English only (Indonesian routes removed in the 2026 redesign)
-- **Theme:** light-first with a working dark theme toggle (owner decision 2026-09, supersedes the 2026-07 light-only commitment)
-- **Identity sources:** `src/data/site-config.ts`, `src/data/experience.ts`, `src/data/about.ts`, `src/data/certifications.ts`, `src/data/projects.ts`, `src/data/stats.ts`, `src/data/publications.ts`, `src/data/setup.ts`, Markdown/MDX in `src/content/` (projects, shelf), resume at `public/Resume_Danke_Hidayat.pdf`
-- **Public URL:** https://dankehidayat.my.id
-- **Social / external:** GitHub, Bluesky, LinkedIn (as linked on the site)
-- **Authoring model:** Markdown/MDX content + data files; no app login or multi-user roles
+First person, neutral and plain, in Danke's own cadence: short declaratives braided with one longer sentence, close attention to what is in front of him, no performance or marketing cadence. Site-written copy (home, reviews intro, project intro, certifications intro, blog, 404) stays close to his wording; grammar is corrected only for readability. The Workspace masthead copy is Danke’s verbatim prose and contains an em dash; other site copy avoids em dashes and exclamation marks. Reviews are Danke’s own prose, never generated summaries or polished drafts.
 
-## Capabilities and Constraints
+## Technical contract
 
-**Capabilities (confirmed in the product today):**
+- Static Astro build; `trailingSlash: always`; one stylesheet in `src/styles/site.css` (~31.6 KB raw, ~6.2 KB gzip).
+- No standalone/runtime JS files; one tiny inline head script handles the theme preference and toggle. 15 pages plus `/rss.xml`; `dist/` roughly 6.6 MB across 110 files, including Sharp-generated AVIF/WebP workspace plates. Cover images stay in `src/assets/covers/` until a review is published. No published review has a body yet, so no `/reviews/[slug]/` pages are emitted yet.
+- Motion is CSS-only except the tiny inline theme script: `leaf-in` entrance stagger, underline/arrow transitions, back-arrow nudge, vertical-rule accent and 4px annotation nudge on hover/focus, theme sun/moon rotate-and-fade swap, 160ms `@view-transition` fade where supported, all removed under `prefers-reduced-motion: reduce`.
+- Home fits inside 1440x900 with the fixed footer at 900; centered on taller desktops; annotations fold below `860px`; no horizontal overflow from 320px up; 44px minimum touch targets on mobile (including theme toggle and Back to top).
+- Semantics: one `h1` per page, skip link, visible focus outline, `lang="en"`, labelled landmarks, accessible link names, external links tagged in screen-reader text.
+- Verification: `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` (48 Playwright tests: smoke, responsive, reduced-motion, keyboard/a11y), desktop/mobile screenshots in light and dark.
 
-- Single-page home: hero with arch portrait and two actions; About with stats bar; work experience timeline; tech stack ledger; six project cards; certifications list; contact panel with email, socials, and resume
-- Florilegium (`/florilegium`): 35 catalogued entries across six categories; client-side category filters that re-bind on view-transition navigation (`astro:page-load`), cover grid with monogram fallbacks, catalog rows, and per-entry pages ready for owner-written reviews and ratings
-- Atelier (`/atelier`): hardware and tools ledgers, dotfiles links, and the ricing archive; built to accept a desk photo later without redesign
-- SEO: canonical URLs, Open Graph, sitemap; `theme-color` (`#F6F1E6` light / `#17150F` dark, synced by the pre-paint theme script and re-applied across soft navigations) and `light dark` `color-scheme`
-- Motion is choreographed on the home page only (GSAP + ScrollTrigger entrance/reveals, SplitText chapter heads, Lenis smooth scroll, timeline rail draw); the freshly-cut 3D plate tilt with tracking glare is site-wide across all six pages; the chapter rail is on home, folio, florilegium, and atelier. All of it is static under `prefers-reduced-motion`, and the motion bundle is deferred off the critical path
-- A seven-spec Playwright suite (`tests/`) is the regression gate: smoke, accessibility, theme, reduced-motion, responsive, images, and a project contract spec; `DESIGN.md` records these as durable design invariants
-- Responsive image delivery: every plate, cover, screenshot, and gallery frame goes through `src/lib/responsive-image.ts`, which caps a width ladder at the source's own width (never upscales) and always ships intrinsic dimensions
+## Out of scope
 
-**Constraints:**
-
-- Single-author personal site; no product multi-tenancy or auth
-- Content and claims must stay factual; do not invent employers, metrics, clients, or testimonials
-- Stats bar and Publications section are **evidence-gated**: values and entries render only when the owner supplies them from the CV (`src/data/stats.ts`, `src/data/publications.ts` — currently placeholders)
-- Theme origin is Just Good UI's Dante (GPL-3.0); product identity is Danke's, not the theme brand
-
-**Confirmed after redesign brief (2026-07):**
-
-- **Language:** English only; no i18n, no `/id/` routes
-- **Theme:** light-first with a working dark toggle (2026-09; supersedes light-only)
-- **Visual world:** the Botanical Folio, shipped 2026-09 (plate-cream ground, hairline sepia rules, engraved serif, lilac bloom accent retuning the folio scarlet per owner pin); the durable tokens and the verification contract are recorded in `DESIGN.md`. Prior world was Warm Signal — warm paper `#FBF5EA`, green/tangerine/saffron tricolor, Bricolage Grotesque display, ledger rows and signal ticks; its `tangerine`/`saffron` variable names survive in `global.css` as dead aliases remapped onto lilac and sage
-- **Personality:** professional, measured tone on the main page; personal interests (yuri, BanG Dream!, Japanese) stay out of the professional bio
-- **Motion:** GSAP + ScrollTrigger + Lenis smooth scroll, home page only
-
-**Still open:**
-
-- Owner-supplied publication entries and stats numbers (currently marked placeholders)
-- Deployment target is the owner's infrastructure call (repo ships the GitHub Pages workflow; static output deploys anywhere)
-
-## Brand Commitments
-
-- **Name:** Danke Hidayat
-- **Role framing:** Junior Software Developer & DevOps Engineer (site subtitle / positioning)
-- **Education:** IPB University (Institut Pertanian Bogor) — an agricultural (*pertanian*) institution; owner-confirmed background (2026-09)
-- **Employer (current):** PT. Labdha Teknika Nusantara
-- **Domain / email:** dankehidayat.my.id · contact@dankehidayat.my.id
-- **Voice:** First-person, clear, technical, measured; specifics over generalizations; no hype words ("passionate", "excited", "thrilled") in professional copy
-
-## Evidence on Hand
-
-Real assets and content that future work must use or honestly omit — not fabricate:
-
-| Kind | Location / note |
-|------|-----------------|
-| Avatar & hero imagery | `src/assets/images/avatar.jpeg`, `hero.jpeg` |
-| Resume PDF | `public/Resume_Danke_Hidayat.pdf` |
-| Projects | selene, flowpoint-next, flora, eco-office, ecobin-sorter, hydrolevi (`src/content/projects/` + `src/data/projects.ts` for tech/links). `src/content/projects/neon.md` also exists but is deliberately excluded from the folio's curated six (`FOLIO_WORK_IDS` in `src/data/works.ts`) |
-| Experience / education | `src/data/experience.ts` |
-| Certifications | Eleven credentials with verify links (`src/data/certifications.ts`) |
-| Site copy & nav | `src/data/site-config.ts` |
-| Social links | GitHub, Bluesky, LinkedIn as published |
-
-**Absences:** No third-party testimonials, client case-study metrics, press quotes, or paid product claims on hand. No publications data or confirmed stat numbers yet — `src/data/stats.ts` and `src/data/publications.ts` hold marked placeholders until the owner supplies real values from the CV. Do not invent them.
-
-## Product Principles
-
-1. **Professional first** — Help evaluators decide quickly on the single page; keep personal interests out of the professional copy.
-2. **Show real work, not claims** — Projects, experience, and resume are the proof; unsubstantiated polish is not.
-3. **Clarity over spectacle** — Stability and simplicity in systems mirror how the site should communicate: scannable, honest, decision-friendly.
-4. **Measured voice** — Direct, first-person, technical; specifics over generalizations.
-5. **Preserve published truth** — Existing pages, projects, and links stay in scope unless the owner deliberately changes them.
-
-## Accessibility & Inclusion
-
-Light-first with a full dark ("night herbarium") token set applied through `data-theme`; body text and muted text both exceed 4.5:1 on their surfaces in both themes, and primary button text passes on its fill. An explicit theme choice persists across client-side navigations. Full keyboard focus treatment, visible focus rings, semantic landmarks, `prefers-reduced-motion` support, and meaningful alt text for real photos. Tap targets meet 24×24 CSS px (44×44 for the mobile menu disclosure).
+Work experience timeline, résumé downloads, project screenshots, decorative stock photography, video, search, CMS, comments, newsletter, analytics, social embeds, AO3 works listing, tag archive pages, old-route redirects, reading trackers, scores, progress counters, anime watch lists.

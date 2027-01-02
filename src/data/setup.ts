@@ -1,121 +1,73 @@
-/**
- * Atelier — the machine, the hardware on the desk, and the tools on the machine.
- * Every item carries a slug so any row can grow into its own page
- * later without a migration.
- */
-
 export type SetupItem = {
-    slug: string;
     name: string;
-    role?: string;
+    note: string;
     href?: string;
 };
 
-export const setupHardware: SetupItem[] = [
-    {
-        slug: 'macbook-pro',
-        name: 'MacBook Pro (M1 Pro)',
-        role: 'macOS.'
-    },
-    {
-        slug: 'weikav-alice-record',
-        name: 'Weikav Alice Record',
-        role: 'Keyboard: MMD Holy Panda switches, stock stabilizers.'
-    },
-    {
-        slug: 'switch-stash',
-        name: 'Spare switches',
-        role: 'Akko Matcha, Akko Lavender Purple, Aflion Holy Panda, WS Morandi, C3 Equalz Banana Split, Akko Sakura Pink.'
-    },
-    {
-        slug: 'fantech-sakura-vx7',
-        name: 'Fantech Sakura VX7'
-    },
-    {
-        slug: 'logitech-m170',
-        name: 'Logitech M170'
-    },
-    {
-        slug: 'tecware-torque-plus',
-        name: 'Tecware Torque Plus'
-    },
-    {
-        slug: 'fantech-sakura-mousepad',
-        name: 'Fantech Sakura mousepad',
-        role: 'Mousepad.'
-    },
-    {
-        slug: 'moondrop-space-travel-2',
-        name: 'Moondrop Space Travel 2',
-        role: 'Daily pair.'
-    },
-    {
-        slug: 'cca-c10',
-        name: 'CCA C10',
-        role: 'Wired pair, desk only.'
-    },
-    {
-        slug: 'g-shock-ga-100',
-        name: 'Casio G-Shock GA-100-1A4',
-        role: 'Watch.'
-    },
-    {
-        slug: 'ugreen-36w-pd',
-        name: 'Ugreen 36 W Dual PD',
-        role: 'Two USB-C PD ports.'
-    }
+export const setupDesk: SetupItem[] = [
+    { name: 'MacBook Pro (M1 Pro)', note: 'My main machine, running macOS.' },
+    { name: 'Fantech Sakura VX7', note: 'The mouse currently on my desk.' },
+    { name: 'Fantech Sakura mousepad', note: 'The mousepad under it.' },
+    { name: 'Moondrop Space Travel 2', note: 'My daily earphones.' }
+];
+
+export const setupKeyboards: { name: string; note?: string }[] = [
+    { name: 'CIY Tester 68' },
+    { name: 'CIY Novice 100' },
+    { name: 'Weikav Alice Record', note: 'MMD Holy Panda switches, stock stabilizers.' }
+];
+
+export const setupSwitches: string[] = [
+    'Akko Matcha',
+    'Akko Lavender Purple',
+    'Aflion Holy Panda',
+    'WS Morandi',
+    'C3 Equalz Banana Split',
+    'Akko Sakura Pink'
 ];
 
 export const setupTools: SetupItem[] = [
+    { name: 'Brave', href: 'https://brave.com', note: 'My browser.' },
+    { name: 'VS Code', href: 'https://code.visualstudio.com', note: 'Editor for bigger projects.' },
     {
-        slug: 'brave',
-        name: 'Brave',
-        href: 'https://brave.com'
-    },
-    {
-        slug: 'vs-code',
-        name: 'VS Code',
-        href: 'https://code.visualstudio.com'
-    },
-    {
-        slug: 'neovim',
         name: 'Neovim',
-        role: 'Terminal editor: Rosé Pine, Flutter tools, CodeCompanion via 9Router.',
-        href: 'https://neovim.io'
+        href: 'https://neovim.io',
+        note: 'My terminal editor, set up with Rosé Pine and Flutter tools.'
     },
+    { name: 'opencode', href: 'https://opencode.ai', note: 'An AI coding agent that lives in the terminal.' },
+    { name: 'iTerm2', href: 'https://iterm2.com', note: 'My terminal.' },
     {
-        slug: 'opencode',
-        name: 'opencode',
-        role: 'AI coding agent, in the terminal.',
-        href: 'https://opencode.ai'
-    },
-    {
-        slug: 'iterm2',
-        name: 'iTerm2',
-        href: 'https://iterm2.com'
+        name: 'Hyprland bootstrap',
+        href: 'https://github.com/nishimi-ya/hyprland-bootstrap',
+        note: 'A small helper from 2024 for starting a fresh Hyprland setup.'
     }
 ];
 
-/** Where the old setup lives, for the curious. */
-export const setupRepos = [
+export const setupReleases: { version: string; year: string; name: string; note?: string; href: string }[] = [
     {
-        label: 'Archrice',
+        version: 'Version 1.0',
+        year: '2019',
+        name: 'Archrice',
+        note: 'Older BSPWM dotfiles.',
         href: 'https://github.com/nishimi-ya/Archrice'
     },
     {
-        label: 'BSPWM dotfiles',
+        version: 'Version 2.0',
+        year: '2022',
+        name: 'BSPWM dotfiles',
+        note: 'Improved BSPWM setup.',
         href: 'https://github.com/nishimi-ya/dotfiles'
     },
     {
-        label: 'Openbox dotfiles',
+        version: 'Version 3.0',
+        year: '2023',
+        name: 'Openbox dotfiles',
         href: 'https://github.com/nishimi-ya/dotfiles/tree/openbox'
     },
     {
-        label: 'Hyprland dotfiles',
+        version: 'Version 4.0',
+        year: '2024',
+        name: 'Hyprland dotfiles',
         href: 'https://github.com/nishimi-ya/hyprland-dotfiles'
-    },
-    {
-        label: 'Hyprland bootstrap',
-        href: 'https://github.com/nishimi-ya/hyprland-bootstrap'
     }
 ];

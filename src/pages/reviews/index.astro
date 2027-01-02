@@ -1,0 +1,108 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+    getReviews,
+    getStatusReviews,
+    orderedReviewTags,
+    reviewHasBody,
+    reviewStatusLabels,
+    reviewStatusOrder
+} from '../../lib/reviews';
+
+const reviews = await getReviews();
+const sections = reviewStatusOrder
+    .map((status) => ({
+        status,
+        label: status === 'reading' ? 'Currently reading' : reviewStatusLabels[status],
+        entries: getStatusReviews(reviews, status)
+    }))
+    .filter((section) => section.entries.length > 0);
+
+const endPunctuation = /[.!?。！？]$/;
+const withPeriod = (text: string) => (endPunctuation.test(text) ? text : `${text}.`);
+---
+
+<BaseLayout
+    title="Reviews · Danke Hidayat"
+    description="Reviews of books, manga, and anime that Danke Hidayat has loved."
+>
+    <article class="reading-page reviews-page">
+        <header class="inner-head">
+            <a class="back-link" href="/">
+                <span class="back-link__icon" aria-hidden="true">
+                    <Icon name="lucide:arrow-left" class="inline-icon" />
+                </span>
+                <span class="back-link__label">Danke Hidayat</span>
+            </a>
+        </header>
+
+        <header class="page-head">
+            <span class="page-head__rule" aria-hidden="true"></span>
+            <h1 class="page-head__title">Reviews</h1>
+            <p class="page-head__desc">A short list of things I’ve loved enough to write about.</p>
+        </header>
+
+        {
+            sections.length > 0 ? (
+                <div class="reviews">
+                    {sections.map((section) => (
+                        <section class="reviews-status" aria-labelledby={`reviews-${section.status}`}>
+                            <h2 class="reviews-status__heading" id={`reviews-${section.status}`}>
+                                {section.label}
+                            </h2>
+                            <ol class="reviews-list" role="list">
+                                {section.entries.map((entry) => {
+                                    const titleText = withPeriod(entry.data.title);
+                                    const hasPage = reviewHasBody(entry);
+                                    const tags = orderedReviewTags(entry.data.tags);
+
+                                    return (
+                                        <li class="review-entry">
+                                            <p class="review-entry__line">
+                                                {section.status === 'reading' ? (
+                                                    <>
+                                                        {hasPage ? (
+                                                            <a
+                                                                class="review-entry__link"
+                                                                href={`/reviews/${entry.id}/`}
+                                                            >
+                                                                <span class="review-entry__title">{titleText}</span>
+                                                            </a>
+                                                        ) : (
+                                                            <span class="review-entry__title">{titleText}</span>
+                                                        )}
+                                                        {entry.data.summary && (
+                                                            <span class="review-entry__summary">
+                                                                {' '}
+                                                                {withPeriod(entry.data.summary)}
+                                                            </span>
+                                                        )}
+                                                    </>
+                                                ) : (
+                                                    <a class="review-entry__link" href={`/reviews/${entry.id}/`}>
+                                                        <span class="review-entry__title">{titleText}</span>{' '}
+                                                        <span class="review-entry__meta">
+                                                            {withPeriod(entry.data.creator)}
+                                                        </span>
+                                                    </a>
+                                                )}
+                                                <span class="review-entry__tags">
+                                                    {tags.map((tag) => (
+                                                        <span class="review-tag">#{tag}</span>
+                                                    ))}
+                                                </span>
+                                            </p>
+                                        </li>
+                                    );
+                                })}
+                            </ol>
+                        </section>
+                    ))}
+                </div>
+            ) : (
+                <p class="reviews-empty">No reviews yet. New notes will appear here once they are written.</p>
+            )
+        }
+    </article>
+</BaseLayout>

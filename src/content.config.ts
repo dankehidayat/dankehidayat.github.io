@@ -23,38 +23,39 @@ const projects = defineCollection({
             description: z.string().optional(),
             publishDate: z.coerce.date(),
             isFeatured: z.boolean().default(false),
-            /**
-             * The record's particulars — the measured, specific facts that do
-             * not belong in the story: one short sentence each, no marketing,
-             * no stack (the stack lives in the chips on the record head, see
-             * src/data/projects.ts). Rendered as the annotation slip beside
-             * the prose, never as a bullet wall inside it. The markdown body
-             * is the story and nothing else — no link line, no `## Stack`,
-             * no `## Highlights` (the links render once, from `links`).
-             */
             facts: z.array(z.string()).default([]),
             seo: seoSchema(image).optional()
         })
 });
 
-const shelf = defineCollection({
-    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/shelf' }),
+const blog = defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
     schema: ({ image }) =>
         z.object({
             title: z.string(),
-            english: z.string().optional(),
+            description: z.string().min(10).max(300),
+            publishDate: z.coerce.date(),
+            updatedDate: z.coerce.date().optional(),
+            tags: z.array(z.string()).default([]),
+            draft: z.boolean().default(false),
+            seo: seoSchema(image).optional()
+        })
+});
+
+const reviews = defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/reviews' }),
+    schema: ({ image }) =>
+        z.object({
+            title: z.string(),
             creator: z.string(),
-            category: z.enum(['manga', 'anime', 'light-novel', 'fiction', 'non-fiction', 'romance']),
-            status: z.enum(['reading', 'done']).default('done'),
-            rating: z.number().min(0).max(10).optional(),
-            description: z.string(),
-            note: z.string().optional(),
-            badge: z.enum(['favorite', 'all-time']).optional(),
-            /** Cover file slug when it differs from the entry id (reused key visuals). */
+            status: z.enum(['reading', 'completed']).default('completed'),
+            summary: z.string().optional(),
             cover: z.string().optional(),
+            tags: z.array(z.enum(['book', 'manga', 'anime'])).min(1),
+            draft: z.boolean().default(false),
             links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
             seo: seoSchema(image).optional()
         })
 });
 
-export const collections = { projects, shelf };
+export const collections = { blog, projects, reviews };
