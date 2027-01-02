@@ -209,6 +209,68 @@ export function groupCatalogue(entries: CatalogueEntry[]) {
         .filter((group) => group.entries.length > 0);
 }
 
+export interface CatalogueSection {
+    key: string;
+    label: string;
+    jumpLabel: string;
+    entries: CatalogueEntry[];
+}
+
+const chapterBuckets = [
+    { key: '100plus', label: '100+ chapters', jumpLabel: '100+', min: 100, max: Infinity },
+    { key: '51-99', label: '51–99 chapters', jumpLabel: '51–99', min: 51, max: 99 },
+    { key: '26-50', label: '26–50 chapters', jumpLabel: '26–50', min: 26, max: 50 },
+    { key: '11-25', label: '11–25 chapters', jumpLabel: '11–25', min: 11, max: 25 },
+    { key: '6-10', label: '6–10 chapters', jumpLabel: '6–10', min: 6, max: 10 },
+    { key: '1-5', label: '1–5 chapters', jumpLabel: '1–5', min: 1, max: 5 },
+    { key: '0', label: 'No chapters yet', jumpLabel: '0', min: 0, max: 0 }
+];
+
+function alphabeticalBucket(title: string) {
+    const first = title.normalize('NFKC').match(/[\p{L}\p{N}]/u)?.[0]?.toUpperCase();
+    if (first && first >= 'A' && first <= 'Z') {
+        return { key: first.toLowerCase(), label: first, jumpLabel: first };
+    }
+    return { key: 'hash', label: '#', jumpLabel: '#' };
+}
+
+export function catalogueSections(entries: CatalogueEntry[], status: ReadingStatus): CatalogueSection[] {
+    if (status === 'reading' || status === 'rereading') {
+        return chapterBuckets
+            .map((bucket) => ({
+                key: bucket.key,
+                label: bucket.label,
+                jumpLabel: bucket.jumpLabel,
+                entries: entries.filter((entry) => {
+                    const count = readCount(entry.chapters);
+                    return count >= bucket.min && count <= bucket.max;
+                })
+            }))
+            .filter((section) => section.entries.length > 0);
+    }
+
+    const buckets = new Map<string, CatalogueSection>();
+    for (const entry of entries) {
+        const bucket = alphabeticalBucket(entry.title);
+        const existing = buckets.get(bucket.key);
+        if (existing) {
+            existing.entries.push(entry);
+        } else {
+            buckets.set(bucket.key, { ...bucket, entries: [entry] });
+        }
+    }
+
+    return [...buckets.values()].sort((a, b) => {
+        if (a.key === 'hash') return 1;
+        if (b.key === 'hash') return -1;
+        return a.key.localeCompare(b.key);
+    });
+}
+
+export function getStatusNotes(entries: CatalogueEntry[], status: ReadingStatus): CatalogueEntry[] {
+    return getStatusCatalogue(entries, status).filter((entry) => entry.detailSlug);
+}
+
 export function catalogueMeta(entry: CatalogueEntry): string {
     const parts: string[] = [];
     if (entry.score) parts.push(`${entry.score}/10`);

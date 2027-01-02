@@ -4,48 +4,73 @@ import { Picture } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { coverFor } from '../../lib/covers';
-import { catalogueMeta, getCatalogueEntry, getShelf, categoryLabels, statusLabels, type ShelfEntry } from '../../lib/shelf';
+import {
+    catalogueMeta,
+    getCatalogue,
+    getStatusNotes,
+    getShelf,
+    categoryLabels,
+    statusLabels,
+    statusPath,
+    type CatalogueEntry,
+    type ReadingStatus,
+    type ShelfEntry
+} from '../../lib/shelf';
 
 export async function getStaticPaths() {
     const entries = await getShelf();
-    return entries.map((entry, index) => ({
-        params: { slug: entry.id },
-        props: {
-            entry,
-            prev: entries[index - 1] ?? null,
-            next: entries[index + 1] ?? null
-        }
-    }));
+    const catalogue = await getCatalogue();
+
+    return entries.map((entry) => {
+        const catalogueEntry = catalogue.find((item) => item.detailSlug === entry.id) ?? null;
+        const status: ReadingStatus =
+            catalogueEntry?.status ?? (entry.data.status === 'reading' ? 'reading' : 'completed');
+        const notes = getStatusNotes(catalogue, status);
+        const index = notes.findIndex((note) => note.detailSlug === entry.id);
+
+        return {
+            params: { slug: entry.id },
+            props: {
+                entry,
+                catalogueEntry,
+                status,
+                prev: index > 0 ? notes[index - 1] : null,
+                next: index >= 0 && index < notes.length - 1 ? notes[index + 1] : null
+            }
+        };
+    });
 }
 
 interface Props {
     entry: ShelfEntry;
-    prev: ShelfEntry | null;
-    next: ShelfEntry | null;
+    catalogueEntry: CatalogueEntry | null;
+    status: ReadingStatus;
+    prev: CatalogueEntry | null;
+    next: CatalogueEntry | null;
 }
 
-const { entry, prev, next } = Astro.props;
+const { entry, catalogueEntry, status, prev, next } = Astro.props;
 const data = entry.data;
 const hasBody = Boolean(entry.body?.trim());
 const { Content } = hasBody ? await render(entry) : { Content: null };
-const catalogueEntry = await getCatalogueEntry(entry.id);
-const effectiveStatus = catalogueEntry?.status ?? (data.status === 'reading' ? 'reading' : 'completed');
 const stats = catalogueEntry ? catalogueMeta(catalogueEntry) : '';
-const metaLine = [categoryLabels[data.category], statusLabels[effectiveStatus], stats].filter(Boolean).join(' · ');
+const metaLine = [categoryLabels[data.category], statusLabels[status], stats].filter(Boolean).join(' · ');
 const cover = coverFor(entry.id, data.cover);
+const shelfHref = statusPath(status);
+const shelfLabel = statusLabels[status];
 ---
 
 <BaseLayout
-    title={`${data.title} · Reading · Danke Hidayat`}
+    title={`${data.title} · ${shelfLabel} · Danke Hidayat`}
     description={`A reading note for ${data.title} by ${data.creator}, kept by Danke Hidayat.`}
 >
     <article class="note-page">
         <header class="inner-head">
-            <a class="back-link" href="/reading/">
+            <a class="back-link" href={shelfHref}>
                 <span class="back-link__icon" aria-hidden="true">
                     <Icon name="lucide:arrow-left" class="inline-icon" />
                 </span>
-                <span class="back-link__label">Reading</span>
+                <span class="back-link__label">{shelfLabel}</span>
             </a>
         </header>
 
@@ -90,7 +115,10 @@ const cover = coverFor(entry.id, data.cover);
 
             {
                 data.links.length > 0 && (
-                    <aside class="note-margin" aria-label="Links">
+                    <aside class="note-margin" aria-labelledby="note-links-heading">
+                        <h2 class="margin-heading" id="note-links-heading">
+                            Links
+                        </h2>
                         <ul class="note-margin__links" role="list">
                             {data.links.map((link) => (
                                 <li>
@@ -106,13 +134,13 @@ const cover = coverFor(entry.id, data.cover);
             }
         </div>
 
-        <nav class="note-pager" aria-label="Adjacent entries">
+        <nav class="note-pager" aria-label={`Adjacent ${shelfLabel} notes`}>
             {
                 prev ? (
-                    <a class="note-pager__link" href={`/reading/${prev.id}/`}>
+                    <a class="note-pager__link" href={`/reading/${prev.detailSlug}/`}>
                         <span class="note-pager__inner">
                             <Icon name="lucide:arrow-left" class="inline-icon" aria-hidden="true" />
-                            <span>{prev.data.title}</span>
+                            <span>{prev.title}</span>
                         </span>
                     </a>
                 ) : (
@@ -121,9 +149,9 @@ const cover = coverFor(entry.id, data.cover);
             }
             {
                 next ? (
-                    <a class="note-pager__link note-pager__link--next" href={`/reading/${next.id}/`}>
+                    <a class="note-pager__link note-pager__link--next" href={`/reading/${next.detailSlug}/`}>
                         <span class="note-pager__inner">
-                            <span>{next.data.title}</span>
+                            <span>{next.title}</span>
                             <Icon name="lucide:arrow-right" class="inline-icon" aria-hidden="true" />
                         </span>
                     </a>
@@ -132,5 +160,12 @@ const cover = coverFor(entry.id, data.cover);
                 )
             }
         </nav>
+
+        <p class="note-return">
+            <a class="note-return__link" href={shelfHref}>
+                <Icon name="lucide:arrow-left" class="inline-icon" aria-hidden="true" />
+                <span>Back to {shelfLabel}</span>
+            </a>
+        </p>
     </article>
 </BaseLayout>

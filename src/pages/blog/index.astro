@@ -27,7 +27,7 @@ const needsPeriod = (text: string) => !endPunctuation.test(text);
         </header>
 
         {
-            groups.length > 0 && (
+            groups.length > 0 ? (
                 <div class="catalogue blog-list">
                     {groups.map((group) => (
                         <section class="catalogue__group" aria-labelledby={`blog-year-${group.year}`}>
@@ -53,6 +53,11 @@ const needsPeriod = (text: string) => !endPunctuation.test(text);
                         </section>
                     ))}
                 </div>
+            ) : (
+                <p class="blog-empty">
+                    No posts yet. New notes will appear here once they are written. You can follow along through the{' '}
+                    <a href="/rss.xml">RSS feed</a>.
+                </p>
             )
         }
     </article>

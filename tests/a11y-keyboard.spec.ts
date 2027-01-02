@@ -96,11 +96,18 @@ test('mobile touch targets meet the 44px floor', async ({ page }) => {
     for (const height of homeTargets) expect(height).toBeGreaterThanOrEqual(43.5);
 
     await page.goto('/reading/');
-    const readingTargets = await page.locator('.back-link, .shelf-nav__link, .shelf-row--link').evaluateAll((links) =>
-        links.map((link) => link.getBoundingClientRect().height)
-    );
+    const readingTargets = await page
+        .locator('.back-link, .shelf-nav__link, .shelf-note, .shelf-jump__link, .shelf-row--link')
+        .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().height));
     expect(readingTargets.length).toBeGreaterThan(5);
     for (const height of readingTargets) expect(height).toBeGreaterThanOrEqual(43.5);
+
+    await page.goto('/setup/');
+    const setupTargets = await page
+        .locator('.back-link, .setup-entry__link, .setup-release__name a')
+        .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().height));
+    expect(setupTargets.length).toBeGreaterThan(5);
+    for (const height of setupTargets) expect(height).toBeGreaterThanOrEqual(43.5);
 
     await page.goto('/certifications/');
     const certTargets = await page.locator('.back-link, .cert__link').evaluateAll((links) =>

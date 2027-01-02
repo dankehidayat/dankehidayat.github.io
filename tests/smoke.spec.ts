@@ -261,6 +261,25 @@ test('reading catalogue groups every tracked book by status', async ({ page }) =
         '10/10 · 53 ch.'
     );
     await expect(page.locator('a[href="/reading/watashi-no-yuri-mo-eigyou-da-to-omotta/"]')).toHaveCount(0);
+
+    await expect(page.locator('.shelf-notes__count')).toHaveText('17');
+    await expect(page.locator('.shelf-note').first()).toHaveAttribute('href', '/reading/amayo-no-tsuki/');
+    await expect(page.locator('.shelf-notes__list a')).toHaveCount(17);
+    await expect(page.locator('.shelf-legend summary')).toHaveText('How to read the numbers');
+    await expect(page.locator('.shelf-jump').first()).toBeVisible();
+    const jumpTargets = await page.locator('.shelf-jump__link').evaluateAll((links) =>
+        links.map((link) => {
+            const href = link.getAttribute('href') ?? '';
+            return { href, found: Boolean(document.querySelector(href)) };
+        })
+    );
+    expect(jumpTargets.length).toBeGreaterThan(3);
+    expect(jumpTargets.every((target) => target.found)).toBe(true);
+
+    const linkedTitleColor = await page
+        .locator('a.shelf-row--link[href="/reading/amayo-no-tsuki/"] .shelf-row__title')
+        .evaluate((element) => getComputedStyle(element).color);
+    expect(linkedTitleColor).toBe('rgb(144, 0, 0)');
 });
 
 test('reading status pages keep counts, order, and metadata tidy', async ({ page }) => {
@@ -286,10 +305,12 @@ test('reading status pages keep counts, order, and metadata tidy', async ({ page
 
     await page.goto('/reading/completed/');
     await expect(page.locator('.shelf-order')).toHaveCount(0);
+    await expect(page.locator('.shelf-notes__count')).toHaveText('18');
     await expect(page.locator('.shelf-row', { hasText: 'Yagate Kimi ni Naru.' })).toHaveCount(2);
     await expect(page.locator('a.shelf-row--link[href="/reading/yagate-kimi-ni-naru/"]')).toHaveCount(1);
 
     await page.goto('/reading/planning/');
+    await expect(page.locator('.shelf-notes')).toHaveCount(0);
     await expect(page.locator('.shelf-row', { hasText: 'Hana Monogatari' })).toBeVisible();
 
     await page.goto('/reading/paused/');
@@ -302,12 +323,15 @@ test('reading status pages keep counts, order, and metadata tidy', async ({ page
 
 test('reading detail shows the review placeholder instead of the synopsis', async ({ page }) => {
     await page.goto(readingDetail);
-    await expect(page).toHaveTitle(/Reading · Danke Hidayat$/);
+    await expect(page).toHaveTitle('Yagate Kimi ni Naru · Completed · Danke Hidayat');
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('.note-body__desc')).toBeVisible();
     await expect(page.locator('.note-body__desc')).toHaveText('My review is still to be added.');
     await expect(page.locator('dl')).toHaveCount(0);
-    await expect(page.locator('a.back-link[href="/reading/"]')).toBeVisible();
+    await expect(page.locator('a.back-link[href="/reading/completed/"]')).toContainText('Completed');
+    await expect(page.locator('h2.margin-heading')).toHaveText('Links');
+    await expect(page.locator('.note-return__link[href="/reading/completed/"]')).toContainText('Back to Completed');
+    await expect(page.locator('.note-pager')).toHaveAttribute('aria-label', 'Adjacent Completed notes');
     await expect(page.locator('.note-head__meta')).toContainText(/Manga|Light novels|Anime|Fiction|Letters & non-fiction|Romance/);
     await expect(page.locator('.note-head__meta')).toContainText('Completed');
     await expect(page.locator('.note-cover img')).toBeVisible();
@@ -317,7 +341,10 @@ test('reading detail shows the review placeholder instead of the synopsis', asyn
     await expect(page.locator('.note-cover__credit')).toContainText('AniList');
 
     await page.goto('/reading/amayo-no-tsuki/');
+    await expect(page).toHaveTitle('Amayo no Tsuki · Reading · Danke Hidayat');
     await expect(page.locator('.note-head__meta')).toHaveText('Manga · Reading · 10/10 · 53 ch.');
+    await expect(page.locator('.back-link[href="/reading/"]')).toContainText('Reading');
+    await expect(page.locator('.note-return__link[href="/reading/"]')).toContainText('Back to Reading');
 
     await page.goto('/reading/');
     await expect(page.locator('img')).toHaveCount(0);
@@ -477,12 +504,43 @@ test('certifications are grouped by issuer', async ({ page }) => {
     expect(arrowIsLast).toBe('svg');
 });
 
+test('certification credential links sit clear of their metadata on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/certifications/');
+    const positions = await page.locator('.cert').evaluateAll((items) =>
+        items.flatMap((item) => {
+            const line = item.querySelector('.cert__line');
+            const link = item.querySelector('.cert__link');
+            if (!line || !link) return [];
+            const lineBox = line.getBoundingClientRect();
+            const linkBox = link.getBoundingClientRect();
+            const itemBox = item.getBoundingClientRect();
+            return [
+                {
+                    lineBottom: lineBox.bottom,
+                    linkTop: linkBox.top,
+                    linkHeight: linkBox.height,
+                    linkRight: linkBox.right,
+                    itemRight: itemBox.right
+                }
+            ];
+        })
+    );
+    expect(positions).toHaveLength(9);
+    for (const position of positions) {
+        expect(position.linkTop).toBeGreaterThanOrEqual(position.lineBottom - 1);
+        expect(position.linkHeight).toBeGreaterThanOrEqual(43.5);
+        expect(position.linkRight).toBeLessThanOrEqual(position.itemRight + 1);
+    }
+});
+
 test('blog is present and starts empty with the new description', async ({ page }) => {
     await page.goto('/blog/');
     await expect(page).toHaveTitle('Blog · Danke Hidayat');
     await expect(page.locator('h1')).toHaveText('Blog');
     await expect(page.locator('.blog-page')).toContainText('My article and opinion about everything');
-    await expect(page.locator('.blog-page')).not.toContainText('Nothing here yet');
+    await expect(page.locator('.blog-empty')).toContainText('No posts yet.');
+    await expect(page.locator('.blog-empty a[href="/rss.xml"]')).toContainText('RSS feed');
     await expect(page.locator('.blog-page .book__link')).toHaveCount(0);
 });
 

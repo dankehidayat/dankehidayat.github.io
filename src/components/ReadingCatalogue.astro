@@ -3,9 +3,11 @@ import { Icon } from 'astro-icon/components';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
     catalogueMeta,
+    catalogueSections,
     getCatalogue,
     getStatusCatalogue,
     getStatusCounts,
+    getStatusNotes,
     groupCatalogue,
     progressOrderNote,
     statusDescriptions,
@@ -22,7 +24,11 @@ interface Props {
 const { status } = Astro.props;
 const catalogue = await getCatalogue();
 const entries = getStatusCatalogue(catalogue, status);
-const groups = groupCatalogue(entries);
+const groups = groupCatalogue(entries).map((group) => ({
+    ...group,
+    sections: group.entries.length >= 25 ? catalogueSections(group.entries, status) : []
+}));
+const notes = [...getStatusNotes(catalogue, status)].sort((a, b) => a.title.localeCompare(b.title));
 const counts = getStatusCounts(catalogue);
 const statusLabel = statusLabels[status];
 const needsProgressOrder = status === 'reading' || status === 'rereading';
@@ -75,37 +81,101 @@ const pageDescription = statusDescriptions[status];
 
         {needsProgressOrder && <p class="shelf-order">{progressOrderNote}</p>}
 
+        {
+            notes.length > 0 && (
+                <section class="shelf-notes" aria-labelledby="shelf-notes-heading">
+                    <h2 class="shelf-notes__heading" id="shelf-notes-heading">
+                        Notes <span class="shelf-notes__count">{notes.length}</span>
+                    </h2>
+                    <ul class="shelf-notes__list" role="list">
+                        {notes.map((entry) => (
+                            <li>
+                                <a class="shelf-note" href={`/reading/${entry.detailSlug}/`}>{`${entry.title}${needsPeriod(entry.title) ? '.' : ''}`}</a>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )
+        }
+
+        <details class="shelf-legend">
+            <summary>How to read the numbers</summary>
+            <p>Scores are out of 10. Chapters and volumes show how much I’ve read; a slash means read/total where a total is known.</p>
+        </details>
+
         <div class="shelf">
             {
                 groups.map((group) => {
                     const groupId = `shelf-${status}-${group.format}`;
+                    const hasSections = group.sections.length > 1;
+                    const sections = hasSections
+                        ? group.sections
+                        : [
+                              {
+                                  key: 'all',
+                                  label: '',
+                                  jumpLabel: '',
+                                  entries: group.entries
+                              }
+                          ];
+
                     return (
                         <section class="shelf-group" aria-labelledby={groupId}>
                             <h2 class="shelf-group__label" id={groupId}>
                                 {group.label}
                             </h2>
-                            <ol class="shelf-items" role="list">
-                                {group.entries.map((entry) => {
-                                    const meta = catalogueMeta(entry);
-                                    const titleText = `${entry.title}${needsPeriod(entry.title) ? '.' : ''}`;
+                            <div class="shelf-group__body">
+                                {hasSections && (
+                                    <nav class="shelf-jump" aria-label={`Jump within ${group.label}`}>
+                                        <ul class="shelf-jump__list" role="list">
+                                            {group.sections.map((section) => (
+                                                <li>
+                                                    <a
+                                                        class="shelf-jump__link"
+                                                        href={`#shelf-${status}-${group.format}-${section.key}`}
+                                                    >
+                                                        {section.jumpLabel}
+                                                    </a>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </nav>
+                                )}
+                                {sections.map((section) => {
+                                    const sectionId = `shelf-${status}-${group.format}-${section.key}`;
 
                                     return (
-                                        <li class="shelf-item">
-                                            {entry.detailSlug ? (
-                                                <a class="shelf-row shelf-row--link" href={`/reading/${entry.detailSlug}/`}>
-                                                    <span class="shelf-row__title">{titleText}</span>
-                                                    {meta && <span class="shelf-row__meta">{meta}</span>}
-                                                </a>
-                                            ) : (
-                                                <div class="shelf-row">
-                                                    <span class="shelf-row__title">{titleText}</span>
-                                                    {meta && <span class="shelf-row__meta">{meta}</span>}
-                                                </div>
-                                            )}
-                                        </li>
+                                        <div class="shelf-section" id={hasSections ? sectionId : undefined}>
+                                            {hasSections && <h3 class="shelf-section__label">{section.label}</h3>}
+                                            <ol class="shelf-items" role="list">
+                                                {section.entries.map((entry) => {
+                                                    const meta = catalogueMeta(entry);
+                                                    const titleText = `${entry.title}${needsPeriod(entry.title) ? '.' : ''}`;
+
+                                                    return (
+                                                        <li class="shelf-item">
+                                                            {entry.detailSlug ? (
+                                                                <a
+                                                                    class="shelf-row shelf-row--link"
+                                                                    href={`/reading/${entry.detailSlug}/`}
+                                                                >
+                                                                    <span class="shelf-row__title">{titleText}</span>
+                                                                    {meta && <span class="shelf-row__meta">{meta}</span>}
+                                                                </a>
+                                                            ) : (
+                                                                <div class="shelf-row">
+                                                                    <span class="shelf-row__title">{titleText}</span>
+                                                                    {meta && <span class="shelf-row__meta">{meta}</span>}
+                                                                </div>
+                                                            )}
+                                                        </li>
+                                                    );
+                                                })}
+                                            </ol>
+                                        </div>
                                     );
                                 })}
-                            </ol>
+                            </div>
                         </section>
                     );
                 })
